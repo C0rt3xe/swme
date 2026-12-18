@@ -1,7 +1,7 @@
 {
  "engine": "Godot 4.8.stable.steam.6b1d9928d",
  "platform": "Windows · GL Compatibility · AMD Radeon",
- "checks": 717,
+ "checks": 877,
  "sourceSHA256": {
   "art/app.png": "bad05920bffe498ed16cfdbb647740edbb5438b7e7dec8d64828cdc9440f6017",
   "art/back.svg": "db839cdfd0b7fae321df274137551c8f7310d2feaf8a30e00e9a3794575ace83",
@@ -43,45 +43,74 @@
   "art/wave.svg": "fc884fc83618149471845507fe1e46d04dab0e3a2ac4cac0ba0c6c12acedae84",
   "art/x.svg": "f82ef29c9169b674d8c21214406cb29ebe0cfb8fe90191a698bafcaaf1d954b7",
   "art/zoom.svg": "282fda0a4461fd5134db16c5b24d6f3b5ebb17bffeeacd8ba18096eedf91aee3",
-  "runtime/bridge.js": "79ef237ab3ada97f62c6c5ed42709b99ace4d35f00a4bb54df48bf5c7cfd5e1e",
+  "runtime/bridge.js": "ad27f855ca7de9a1259e257dbf2eed703c07a816cf94b58decf23c24a9273078",
   "runtime/BUILD.md": "18bbad7205c772002256e93fe08f0b4d6885d4d07c51fb74bb5e33ef57425188",
   "runtime/config.h": "c97731015205a8fa3bc140eb308a3900f826da9400968ff2762817cb0fe56f2f",
   "runtime/encoder.c": "c6307eaecf4a60f67ab453290cc0edb27fb4daa6598e0d4108f236cc33492f66",
+  "runtime/Install-WindowsTools.ps1": "587fa446103544449fd1f92401e737643dcdea5a9fed13b9e4d4e42704c7b313",
   "runtime/Ogg-LICENSE.txt": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814",
   "runtime/QuickJS-LICENSE.txt": "598fd7fc928e4350abce36e337ba5a1346923c5c692f5be92c3d8e29ddd7c18d",
   "runtime/swme-js.exe": "182235410ec77b93106c1b4c954660069ee574d1c7d34b0dc4ec70c9c5d8b875",
   "runtime/swme-ogg.exe": "7e4bad1c3f0bbb3ea8fe5096282b9464aca1c677177c03bd49eb00c5317b0730",
   "runtime/Vorbis-LICENSE.txt": "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a",
   "runtime/worker.c": "5c73cbddeae2d310345c24af10565666c6f74ebb372d4a07c715975ac2d08c59",
-  "studio/art.gd": "3cfdeba70853d7fa0f7d1eda3a1414f86e7d4140556f20b70a98bdae01d2b40c",
-  "studio/assembly.gd": "1ac097591733f2014092c7636f56bc0860aae20d8d1706bbfd55347f36ce65dd",
-  "studio/core.gd": "b9257e9e9aa50aacb88ccacf5f3555877cf5229ec35e8381f2cfcce1443c3c5b",
+  "runtime/dos/dos.gz": "63938513432e59357d581525e937499bda6ac2ef8bee85cff9b142a445ed1891",
+  "runtime/dos/DOSBox-LICENSE.txt": "8c9ff5e7ebefac9f7c6f672676a5496e0f4bcfc46bf1f95766e39b0298de1292",
+  "runtime/dos/dosbox-source.tar.gz": "797efaf22246bbc5b2e6be0a6c791a58addd2bca330e0aa93232780a77e06019",
+  "runtime/dos/emulators-source.tar.gz": "e4586a0e07799834ae80a0199729dce8cccd3434d041a1f28c94010491c0f940",
+  "runtime/dos/host.cjs": "b0eb10b444cabf6cd2027df7d6c077843b41ff3626c77a8a1e9813ab935b9fac",
+  "runtime/dos/Node-LICENSE.txt": "0d3371e921ea91519c5fb046f169eb2fb3ac3a9cee53d06a7e87604425dc491b",
+  "runtime/dos/node.exe": "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e",
+  "runtime/dos/README.md": "f19ca597ec342902f0d30991a9f562dfb7608700be2e79bf8a681597e17cc8dc",
+  "runtime/android/host.c": "1d02ef3a1aebbb7f24e2dba3f35322e35774ea0bd407e696e5b6578eb4b90969",
+  "runtime/android/Prepare-Templates.ps1": "9d0b7989bdd6411c8da1f770dacd7bb1d2dd75299bfb56c6caaaf8755282774d",
+  "runtime/android/RuntimeBridge.java": "b7ba642e9dc3269e2c5515e0df2751aed33ee63865b9b4c0e947a7246560aae7",
+  "runtime/android/prebuilt/classes.dex": "de65cbd3156ca27b6ee8dd725c30c7da6779eafc4c96eade417791391b824d16",
+  "runtime/android/prebuilt/arm64-v8a/libswme_host.so": "dcf41535d88b9550182f6cc8ecd19f85943074cbaa8eae20ac3157be33061a7d",
+  "runtime/android/prebuilt/x86_64/libswme_host.so": "07c5a26f2a518a0f740a43f10634de4d1fac5797640f721f3c87c3ca606442a0",
+  "studio/art.gd": "18d411bb308fbc5fafa0a641ba81d998c735e2a8021fac8b9587032e55532685",
+  "studio/assembly.gd": "46491c9ef7ef32745d30dcbef320a4f793f66a9ea97a8908e7530ac958a2194b",
+  "studio/click_track.gd": "08b37ecbf1774f4432158a07cac7467c3b0771aa4799cc1f8cbd32ec8c5a153f",
+  "studio/core.gd": "5433bea2e7d93924c5ddb78625d320505416195b3f36cda1519304c98167a60f",
   "studio/display_list.gd": "30e8a2ecbd1a8cf557ec94e531699e7a09fe46806b3f2de42818b2de231dda1c",
-  "studio/files.gd": "568e4cbe92cb3d37760c5566233d661e12949946f7d24fe54b0434acc73eea70",
-  "studio/layout.gd": "c1affb64d514a50e758b2bf8462bd214acfa95795fdda02d7e32c5d132e741c5",
+  "studio/dos.gd": "ae803655ee48bde7d3c5612178f6f5819a2b5b8928fe1b48d58b6aed6c73d821",
+  "studio/files.gd": "d6c03df90b5df3c525097ff72c68234c2d7793d255dd6ac93f410fc99ee6e379",
+  "studio/layout.gd": "cba9972921443b5e2a45416fb6dc4cd0efb738eeff43b3cda99a81a6478bb7bd",
   "studio/main.tscn": "34293f75ce7b7413cf9304e923f7c20e716e96bacd265280a5647a26277c2cb3",
-  "studio/module_host.gd": "0813d289820fd4b5feb286b2d9f44fe1b36ca7d34bbba24d770344cd2c0d44b2",
-  "studio/module_surface.gd": "1ce2b235f880f5fe2caaecb6c3eb453c30cd1e5b5fcb4ef684f3c6bac549de80",
-  "studio/roll.gd": "52890d6f4408d0c94d1b732cbe4c9fc3838200481779534be267e7a38792fa36",
-  "studio/skin.gd": "d1427ec372b7b7a490e48bde5e9b8d1e770e02c3a950ac4589969742bfcd2f66",
-  "studio/spectrum.gd": "fd616da4b53dbdf895a5811feb4a6c5fc6a2114e92ee450b4d686e60bc08da92",
-  "studio/studio.gd": "59d37318d3f0dfb5e07a0d26f36e35eb9999322943b3dd47f482beddbecab7fa",
-  "studio/trim.gd": "24302ebf9412d9e47c4a5b13b45c53fe2b0dd182f6a3c576bdba6f4c8848a36f",
+  "studio/module_host.gd": "73eae7cf91707fe337e58b849d203340901e14037637625df06bda09a9f9596f",
+  "studio/module_surface.gd": "c39dfd6cff10e003139fdfa8261d41819f51b781636132e4dee64be27d26c161",
+  "studio/net.gd": "cbab57f0d1608de51fc3f46c85c5663812f1ed9d1cf444e83eabd8e033941d78",
+  "studio/roll.gd": "c45fc997ffa168e9f30e96d5f7d684788e71d0df45e38717bf5f4574055483c3",
+  "studio/skin.gd": "aa042293575f1c3e1493700510f84b23440c4c625c55c5aa3bdeb585f631cfff",
+  "studio/spectrum.gd": "971cb8241bba4cc5c906edbb5d3bcdef822fae35ec00e7f1d0e4edc790b12e0f",
+  "studio/studio.gd": "98766e459b1cc7dc746664e720c877e6901637af2ec2859928fbbb73b8dd9777",
+  "studio/trim.gd": "8023bce5edcdccff6002a08d802c65bfb0c6bb238b01b1ac8424a90750552158",
+  "studio/video.gd": "199c7c52febb9255bebf563e5ecde805a3d5c0c1beace751b07f77837da55d8a",
+  "examples/modules/dos.swmodule": "85649ddf73be93be60b42fd880bd47ef3af1fd5ee5df37723d5d34bf898fceb6",
   "examples/modules/focus.swmodule": "90a2a3f2656b1c329ac221ace735feaebd86ec12e710b216b68e7a54b9b6e6c4",
   "examples/modules/mirror.swmodule": "c950e48a79629c1ecfe2fc557c05efe401b6d1dc6426ccf04ed2ff23f390a7d4",
   "examples/modules/orbit.swmodule": "3bfcd3216d99f82f820cadc73d98b0a93f1f9e0bb764eaf821a556e42cddcd61",
   "examples/modules/PHASE.swmodule": "f6c3d577acbd5aca696ee5617534b871f48ab92e825e6ccc795405acf884f11d",
   "examples/modules/review.swmodule": "ae78396becde48ff6e0343db15bc92e6db1afff0910137ce3a20266dcf1ca1da",
   "examples/modules/tempo.swmodule": "e56cd8259e913b2750237e331d2a76961af82f3e0acba045415f955f0c236c28",
+  "examples/modules/youtube.swmodule": "6b60c2d44439147867d7e87caeea0b96c9510dd61f3cfd1805a65fd94f48f0b4",
   "tests/art.gd": "ee7b9773c110bba0624159cbffc5a2855ec77700056a43e949e21cb84c276aae",
   "tests/domain.gd": "d43b384105456fda3d5e2a995282ffeb2ec1dd9afe6570ab412f0c6b80ea53b7",
   "tests/editor.gd": "8d0a57fb00640f0bb0c4ad692ef5064adad6728c26b4043d8e23833549b04647",
   "tests/extra.gd": "2d7dbb097bedbe214b1792c124b7aafaa5f897a57834aa0e6cfa3733bd6f5b4c",
+  "tests/media.gd": "ba87a210238ccaa84726c8b8e31baecd8299e4c533547d78d813953383022c40",
   "tests/modules.gd": "8c4640fb152d54f92b1ae1ddf591ed28768659cd7ecf3f741b5cbb38b6183a00",
   "tests/module_screens.gd": "3412a60cc53994ff4b8391435a6a53b51440e2ada45c038c1a655f68a998c665",
+  "tests/rows.gd": "de8b3e14fb2c3926c3c392a20fa59820ef1134a9a26720fae988337fa9559b6f",
   "tests/screens.gd": "0d8f653a5d0083945c644c271ae4f32f4282e673a1517e4956b8cc6b13829b7d",
   "tests/spectrum.gd": "1c31fa570d0470d37419a57355ffbbe7c28023e343c1af03d70672efb14a8592",
-  "project.godot": "4a0b945488ba11587350691fa4522dfcf187f07a917307afee42b8e80a5b0f26",
+  "tests/transfer.gd": "bfde1c93518c9d5e5083b8bd62fe14525a8bfc7bd2d6682541bfce712a379e9d",
+  "tests/media/cut.swmap": "d18ed97ffd27e13362b4c8794ba8765ca897b13f8d8097cc9035ffd1ea6773b9",
+  "tests/media/export.swmap": "18c7a0eb7ac1e5d60f4d4417e7e392ccec9ac57a31579c5b55c428b67ed13c5d",
+  "tests/media/sample.mp4": "bcaa67274b33e63742355826f1c443204c68c434d8696117250513c458ff3946",
+  "tests/media/sample.ogv": "6aacbcee83341c90f9f11c5524fb6f38d99279e305bd7e30639cbaf4b74b6044",
+  "project.godot": "d76fccce3b6cf1c5036b41394a3fa1d6aafef5c816f9ebdd9ed44ffce6f71c41",
+  "export_presets.cfg": "c8a944e196cf7ff58c973477dc01f8f0071a7d755d327cdf582db25bdf583473",
   "tests.gd": "55067ca98c7446381552b2df4ee41baa186e99a813cdbe6289b08149fa0e1c40"
  },
  "records": [
@@ -3668,6 +3697,806 @@
   {
    "group": "Модули и конструктор",
    "test": "Фрагмент карты и фонограммы · Исходная карта не изменена",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Четыре полосы анализа",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Атаки на дорожке · 96",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Атаки на дорожке · 89",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Атаки на дорожке · 96",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Атаки на дорожке · 86",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Выбор привязки",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Атака",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Команда гибридной сетки",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Сетка и атака",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Ctrl",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Защита привязки",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Защита от повторного ввода",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Дубль",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Одна отмена на дубль",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Отмена записи",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Рисунок по ударам",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Избранное",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Снятие звезды",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Запись · Темп по двум тапам",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Регулятор · volume",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Регулятор · seek",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Регулятор · speed",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Регулятор · zoom",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Регулятор · division",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Регулятор · bpm",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Громкость",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Скорость",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Масштаб",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Деление",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · BPM",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Несколько слоёв в группу",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Отмена группы",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Изменение размера за угловой маркер",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Привязка переменной",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Новая команда",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Замена типа",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Живой тест",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Возврат к прежнему варианту",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Тач · (390, 844) · layers",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Тач · (390, 844) · position",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Тач · (390, 844) · props",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Тач · (390, 844) · layout",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Положение · (390, 844)",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Тач · (740, 360) · layers",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Тач · (740, 360) · position",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Тач · (740, 360) · props",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Тач · (740, 360) · layout",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Расширенный макет · Положение · (740, 360)",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · http://example.org/",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://localhost/",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://demo.local/",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://x.example.org/a/../b",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://example.org/#a",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://a@b.org/",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://127.0.0.1/",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://a.example.com:8080/",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://a.example.net/?q=3",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://a.example.net/abc\n",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет · https://[::1]/",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 0.0.0.0",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 127.0.0.1",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 10.0.1.2",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 100.64.0.2",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 169.254.169.254",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 172.16.1.1",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 192.168.20.20",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · ::1",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 224.0.0.1",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Непубличный IP · 255.255.255.255",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Синтаксис публичного GET",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Манифест · youtube",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Нет адресов",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Повтор адреса",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Модуль только запрашивает · youtube",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Пакет · demo.youtube",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет до последнего шага · demo.youtube",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Согласие · demo.youtube",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Внешний браузер требует системного вопроса",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Точное совпадение URL",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Манифест · dos",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · DOS отдельно",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Модуль только запрашивает · dos",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Пакет · demo.dos",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет до последнего шага · demo.dos",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Согласие · demo.dos",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Панель DOS открыла запрос хоста",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Видеокадр",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Ввод в DOSBox",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Отзыв завершил процесс",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Точная зависимость",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Доступность цепочки",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет дубликатов зависимостей",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Запрет циклического обновления",
+   "passed": true
+  },
+  {
+   "group": "Конструктор, ритм и разрешения",
+   "test": "Доступ · Блокирование зависимого модуля",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Демультиплексирование OGG",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Повреждённое начало",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Неполная страница",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Замена фона и музыки",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Хронометраж",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Раздельные дорожки",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Сохранение карты",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Повторное открытие",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Плеер",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Размер текстуры",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Видео воспроизводится",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Переход по времени",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Запуск конвертации",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Перекодирование MP4",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Смена карты убирает видео",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Экспорт Android на Windows",
+   "passed": true
+  },
+  {
+   "group": "Видео и карты Android",
+   "test": "Видео и карта · Фрагмент Android на Windows",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Исходная раскладка",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Защита последнего ряда",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Добавить ряды",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Вставка в FX 2",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Позиция в FX 2",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Запрет удаления занятого ряда",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Сдвиг и ряд",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Отмена ряда и времени",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Повтор ряда и времени",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Удалить пустой ряд",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Восстановить ряд",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Перенос по оси false",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Координаты false",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Обратный перенос false",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Касание второго FX false",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Перенос по оси true",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Координаты true",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Обратный перенос true",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Касание второго FX true",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Разнесение пересечений",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Чистый JSON игры",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Чистая часть",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Ряды · Чистые данные модуля",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Три независимых слота",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Нет четвёртого слота",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Копия не подменяет экспорт",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Читаемый архив",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Без номера ряда в архиве игры",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Повторное открытие",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Порядок рядов сохраняется",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Список копий",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Удаление копии 1",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Удаление копии 2",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Локальные копии · Удаление копии 3",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Выключен по умолчанию",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Два режима одновременно",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Акцент в начале",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Один сигнал на долю",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Пропуск при перемотке",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Смена темпа",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Звук стрелки",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Нота и доля при 240 BPM",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Переход назад",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Без звука при нулевой громкости",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Метроном · Остановка звука",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Проверка · Объекты отчёта",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Проверка · Навигация по замечаниям",
+   "passed": true
+  },
+  {
+   "group": "Ряды и метроном",
+   "test": "Проверка · Нажатие выбирает проблемную ноту",
    "passed": true
   }
  ]
