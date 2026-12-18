@@ -1,0 +1,3674 @@
+{
+ "engine": "Godot 4.8.stable.steam.6b1d9928d",
+ "platform": "Windows · GL Compatibility · AMD Radeon",
+ "checks": 717,
+ "sourceSHA256": {
+  "art/app.png": "bad05920bffe498ed16cfdbb647740edbb5438b7e7dec8d64828cdc9440f6017",
+  "art/back.svg": "db839cdfd0b7fae321df274137551c8f7310d2feaf8a30e00e9a3794575ace83",
+  "art/check.svg": "9105a8d49fdd10f1741dda78e6517dae86d64df933e828552cef042bec95b7c1",
+  "art/down.svg": "dec72bc3818617411d538431e356f18f313593ff46db11f75750d652118c9ce3",
+  "art/event.svg": "7515a1c91b510e5f4ef3d5d8e115f8ba9de2ec1ecdc3d33c617ffa966d38be9e",
+  "art/export.svg": "6ceabeac12f5f118dc7e797cbcbdc50982378f3351bccb919f2934ed00214f47",
+  "art/folder.svg": "fccf83a1c5d8d96f7088a449bd5cf6e6a0b11399c290c43d2f8db85de9ac752d",
+  "art/fx.svg": "77af1947742d0ad769a46f0b9630dec5bdfe44073a100d589b8497fbd4335afc",
+  "art/grid.svg": "2a0bd82a5e7af353307c47ffe9a9fec8ed01d76055fdebd52f05011934d6e16e",
+  "art/hand.svg": "145505d352a0f60f4cdab63154432fd41e6b774f3d44c0185fdd2906d63561f4",
+  "art/inspect.svg": "f18ab661d654fe8d2e9dcec0636f70b78aed90ca8c810948cda4002d945e78d9",
+  "art/layout.svg": "00a949082831e4bab26874c93435fc36f5c9a8d076f2c03e6fdccbc61c8aeb31",
+  "art/minus.svg": "7c9a75c88d3e55084e360469ae1bc38eb6cf4fc79fdf0db5dd270ce7588ca09b",
+  "art/modules.svg": "3b5c08c0101326ced9676bdba8c6915484091f77f5fc6c2b4391d94b7c421735",
+  "art/more.svg": "606e2273e7506b38aeec1af0532af16ab14cfff19078cf939373863ecf24c023",
+  "art/multi.svg": "bf88d830298b90ad328fc8ab739f35dc976334401f7a5fab85ab5b08f50ad560",
+  "art/music.svg": "0d222f2b9b6eebc17bc2569139fbe0cd9bc54731eac368fea842e119fe754e7b",
+  "art/pause.svg": "14e7693e98c2959fd8b3ff0d3cef098fea614ba7084e9360276c0ac373d00df9",
+  "art/pen.svg": "e9c90ae0ee6b013f32f9a256dfcb3557dcda70cad09d5c1836ba4b946aa23ae0",
+  "art/phase-banner.svg": "d924ca261f53475bf854d34747cfdf79827afdbaf64b2f3b7b735da78e51cb4b",
+  "art/phase.svg": "d9e3cbcff74f9ab8602ffc72d6e0330ad22ef70b01ace72c2b243978cf19f7d8",
+  "art/play.svg": "d43d35bfbaf5480d65cfa6fabd78a9a0e257a844220a4c64aa05d9a4450dd3cb",
+  "art/plus.svg": "7198d97898c2071d35be07e54be464973d2b8d6798bc46abf48eb1f0e00c5448",
+  "art/pointer.svg": "23c6576bff5d8a76146a6cd787afaec95741780a3afce9f94887f3e62b2b6bf0",
+  "art/radar.svg": "5595acd130a0d9731052b6659d9e20f99cca67335579097b0a8a907dcf9b409d",
+  "art/redo.svg": "fba5a66695b3ac6917171aaf3e0b7c6d700b3f45349cf5310f909a2304c3451b",
+  "art/reset.svg": "48f1bf6a36c73f1c60d0563cf42040e6a3523ad71e31aa323c4ee04ef7cb0001",
+  "art/roll.svg": "7a498077dc71eca849d1e130d3ff32cb119ee897c2ff0b3d651db77f23b03b6a",
+  "art/save.svg": "7f716efc4c3c62808ba657f717c79ec40ea579b3f21df2e818191dcd662693b2",
+  "art/screen.svg": "f88c46067d8ef21c196f20d9dca1e996400a67d13be6625d5378342f5c15c194",
+  "art/settings.svg": "c6473df8a2643615a88f23dfbfeb2a9805549028bc0a4475d5b6860d5ebb4976",
+  "art/stack.svg": "f821efcc43439a4e80a29b570ce11899784dc6e688e4b7ffcb6135ca68c7268c",
+  "art/start.svg": "50285242c7f54df96a3020e1c25dce76ecdbae2264b059117b01196692d3ee06",
+  "art/swme-banner.svg": "992907f7dedd99f373d7d36ce09bef9d3e2a7a6962bd4e235eb9728687e5caa1",
+  "art/trash.svg": "1c3e561ae68983210aa3a054511ca852fd801d5e1e9a376a4e8463b50caca325",
+  "art/turn.svg": "a518cf6b2bc4977461e5d305adda1ea16529ebed33eb4933fa3f31802cdf7ca5",
+  "art/undo.svg": "583182926589320779d1e25a1d4618a4d8651622c5cb7270ec1c8a731c1d342b",
+  "art/wave.svg": "fc884fc83618149471845507fe1e46d04dab0e3a2ac4cac0ba0c6c12acedae84",
+  "art/x.svg": "f82ef29c9169b674d8c21214406cb29ebe0cfb8fe90191a698bafcaaf1d954b7",
+  "art/zoom.svg": "282fda0a4461fd5134db16c5b24d6f3b5ebb17bffeeacd8ba18096eedf91aee3",
+  "runtime/bridge.js": "79ef237ab3ada97f62c6c5ed42709b99ace4d35f00a4bb54df48bf5c7cfd5e1e",
+  "runtime/BUILD.md": "18bbad7205c772002256e93fe08f0b4d6885d4d07c51fb74bb5e33ef57425188",
+  "runtime/config.h": "c97731015205a8fa3bc140eb308a3900f826da9400968ff2762817cb0fe56f2f",
+  "runtime/encoder.c": "c6307eaecf4a60f67ab453290cc0edb27fb4daa6598e0d4108f236cc33492f66",
+  "runtime/Ogg-LICENSE.txt": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814",
+  "runtime/QuickJS-LICENSE.txt": "598fd7fc928e4350abce36e337ba5a1346923c5c692f5be92c3d8e29ddd7c18d",
+  "runtime/swme-js.exe": "182235410ec77b93106c1b4c954660069ee574d1c7d34b0dc4ec70c9c5d8b875",
+  "runtime/swme-ogg.exe": "7e4bad1c3f0bbb3ea8fe5096282b9464aca1c677177c03bd49eb00c5317b0730",
+  "runtime/Vorbis-LICENSE.txt": "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a",
+  "runtime/worker.c": "5c73cbddeae2d310345c24af10565666c6f74ebb372d4a07c715975ac2d08c59",
+  "studio/art.gd": "3cfdeba70853d7fa0f7d1eda3a1414f86e7d4140556f20b70a98bdae01d2b40c",
+  "studio/assembly.gd": "1ac097591733f2014092c7636f56bc0860aae20d8d1706bbfd55347f36ce65dd",
+  "studio/core.gd": "b9257e9e9aa50aacb88ccacf5f3555877cf5229ec35e8381f2cfcce1443c3c5b",
+  "studio/display_list.gd": "30e8a2ecbd1a8cf557ec94e531699e7a09fe46806b3f2de42818b2de231dda1c",
+  "studio/files.gd": "568e4cbe92cb3d37760c5566233d661e12949946f7d24fe54b0434acc73eea70",
+  "studio/layout.gd": "c1affb64d514a50e758b2bf8462bd214acfa95795fdda02d7e32c5d132e741c5",
+  "studio/main.tscn": "34293f75ce7b7413cf9304e923f7c20e716e96bacd265280a5647a26277c2cb3",
+  "studio/module_host.gd": "0813d289820fd4b5feb286b2d9f44fe1b36ca7d34bbba24d770344cd2c0d44b2",
+  "studio/module_surface.gd": "1ce2b235f880f5fe2caaecb6c3eb453c30cd1e5b5fcb4ef684f3c6bac549de80",
+  "studio/roll.gd": "52890d6f4408d0c94d1b732cbe4c9fc3838200481779534be267e7a38792fa36",
+  "studio/skin.gd": "d1427ec372b7b7a490e48bde5e9b8d1e770e02c3a950ac4589969742bfcd2f66",
+  "studio/spectrum.gd": "fd616da4b53dbdf895a5811feb4a6c5fc6a2114e92ee450b4d686e60bc08da92",
+  "studio/studio.gd": "59d37318d3f0dfb5e07a0d26f36e35eb9999322943b3dd47f482beddbecab7fa",
+  "studio/trim.gd": "24302ebf9412d9e47c4a5b13b45c53fe2b0dd182f6a3c576bdba6f4c8848a36f",
+  "examples/modules/focus.swmodule": "90a2a3f2656b1c329ac221ace735feaebd86ec12e710b216b68e7a54b9b6e6c4",
+  "examples/modules/mirror.swmodule": "c950e48a79629c1ecfe2fc557c05efe401b6d1dc6426ccf04ed2ff23f390a7d4",
+  "examples/modules/orbit.swmodule": "3bfcd3216d99f82f820cadc73d98b0a93f1f9e0bb764eaf821a556e42cddcd61",
+  "examples/modules/PHASE.swmodule": "f6c3d577acbd5aca696ee5617534b871f48ab92e825e6ccc795405acf884f11d",
+  "examples/modules/review.swmodule": "ae78396becde48ff6e0343db15bc92e6db1afff0910137ce3a20266dcf1ca1da",
+  "examples/modules/tempo.swmodule": "e56cd8259e913b2750237e331d2a76961af82f3e0acba045415f955f0c236c28",
+  "tests/art.gd": "ee7b9773c110bba0624159cbffc5a2855ec77700056a43e949e21cb84c276aae",
+  "tests/domain.gd": "d43b384105456fda3d5e2a995282ffeb2ec1dd9afe6570ab412f0c6b80ea53b7",
+  "tests/editor.gd": "8d0a57fb00640f0bb0c4ad692ef5064adad6728c26b4043d8e23833549b04647",
+  "tests/extra.gd": "2d7dbb097bedbe214b1792c124b7aafaa5f897a57834aa0e6cfa3733bd6f5b4c",
+  "tests/modules.gd": "8c4640fb152d54f92b1ae1ddf591ed28768659cd7ecf3f741b5cbb38b6183a00",
+  "tests/module_screens.gd": "3412a60cc53994ff4b8391435a6a53b51440e2ada45c038c1a655f68a998c665",
+  "tests/screens.gd": "0d8f653a5d0083945c644c271ae4f32f4282e673a1517e4956b8cc6b13829b7d",
+  "tests/spectrum.gd": "1c31fa570d0470d37419a57355ffbbe7c28023e343c1af03d70672efb14a8592",
+  "project.godot": "4a0b945488ba11587350691fa4522dfcf187f07a917307afee42b8e80a5b0f26",
+  "tests.gd": "55067ca98c7446381552b2df4ee41baa186e99a813cdbe6289b08149fa0e1c40"
+ },
+ "records": [
+  {
+   "group": "Ядро и файлы",
+   "test": "Пустой документ",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · <null>",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · ",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · 12",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · false",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · []",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · {  }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · { \"events\": false }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · { \"notes\": <null> }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · { \"notes\": [\"x\"] }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · { \"events\": [{ \"time\": 1 }] }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · { \"bpm\": 0, \"notes\": [] }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · { \"notes\": [], \"timing\": [{ \"bpm\": 0, \"time\": 0 }] }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · { \"notes\": [{ \"type\": \"UP\", \"time\": -1 }] }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ без изменения документа · { \"events\": [{ \"type\": \"TEXT\", \"time\": 0, \"text\": 12 }] }",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить UP_LEFT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат UP_LEFT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить UP",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат UP",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить UP_RIGHT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат UP_RIGHT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить LEFT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат LEFT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить RIGHT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат RIGHT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить DOWN_LEFT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат DOWN_LEFT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить DOWN",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат DOWN",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить DOWN_RIGHT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат DOWN_RIGHT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить REVERSE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат REVERSE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить REVERSE_BACK",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат REVERSE_BACK",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FLASH",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FLASH",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить SHAKE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат SHAKE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить TEXT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат TEXT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность TEXT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить BLACKOUT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат BLACKOUT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность BLACKOUT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTE_SPEED",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTE_SPEED",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить BG_COLOR",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат BG_COLOR",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить DISCO",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат DISCO",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность DISCO",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить HUD_HIDE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат HUD_HIDE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить HUD_SHOW",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат HUD_SHOW",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTES_FLOW_LEFT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTES_FLOW_LEFT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTES_FLOW_RIGHT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTES_FLOW_RIGHT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTES_WAVE_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTES_WAVE_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTES_WAVE_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTES_WAVE_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTES_SPIN_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTES_SPIN_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTES_SPIN_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTES_SPIN_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTES_BOUNCE_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTES_BOUNCE_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTES_BOUNCE_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTES_BOUNCE_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить CAMERA_BOB_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат CAMERA_BOB_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить CAMERA_BOB_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат CAMERA_BOB_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTE_PUSH_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTE_PUSH_ON",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить NOTE_PUSH_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат NOTE_PUSH_OFF",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_WAVE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_WAVE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_WAVE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_GLITCH",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_GLITCH",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_GLITCH",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_RGB_SPLIT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_RGB_SPLIT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_RGB_SPLIT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_DUOTONE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_DUOTONE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_DUOTONE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_POSTERIZE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_POSTERIZE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_POSTERIZE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_ZOOM_BLUR",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_ZOOM_BLUR",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_ZOOM_BLUR",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_INVERT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_INVERT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_INVERT",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_OLD_TV",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_OLD_TV",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_OLD_TV",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_HALFTONE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_HALFTONE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_HALFTONE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_BW",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_BW",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_BW",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_PIXELATE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_PIXELATE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_PIXELATE",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_ENDING",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_ENDING",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_ENDING",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_ASH_WIND",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_ASH_WIND",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_ASH_WIND",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_AQUA",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_AQUA",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_AQUA",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Добавить FX_DREAD",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Предотвратить дубликат FX_DREAD",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность FX_DREAD",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Сохранение каталога",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Сброс",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Округление к сетке",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Множественное выделение",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Сдвиг группы до нуля",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Буфер сохраняет интервалы",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Удалить группу",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отменить удаление",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Вернуть удаление",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Новая ветка и непарный реверс",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Связь реверса",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Несколько секций BPM",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "BPM сохраняет позиции",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Граница темпа",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Дробная доля",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Обратимость и привязка 1/1",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Обратимость и привязка 1/2",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Обратимость и привязка 1/3",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Обратимость и привязка 1/4",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Обратимость и привязка 1/6",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Обратимость и привязка 1/8",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Запрет неправильного темпа []",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Запрет неправильного темпа [{ \"bpm\": 0, \"time\": 0 }]",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Запрет неправильного темпа [{ \"bpm\": -1, \"time\": 1 }]",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Запрет неправильного темпа [{ \"bpm\": 120, \"time\": 1 }, { \"bpm\": 100, \"time\": 1 }]",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Запрет неправильного темпа [{ \"bpm\": 120, \"time\": 1 }, { \"bpm\": 100, \"time\": 0 }]",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отмена карты темпа",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Повтор карты темпа",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отражение по X",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отражение по Y",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Длительность из правила",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отзыв правила",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "ZIP и Unicode",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Чтение ZIP",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Темп и дополнительные поля",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Бинарный ресурс",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Повторная запись существующего файла",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Обмен chart.json",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Проверка имён архива",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Экспорт части с динамическим BPM",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Импорт пакета из HTML",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Звук импортирован",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Точность меток",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Повторное открытие .swmap",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Побайтовое сохранение MP3",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Повреждённый архив не меняет документ",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Совместимость части A",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Запрет дубликата A",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Изменён SHA-256 A",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Совместимость части B",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Запрет дубликата B",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Изменён SHA-256 B",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Совместимость части C",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Запрет дубликата C",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Изменён SHA-256 C",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Сборка трёх частей",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Чтение проекта сборки",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Межчастевой реверс",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Повторное открытие сохранённой сборки",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Отказ при разном темпе",
+   "passed": true
+  },
+  {
+   "group": "Ядро и файлы",
+   "test": "Загрузка 50 000 нот",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Flight must advance with the transport",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Hits and FX",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Rewind",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Skipped history must match linear playback",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Whole map",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Background",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "HUD and text",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Wave position",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Spin and OFF boundary",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Show HUD",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "End of spin",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Motion does not affect scoring",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Empty map",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Isolated editor viewport",
+   "passed": true
+  },
+  {
+   "group": "Игровая сцена",
+   "test": "Native panel",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Пример",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Портретное игровое поле",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Огибающая аудио",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Старт по кнопке",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Пауза",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · В начало",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Отключение сетки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Палитра эффектов",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Выбор кисти",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Создание эффекта",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Растянуть правый край",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Растянуть левый край",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Перенос за центр",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Отмена переноса",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Повтор переноса",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Удаление правой кнопкой",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Редактор BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Вставка секции",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Некорректная позиция не принята",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Новый темп применён",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Перетащить маркер темпа",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Перемотка внутри превью",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Большое превью",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Вернуться из превью",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Метаданные",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Переименование",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Загрузка сборки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Сборка с подтверждением",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Рабочий стол · Отмена сборки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Края и привязка · Край с привязкой false",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Края и привязка · Вспышка без исходной длительности false",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Края и привязка · Отмена обоих изменений false",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Края и привязка · Край с привязкой true",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Края и привязка · Вспышка без исходной длительности true",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Края и привязка · Отмена обоих изменений true",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · До согласия права закрыты",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Видимый ID пакета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Первое подтверждение",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Запрет без отметки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Второе подтверждение",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Неверный ID",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Третье подтверждение",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Системный отзыв",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Отмена этапа 1",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Отмена этапа 2",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Модули · Отмена этапа 3",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Размер окна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Попадание в кнопки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Касание пуска",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Касание паузы",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Нота касанием",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Отмена пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Повтор пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Поворот таймлайна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Вертикальная постановка",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Открытие конструктора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Слои",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Свойства",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Файлы макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Перейти в сборку",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(390, 844) · Таймлайн в окне",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Размер окна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Попадание в кнопки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Касание пуска",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Касание паузы",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Нота касанием",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Отмена пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Повтор пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Поворот таймлайна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Вертикальная постановка",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Открытие конструктора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Слои",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Свойства",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Файлы макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Перейти в сборку",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(844, 390) · Таймлайн в окне",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Размер окна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Попадание в кнопки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Касание пуска",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Касание паузы",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Нота касанием",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Отмена пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Повтор пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Поворот таймлайна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Вертикальная постановка",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Открытие конструктора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Слои",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Свойства",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Файлы макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Перейти в сборку",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(320, 568) · Таймлайн в окне",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Размер окна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Попадание в кнопки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Касание пуска",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Касание паузы",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Нота касанием",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Отмена пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Повтор пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Поворот таймлайна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Вертикальная постановка",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Открытие конструктора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Слои",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Свойства",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Файлы макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Перейти в сборку",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(640, 360) · Таймлайн в окне",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Размер окна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Попадание в кнопки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Касание пуска",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Касание паузы",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Нота касанием",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Отмена пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Повтор пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Поворот таймлайна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Вертикальная постановка",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Открытие конструктора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Слои",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Свойства",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Файлы макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Перейти в сборку",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(360, 740) · Таймлайн в окне",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Размер окна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Попадание в кнопки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Касание пуска",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Касание паузы",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Нота касанием",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Отмена пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Повтор пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Поворот таймлайна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Вертикальная постановка",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Открытие конструктора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Слои",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Свойства",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Файлы макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Перейти в сборку",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(740, 360) · Таймлайн в окне",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Размер окна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Попадание в кнопки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Касание пуска",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Касание паузы",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Нота касанием",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Отмена пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Повтор пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Поворот таймлайна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Вертикальная постановка",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Открытие конструктора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Слои",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Свойства",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Файлы макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Перейти в сборку",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(768, 1024) · Таймлайн в окне",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Размер окна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Попадание в кнопки",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Касание пуска",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Касание паузы",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Нота касанием",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Отмена пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Повтор пальцем",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Поворот таймлайна",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Вертикальная постановка",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Открытие конструктора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Слои",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Позиция",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Свойства",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Файлы макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Перейти в сборку",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "(1024, 768) · Таймлайн в окне",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Превью над мобильной шкалой",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Превью под мобильной шкалой",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Быстрая стрелка в позиции курсора",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Отмена переноса панелей",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Повтор переноса панелей",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Чтение собственного макета",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Чтение Orbit",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Вертикальная дорожка из модуля Orbit",
+   "passed": true
+  },
+  {
+   "group": "Окна и действия",
+   "test": "Интерфейс · Отказ неполному макету",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"api\":2}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"apiMinor\":4}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"capabilities\":[\"chart.read\"]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"capabilities\":[\"core.extend\",\"network.get\"]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"capabilities\":[\"core.extend\",\"apps.dos\"]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"extensions\":[]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"extensions\":[{\"hook\":\"core.delete\"}]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"extensions\":[{\"effect\":\"none\",\"hook\":\"note.add\"}]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"extensions\":[{\"hook\":\"fx.duration\",\"seconds\":67}]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"extensions\":[{\"hook\":\"fx.duration\",\"seconds\":-9}]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"dependencies\":[{\"id\":\"a\",\"version\":\"1.0.0\"}]}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"id\":\"../name\"}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Не выданы права · {\"version\":\"bad\"}",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Устаревший запрос",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Изменение файла после показа отпечатка",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Кнопка доступа в пределах экрана · 1",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Переход пальцем к правам",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Кнопка доступа в пределах экрана · 2",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Второй шаг требует отметки",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Подтверждение без округления времени",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Одновременная загрузка частей",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Сброс флага после записи",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Событие после повторной загрузки",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Повторное сохранение архива",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Кнопка после ошибки BPM (320, 568)",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Исправление BPM (320, 568)",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Кнопка после ошибки BPM (640, 360)",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Исправление BPM (640, 360)",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Кнопка после ошибки BPM (390, 844)",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Исправление BPM (390, 844)",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Кнопка после ошибки BPM (844, 390)",
+   "passed": true
+  },
+  {
+   "group": "Модули и крайние случаи",
+   "test": "Исправление BPM (844, 390)",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Первый запуск",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Превью скрыто",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Пики звуковой волны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Масштаб и ширина как в HTML",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Выбрана исходная стрелка",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Встроенное поле title",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Встроенное поле artist",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Встроенное поле bpm",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Встроенное поле diff",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Встроенное поле offset",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Встроенное поле travel",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Встроенное поле search",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Встроенное поле time",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · title · Орбита",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Правка названия",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Отмена в верхней панели",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Повтор в верхней панели",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · bpm · 144,5",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Дробный темп",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · bpm · abc",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Недопустимый темп отклонён",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · bpm · 120",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · diff · 7",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Сложность",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · offset · 0,025",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Смещение сетки",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · offset · 0",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · travel · 990",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Время полёта",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · artist · Автор",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Имя автора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Переход в FX",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Поиск на русском",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Очистка фильтра",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Выбор эффекта",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Двойное нажатие вставляет один FX",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · duration · 1,125",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Длительность FX",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Фокус · time · 1.75",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Сдвиг через инспектор",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Захват правого края FX",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Захват левого края FX",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Удаление FX",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Возврат к событиям",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Перенос события из палитры с Ctrl",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Перенос стрелки с привязкой",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид · Выход за границы отменяет перенос",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Масштаб под курсором",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Обратное колесо",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Горизонтальная прокрутка",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Воспроизведение",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Пауза",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Переход в начало",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Позиция на волне в секундах",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Смена BPM у курсора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Динамический темп",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Маркеры на линейке",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Перенос маркера",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Отмена изменений темпа",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Вся карта",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Восстановлен масштаб",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Перетаскивание обзора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Переход к началу обзора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Ползунок масштаба",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Ползунок до тишины",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Регулировка громкости касанием",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Выделение рамкой",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Кисть",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Контекстное меню не удаляет ноту",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Подтверждение автотемпа",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Отмена автотемпа",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Синхронизация",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Генератор дополняет карту",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Навигация · Генератор отменяется одной командой",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Конструктор скрывает поля проекта",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Колонки на холсте",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Панель перенесена наверх первой колонки",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Отмена перестановки",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Повтор перестановки",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Загрузка .swui из JSON",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Порядок панелей из .swui",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Повторяющиеся панели отклонены",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Ширина колонки",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Акцент",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Скрытие колонки",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Возврат к карте",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Сборка",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Проект сборки",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Выбор части",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Последовательная сборка",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Открытие игрового экрана",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Закрытие игрового экрана",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Включение постоянного превью из настроек",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Обратное переключение из настроек",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Макеты · Карта, время, масштаб, выделение и история сохранены",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (320, 568) · Границы холста",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (320, 568) · Центры кнопок доступны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (320, 568) · Быстрый доступ к превью",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (320, 568) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (320, 568) · Вертикальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (320, 568) · Горизонтальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (320, 568) · Касание конструктора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (320, 568) · Касание редактора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (390, 844) · Границы холста",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (390, 844) · Центры кнопок доступны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (390, 844) · Быстрый доступ к превью",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (390, 844) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (390, 844) · Вертикальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (390, 844) · Горизонтальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (390, 844) · Касание конструктора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (390, 844) · Касание редактора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (740, 360) · Границы холста",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (740, 360) · Центры кнопок доступны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (740, 360) · Быстрый доступ к превью",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (740, 360) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (740, 360) · Вертикальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (740, 360) · Горизонтальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (740, 360) · Касание конструктора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (740, 360) · Касание редактора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (844, 390) · Границы холста",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (844, 390) · Центры кнопок доступны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (844, 390) · Быстрый доступ к превью",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (844, 390) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (844, 390) · Вертикальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (844, 390) · Горизонтальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (844, 390) · Касание конструктора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (844, 390) · Касание редактора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (768, 1024) · Границы холста",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (768, 1024) · Центры кнопок доступны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (768, 1024) · Быстрый доступ к превью",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (768, 1024) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (768, 1024) · Вертикальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (768, 1024) · Горизонтальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (768, 1024) · Касание конструктора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (768, 1024) · Касание редактора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (940, 610) · Границы холста",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (940, 610) · Центры кнопок доступны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (940, 610) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (940, 610) · Вертикальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (940, 610) · Горизонтальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (940, 610) · Касание конструктора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (940, 610) · Касание редактора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1024, 768) · Границы холста",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1024, 768) · Центры кнопок доступны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1024, 768) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1024, 768) · Вертикальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1024, 768) · Горизонтальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1024, 768) · Касание конструктора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1024, 768) · Касание редактора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1280, 720) · Границы холста",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1280, 720) · Центры кнопок доступны",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1280, 720) · Касание BPM",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1280, 720) · Вертикальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1280, 720) · Горизонтальный таймлайн",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1280, 720) · Касание конструктора",
+   "passed": true
+  },
+  {
+   "group": "Классический вид",
+   "test": "Классический вид (1280, 720) · Касание редактора",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Оформление · Полный размер исходного PNG",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Оформление · Значок приложения",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Оформление · Тема Лёд по умолчанию",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Оформление · Светлый текст на тёмной панели",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Чистый профиль",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Системный менеджер",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Установка через меню",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Код не запущен до согласия",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Неверный SHA-256 отклонён",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Активный ID",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Четыре изолированных скрипта",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Кадр · deck",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Вне системной полосы · deck",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Кадр · score",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Вне системной полосы · score",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Кадр · scope",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Вне системной полосы · scope",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Кадр · edit",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · установка · Вне системной полосы · edit",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · ввод · Пуск из JS",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · ввод · Пауза касанием",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · ввод · Нота с секвенсора",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · ввод · Системная отмена",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · ввод · Перенос существующей ноты",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · ввод · Растягивание эффекта PHASE",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · ввод · Перемотка PHASE",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "PHASE · ввод · Поток",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Полный конструктор",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Скрытие поверхностей",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Дерево из пакета",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Экспорт дерева без потерь",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Вставка над верхней правой панелью",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Отмена переноса",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Повтор переноса",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Выбор компонента",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Переопределение заголовка",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Копия",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Удаление копии",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Редактирование мобильной раскладки",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Сброс модуля",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Разделитель меняет размер",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · У верхней границы над всей строкой",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Свободная группа",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Разобрать группу",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Новый элемент",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Копирование между режимами",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Повторный запуск после правки",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Пресет проекта и звука",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Секвенсор (390, 844)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · leaveUI (390, 844)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · modules (390, 844)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · restoreUI (390, 844)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · undo (390, 844)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Секвенсор (844, 390)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · leaveUI (844, 390)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · modules (844, 390)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · restoreUI (844, 390)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · undo (844, 390)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Выбор панели в альбомной ориентации (844, 390)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Секвенсор (320, 568)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · leaveUI (320, 568)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · modules (320, 568)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · restoreUI (320, 568)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · undo (320, 568)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Секвенсор (740, 360)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · leaveUI (740, 360)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · modules (740, 360)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · restoreUI (740, 360)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · undo (740, 360)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Выбор панели в альбомной ориентации (740, 360)",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Конструктор SWME.UI · Выход завершает все процессы",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · tempo · манифест ",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · tempo активен",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · tempo создаёт кадр",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · orbit · манифест ",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · orbit активен",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · orbit создаёт кадр",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · review · манифест ",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · review активен",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · review создаёт кадр",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Запрос без эскалации review",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Шаг 1 · review",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Шаг 2 · review",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Шаг 3 · review",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Согласие · review",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Отзыв · review",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · mirror · манифест ",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · mirror активен",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · mirror создаёт кадр",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Запрос без эскалации mirror",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Шаг 1 · mirror",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Шаг 2 · mirror",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Шаг 3 · mirror",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Согласие · mirror",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Отзыв · mirror",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · focus · манифест ",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · focus активен",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Декларативная кнопка",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Сторонние пакеты · Пуск командой",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ · { \"api\": 3 }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ · { \"apiMinor\": 8 }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ · { \"apiMinor\": 1.5 }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ · { \"capabilities\": [\"network\"] }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ · { \"capabilities\": [\"browser.open\"] }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ · { \"dependencies\": [{ \"id\": \"missing\", \"version\": \"1.0.0\" }] }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ · { \"entry\": \"../x.js\" }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Без прав · add",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Без прав · remove",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Без прав · play",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Без прав · grid",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Без прав · seek",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Без прав · undo",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Без прав · eval",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Без прав · select",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ схемы · {  }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ схемы · { \"version\": 4 }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ схемы · { \"wide\": { \"type\": \"unknown\", \"size\": 1, \"id\": \"x\" } }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ схемы · { \"wide\": { \"type\": \"timeline\", \"size\": -1, \"id\": \"x\" } }",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Панель без объявления зависимости",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отказ неверному BPM до частичной записи",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Нет DOM, сети, Node или невыданного чтения",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Запрет фоновой команды без ввода",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Метаданные закрыты до трёх подтверждений",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Одна правка метаданных на жест",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отмена правки метаданных",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Отзыв запрещает следующую правку",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Права и валидация · Тайм-аут бесконечного цикла",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Кнопка обрезки",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Запуск кодировщика",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Открытие записанного фрагмента ",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Звуковая дорожка OGG",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Длина дорожки",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Перенос смены BPM",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Границы нот",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Укороченный FX",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Сохранение фазы первой доли",
+   "passed": true
+  },
+  {
+   "group": "Модули и конструктор",
+   "test": "Фрагмент карты и фонограммы · Исходная карта не изменена",
+   "passed": true
+  }
+ ]
+}
