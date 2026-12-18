@@ -308,6 +308,63 @@ func add(type:String,t:float,exact=false,row=0) -> bool:
 	_sync()
 	return true
 
+# The original "fromtaps" pattern uses elapsed seconds between anchors, independent of the grid.
+func fill_selected_gaps() -> int:
+	var anchors=chosen.filter(func(n): return n.type in DIRECTIONS)
+	if anchors.size()<3:
+		message="Выделите хотя бы три ноты"
+		return 0
+	anchors.sort_custom(earlier)
+	var difficulty=meta.get("difficulty",8)
+	if not number(difficulty): difficulty=8
+	var interval=0.2 if difficulty<5 else (0.175 if difficulty<=10 else 0.15)
+	var cycle=["UP","DOWN_LEFT","UP","DOWN_RIGHT"]
+	if rules.has("note.add"):
+		for i in cycle.size(): cycle[i]=reflected(cycle[i],rules["note.add"])
+	var cursor=0
+	var batch=[]
+	var has_gap=false
+	for i in range(1,anchors.size()):
+		var start=anchors[i-1]
+		var gap=anchors[i].time-start.time
+		if gap<=0.4: continue
+		has_gap=true
+		var parts=floori(gap/interval)
+		var step=gap/parts
+		var previous=start.type
+		for j in range(1,parts):
+			var kind=cycle[cursor%cycle.size()]
+			cursor+=1
+			if kind==previous:
+				kind=cycle[cursor%cycle.size()]
+				cursor+=1
+			previous=kind
+			var t=roundf((start.time+step*j)*1000.0)/1000.0
+			if _near_note(t,kind): continue
+			if batch.size()>=5000 or data.notes.size()+batch.size()>=250000:
+				message="Слишком много нот. Сократите выделение"
+				return 0
+			batch.append({"time":t,"type":kind})
+	if batch.is_empty():
+		message="Все позиции заняты" if has_gap else "Нет пауз длиннее 0,4 с"
+		return 0
+	checkpoint()
+	data.notes.append_array(batch)
+	chosen=batch
+	_sync()
+	message="Добавлено нот · "+str(batch.size())
+	return batch.size()
+
+func _near_note(t:float,kind:String) -> bool:
+	var index=data.notes.bsearch_custom({"time":t-0.04},earlier)
+	while index<data.notes.size():
+		var n=data.notes[index]
+		if n.time>t+0.04: break
+		var delta=absf(n.time-t)
+		if delta<0.003 or (kind==n.type and delta<0.04): return true
+		index+=1
+	return false
+
 func index_of(item) -> int:
 	for i in chosen.size():
 		if is_same(chosen[i],item): return i

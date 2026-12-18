@@ -1183,6 +1183,12 @@ func sync_grid():
 	h.menu("Ритм и привязка",h.rhythm)
 	h.info("Меняется только начало сетки. Позиции нот и следующих точек темпа сохранятся.")
 
+func fill_selection():
+	if h.doc.fill_selected_gaps()>0:
+		h.hand=false
+		h.multi=true
+	h.notify(h.doc.message)
+
 func generator():
 	h.sheet("Генератор нот",func():
 		var a=h.num("a")
@@ -1209,6 +1215,8 @@ func generator():
 	h.info("Цикл ← ↑ → ↓ по карте темпа. Занятые позиции пропускаются.")
 	h.menu("По частотам и атакам",h.attack_form)
 	h.menu("Записать тапами",h.start_take)
+	if not h.compact and not OS.has_feature("mobile"):
+		h.menu("Заполнить паузы в выделении · от 3 нот",fill_selection)
 	h.entry("a","От, с",snappedf(h.time,0.000001))
 	h.entry("b","До, с",snappedf(h.duration,0.000001))
 	h.entry("step","Шаг в долях",1.0)
