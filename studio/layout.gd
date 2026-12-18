@@ -66,9 +66,9 @@ func resume(v):
 func use(layout):
 	clear_selection()
 	test_view=false
-	ui=layout
+	ui=h.mobile_layout(layout) if h.fixed_layout else layout
 	focus_panel=""
-	original=layout.duplicate(true)
+	original=ui.duplicate(true)
 	past=[]
 	future=[]
 	h.modules.stop_all()
@@ -187,6 +187,7 @@ func editor():
 	if slim: tools.remove_at(2)
 	if h.fixed_layout:
 		tools=tools.filter(func(a): return a[0]!="builder")
+		if m.active=="studio.phase": tools.append(["more","","more"])
 	var low=h.size.y<510 and h.modules.active=="studio.phase"
 	if low: tools.push_front(["switchPanel","","stack"])
 	var xx=w-7

@@ -27,6 +27,10 @@ func load_prefs():
 	classic=true
 	for key in ["wide","compact"]: prefs[key].vertical=false
 
+func note_name(k:String) -> String:
+	if spectrum and (k in Core.FX or k in Core.EVENTS): return spectrum.short_name(k)
+	return super.note_name(k)
+
 func loaded(path:String):
 	super.loaded(path)
 	note_scroll=0.0
@@ -36,7 +40,9 @@ func loaded(path:String):
 	preview_large=landscape
 
 func _resize():
+	var resume_playing=dragging.get("was_playing",false)
 	super._resize()
+	if resume_playing and not playing: playback()
 	vertical=false
 	small_height=size.y<512
 	var wide=size.x>size.y
@@ -45,12 +51,36 @@ func _resize():
 		landscape=wide
 		if page=="editor": preview_large=wide
 		if modules:
+			if modules.capture in modules.workers:
+				modules.workers[modules.capture].event("pointercancel",{"x":0,"y":0,"buttons":0,"pointerId":1})
 			modules.capture=""
 			modules.touch=-1
 	targets.clear()
 
 func editing_tracks():
 	return page=="editor" and not preview_large and not board.working
+
+# Only adapt the host's copy of the validated layout. The installed package,
+# its hash and the desktop preset stay intact. Removed panels never start.
+func mobile_layout(layout):
+	for key in ["compact","wide"]:
+		var root=layout[key]
+		if not keep_panel(root):
+			layout[key]={"id":"timeline","type":"timeline","size":1,"style":root.get("style",{})}
+	return layout
+
+func keep_panel(node):
+	if node.type=="inspector": return false
+	if node.type=="module" and node.module=="studio.phase":
+		return node.get("part","") not in ["scope","edit"]
+	if node.type!="group": return true
+	node.children=node.children.filter(keep_panel)
+	if node.children.is_empty(): return false
+	# Return the former side column's height to the sequencer in portrait.
+	for item in node.children:
+		if item.type=="module" and item.module=="studio.phase" and item.get("part")=="score" and node.axis=="col":
+			item.size=86
+	return true
 
 func _draw():
 	if board.working and page=="editor" and not preview_large:
@@ -94,7 +124,9 @@ func header():
 	if not small_height:
 		draw_rect(Rect2(0,0,w,48),SURFACE)
 		draw_texture_rect(art.texture("swme"),Rect2(12,10,28,28),false)
-		label(Rect2(48,0,w-200,48),doc.data.get("title","Карта"),16,TXT,true)
+		label(Rect2(48,0,w-220,48),doc.data.get("title","Карта"),16,TXT,true)
+		var title_w=font_bold.get_string_size(str(doc.data.get("title","Карта")).left(150),HORIZONTAL_ALIGNMENT_LEFT,-1,16).x
+		symbol(Vector2(minf(60+title_w,w-160),24),"down",DIM,16)
 		hit(Rect2(0,0,w-150,48),"files",null,"Файлы")
 		icon_hit(Rect2(w-148,0,48,48),"undo","undo","Отменить",false,not doc.history.is_empty())
 		icon_hit(Rect2(w-100,0,48,48),"redo","redo","Повторить",false,not doc.future.is_empty())
@@ -105,8 +137,9 @@ func header():
 	draw_rect(Rect2(0,top,w,ht),SURFACE)
 	icon_hit(Rect2(4,cy-24,44,48),"start","start","В начало")
 	play_button(Rect2(48,cy-24,48,48))
-	spectrum.draw_text(Rect2(108,cy-21,102,23),stamp(time),16,TXT,true,false,spectrum.mono_bold)
-	spectrum.draw_text(Rect2(108,cy+2,102,18),stamp(duration),12,DIM,false,false,spectrum.mono)
+	var timer=100 if w<350 else 108
+	spectrum.draw_text(Rect2(timer,cy-21,102,23),stamp(time),14 if w<350 or time>=6000 else 16,TXT,true,false,spectrum.mono_bold)
+	spectrum.draw_text(Rect2(timer,cy+2,102,18),stamp(duration),12,DIM,false,false,spectrum.mono)
 	var bpm=str(doc.segment(time).bpm).trim_suffix(".0")
 	var bw=minf(104,w-246)
 	var bx=w-56-bw
@@ -118,6 +151,10 @@ func header():
 		for i in 3:
 			var key=["files","undo","redo"][i]
 			icon_hit(Rect2(bx-136+i*44,cy-22,44,44),key,"folder" if i==0 else key,["Файлы","Отменить","Повторить"][i])
+	elif not small_height and w>=560:
+		spectrum.chip(Rect2(bx-232,cy-22,92,44),"grid","Сетка","grid",2 if doc.snapping else 3)
+		spectrum.chip(Rect2(bx-136,cy-22,56,44),"division","1/"+str(doc.division),"",3)
+		spectrum.chip(Rect2(bx-76,cy-22,68,44),"rate",str(rate)+"×","",3)
 	top+=ht
 	if module_name:
 		draw_rect(Rect2(0,top,w,40),Color("332332"))
@@ -185,7 +222,7 @@ func draw_tracks():
 	var tiny=size.y-top<336
 	var left=48.0 if w<600 else 64.0
 	var ruler_h=44.0 if small_height else (56.0 if size.y<700 else 72.0)
-	var shelf_h=56.0 if small_height else (104.0 if size.y<680 else 152.0)
+	var shelf_h=56.0 if small_height else 104.0
 	var strip_h=32.0 if tiny else 44.0
 	var overview_h=40 if size.y>=728 else 0
 	var room=size.y-top-ruler_h-shelf_h-strip_h-overview_h
@@ -300,33 +337,16 @@ func draw_tray():
 		var full=Rect2(px,y,lengths[i],44)
 		px+=lengths[i]+8
 		var r=full.intersection(clip)
-		if r.size.x<8: continue
+		if r.size.x<36: continue
 		var selected=key==(fx_tool if tab_fx else event_tool)
 		box(r,RAISED.lerp(tint,0.14) if selected else RAISED,12,Color(tint,0.62) if selected else Color.TRANSPARENT)
-		if r.size.x>=34:
-			symbol(Vector2(r.position.x+18,y+22),"fx" if tab_fx else "event",tint,18)
+		symbol(Vector2(r.position.x+18,y+22),"fx" if tab_fx else "event",tint,18)
+		if r.size.x>=80:
 			label(Rect2(r.position.x+32,y,r.size.x-38,44),spectrum.short_name(key),13,TXT,selected)
 		hit(r,"trayItem",key,spectrum.short_name(key))
 	if tray_max>0:
 		var thumb=maxf(28,clip.size.x*clip.size.x/width)
 		box(Rect2(x+tray_scroll/tray_max*(clip.size.x-thumb),y+47,thumb,2),Color(DIM,0.47),1)
-	if tray.size.y<140: return
-	y=tray.end.y-48
-	var name="Свойства"
-	if doc.chosen.size()==1:
-		var key=doc.chosen[0].type
-		name=(note_name(key) if key in Core.DIRECTIONS else spectrum.short_name(key))+"  ·  "+stamp(doc.chosen[0].time)
-	elif doc.chosen: name="Выбрано · "+str(doc.chosen.size())
-	var tools=[["inspect","pen","Свойства"],["multi","multi","Выделение"],["duplicate","copy","Копия"],["remove","trash","Удалить"]]
-	var extra=w-3*48
-	for i in tools.size():
-		var a=tools[i]
-		var rr=Rect2(0,y,extra,48) if i==0 else Rect2(extra+(i-1)*48,y,48,48)
-		if i==0:
-			symbol(Vector2(24,y+24),a[1],DIM,20)
-			label(Rect2(44,y,extra-52,48),name,13,TXT,true)
-			hit(rr,"inspect",null,"Свойства")
-		else: icon_hit(rr,a[0],a[1],a[2],i==1 and multi,i<2 or not doc.chosen.is_empty())
 
 func draw_drop():
 	var key=dragging.value
@@ -357,6 +377,15 @@ func press(p,ctrl=false,shift=false,middle=false):
 			dragging.scroll=tray_scroll
 			dragging.mode=""
 
+func _gui_input(e:InputEvent):
+	# A cancelled scrub or a second finger must not leave playback paused.
+	var resume_playing=dragging.get("was_playing",false)
+	var cancel=e is InputEventScreenTouch and (e.canceled or (e.pressed and not touch_points.is_empty()))
+	super._gui_input(e)
+	if cancel:
+		if resume_playing and not playing: playback()
+		queue_redraw()
+
 func move_at(p,ctrl=false):
 	if editing_tracks() and dragging:
 		var diff=p-gesture_start
@@ -372,6 +401,9 @@ func move_at(p,ctrl=false):
 					return
 				"trayItem":
 					if dragging.mode=="": dragging.mode="scroll" if absf(diff.x)>absf(diff.y) else "drop"
+					if dragging.mode=="scroll" and p.y<tray.position.y-4:
+						dragging.mode="drop"
+						tray_scroll=dragging.scroll
 					if dragging.mode=="scroll": tray_scroll=clampf(dragging.scroll-diff.x,0,tray_max)
 					queue_redraw()
 					return
@@ -380,6 +412,12 @@ func move_at(p,ctrl=false):
 func release_at(p,ctrl=false):
 	if editing_tracks() and dragging:
 		var g=dragging
+		if g.id=="object" and g.get("grip","")=="" and (p-gesture_start).length()>7:
+			var kind=track_index(g.value)
+			if not plot.has_point(p) or (kind>=10 and drop_row(p,kind)<0):
+				dragging={}
+				queue_redraw()
+				return
 		if g.id in ["trayItem","more","fx","events"] or (g.id=="plot" and row_at(p)<0):
 			move_at(p,ctrl)
 			dragging={}
@@ -404,6 +442,7 @@ func action(id:String,v=null):
 			return
 		"addFX":
 			if doc.add_row(1):
+				if not tab_fx: tray_scroll=0
 				tab_fx=true
 				reveal_row=row_count()-1
 			else: notify("Уже 8 дорожек FX")
@@ -418,16 +457,21 @@ func action(id:String,v=null):
 	queue_redraw()
 
 func more_menu():
+	if modules.active=="studio.phase":
+		phase_tools()
+		return
 	sheet("Инструменты",Callable(),"","mobileMenu")
 	var items=[
 		["files","Файлы"],["export","Экспорт"],["project","Карта"],["assembly","Сборка"],
-		["modules","Модули"],["settings","Настройки"],["inspect","Свойства"],["palette","Палитра"],
+		["modules","Модули"],["settings","Настройки"],["palette","Палитра"],
 		["undo","Отменить"],["redo","Повторить"],["multi","Выделение"],["hand","Панорама"],
 		["duplicate","Дубликат"],["remove","Удалить"],["copySelection","Копировать"],["pasteSelection","Вставить"],
 		["grid","Привязка "+("вкл" if doc.snapping else "выкл")],["division","Шаг 1/"+str(doc.division)],
 		["tempo","Карта темпа"],["addBpm","+ BPM"],["zin","Приблизить"],["zout","Отдалить"],
 		["fitAll","Вся карта"],["rate","Скорость "+str(rate)+"×"],["rows","Дорожки"],["rhythm","Ритм"],
 		["audio","Музыка"],["generate","Генератор"],["report","Проверка"],["helpMobile","Жесты"]]
+	if doc.chosen: items.insert(6,["inspect","Изменить"])
+	else: items.insert(6,["sync","Сдвиг"])
 	var row
 	for i in items.size():
 		if i%2==0: row=stack(form_stack,true)
@@ -435,6 +479,37 @@ func more_menu():
 		var b=menu(items[i][1],action.bind(id),id=="multi" and multi or id=="hand" and hand,row)
 		b.custom_minimum_size.y=48
 		b.name="Mobile_"+id
+
+func phase_tools():
+	sheet("PHASE",Callable(),"","phaseTools")
+	if doc.chosen:
+		menu("Изменить выделенное",inspect_form,true)
+		var row=stack(form_stack,true)
+		menu("Дубликат",duplicate_selected,false,row)
+		menu("Удалить",doc.remove,false,row)
+	for key in ["fxbrush","eventbrush"]:
+		var cfg=modules.registry["studio.phase"].get("settings",{}).get(key,{})
+		if cfg.get("type")=="enum":
+			menu("Эффекты" if key=="fxbrush" else "События",phase_palette.bind(key))
+	menu("Карта темпа",tempo_form)
+	menu("Параметры PHASE",modules.config.bind("studio.phase"))
+
+func phase_palette(key):
+	var id="studio.phase"
+	if modules.active!=id: return
+	var cfg=modules.registry[id].settings[key]
+	sheet("Эффекты" if key=="fxbrush" else "События")
+	for k in cfg.options:
+		if k in Core.FX or k in Core.EVENTS:
+			menu(note_name(k),phase_brush.bind(key,k),modules.options[id].get(key,cfg.default)==k)
+
+func phase_brush(key,k):
+	var id="studio.phase"
+	if modules.active!=id or not modules.check_value(modules.registry[id].settings[key],k): return
+	modules.options[id][key]=k
+	modules.generation+=1
+	modules.save()
+	notify("Кисть · "+note_name(k))
 
 func jump_to_issue(obj):
 	super.jump_to_issue(obj)
