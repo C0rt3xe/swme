@@ -21,6 +21,9 @@ var dirty := false
 var rules := {}
 var message := ""
 var issues:Array = []
+var issue_items:Array = []
+var rows=[1,1]
+const MAX_ROWS=8
 var last_time := 0.0
 
 static func blank() -> Dictionary:
@@ -77,12 +80,81 @@ func load_map(chart,metadata={}) -> bool:
 	future.clear()
 	chosen.clear()
 	clipboard.clear()
+	rows=[1,1]
+	var saved=meta.get("swmeEditorRows")
+	if saved is Dictionary and saved.get("version")==1:
+		meta.erase("swmeEditorRows")
+		var counts=saved.get("counts")
+		var offsets=saved.get("offsets")
+		if counts is Array and counts.size()==2 and offsets is Array and offsets.size()==data.events.size() and number(counts[0]) and number(counts[1]):
+			rows=[clampi(int(counts[0]),1,MAX_ROWS),clampi(int(counts[1]),1,MAX_ROWS)]
+			for i in data.events.size():
+				var obj=data.events[i]
+				if number(offsets[i]): set_row(obj,clampi(int(offsets[i]),0,rows[group_of(obj)]-1))
+	for obj in data.events:
+		var k=group_of(obj)
+		var idx=row_of(obj)
+		rows[k]=maxi(rows[k],idx+1)
+		if obj.has("_l"): set_row(obj,idx)
 	_sync(false)
 	return true
+
+static func group_of(item):
+	return 1 if item.type in FX else 0
+static func row_of(item):
+	var n=item.get("_l",0)
+	return clampi(int(n),0,MAX_ROWS-1) if number(n) else 0
+static func set_row(item,index):
+	if index>0: item["_l"]=index
+	else: item.erase("_l")
+
+func game_chart():
+	var result=data.duplicate(true)
+	for key in ["notes","events"]:
+		for x in result[key]:
+			x.erase("_l")
+			x.erase("_swme2")
+	return result
+
+func add_row(group):
+	if group not in [0,1] or rows[group]>=MAX_ROWS: return false
+	checkpoint()
+	rows[group]+=1
+	_sync()
+	return true
+
+func delete_row(group,index):
+	if group not in [0,1] or rows[group]<=1 or index<0 or index>=rows[group]: return false
+	for item in data.events:
+		if group_of(item)==group and row_of(item)==index: return false
+	checkpoint()
+	rows[group]-=1
+	for item in data.events:
+		if group_of(item)==group and row_of(item)>index: set_row(item,row_of(item)-1)
+	_sync()
+	return true
+
+func pack_rows():
+	checkpoint()
+	var ends=[[],[]]
+	for obj in data.events:
+		var group=ends[group_of(obj)]
+		var idx=0
+		while idx<group.size() and group[idx]>obj.time+0.000001: idx+=1
+		if idx==group.size() and idx<MAX_ROWS: group.append(0.0)
+		if idx>=MAX_ROWS: idx=group.find(group.min())
+		set_row(obj,idx)
+		group[idx]=maxf(group[idx],obj.time+maxf(0.12,length_of(obj)))
+	rows=[maxi(1,ends[0].size()),maxi(1,ends[1].size())]
+	_sync()
 
 func points() -> Array:
 	if data.get("timing",[]).size()>1: return data.timing.duplicate(true)
 	return [{"time":data.gridOffset,"bpm":data.bpm}]
+
+func _issue(obj,detail):
+	issues.append(detail)
+	issue_items.append(obj)
 
 func _sync(modified=true):
 	data.notes.sort_custom(earlier)
@@ -95,6 +167,7 @@ func _sync(modified=true):
 			phase+=(pt.time-last.time)*last.bpm/60.0
 		segments.append({"time":pt.time,"bpm":pt.bpm,"beat":phase})
 	issues.clear()
+	issue_items.clear()
 	last_time=0
 	var backs:Array=[]
 	for note in data.notes:
@@ -104,12 +177,12 @@ func _sync(modified=true):
 		for x in data[key]:
 			last_time=maxf(last_time,x.time+x.get("duration",0))
 			var tag=x.type+"@"+str(roundi(x.time*1000000))
-			if seen.has(tag): issues.append("Повтор "+tag.get_slice("@",0)+" · "+str(x.time)+" с")
+			if seen.has(tag): _issue(x,"Повтор "+tag.get_slice("@",0)+" · "+str(x.time)+" с")
 			seen[tag]=true
 			if x.type=="REVERSE":
 				var i=backs.bsearch(x.time,false)
-				if i==backs.size() or backs[i]>time_at(beat_at(x.time)+128.0): issues.append("Нет REVERSE_BACK после "+str(x.time)+" с")
-			if x.type not in DIRECTIONS and x.type not in EVENTS and x.type not in FX: issues.append("Неизвестный тип "+x.type)
+				if i==backs.size() or backs[i]>time_at(beat_at(x.time)+128.0): _issue(x,"Нет REVERSE_BACK после "+str(x.time)+" с")
+			if x.type not in DIRECTIONS and x.type not in EVENTS and x.type not in FX: _issue(x,"Неизвестный тип "+x.type)
 	revision+=1
 	dirty=modified
 	changed.emit()
@@ -151,7 +224,7 @@ func snap(t:float,exact=false) -> float:
 	return best
 
 func _state() -> Array:
-	return [data.duplicate(true),meta.duplicate(true)]
+	return [data.duplicate(true),meta.duplicate(true),rows.duplicate()]
 
 func checkpoint():
 	history.append(_state())
@@ -167,6 +240,7 @@ func undo(redo=false) -> bool:
 	var old=source.pop_back()
 	data=old[0]
 	meta=old[1]
+	rows=old[2]
 	chosen.clear()
 	_sync()
 	return true
@@ -208,7 +282,7 @@ static func reflected(type:String,axis:String) -> String:
 	if type.contains(a): return type.replace(a,b)
 	return type.replace(b,a)
 
-func add(type:String,t:float,exact=false) -> bool:
+func add(type:String,t:float,exact=false,row=0) -> bool:
 	message=""
 	if type not in DIRECTIONS and type not in EVENTS and type not in FX: return false
 	t=snap(t,exact)
@@ -228,6 +302,7 @@ func add(type:String,t:float,exact=false) -> bool:
 	if type=="BG_COLOR": obj.color="#a993ff"
 	if type=="NOTE_SPEED": obj.speed=1.0
 	checkpoint()
+	if type not in DIRECTIONS: set_row(obj,clampi(row,0,rows[group_of(obj)]-1))
 	lane.append(obj)
 	chosen=[obj]
 	_sync()
@@ -275,11 +350,13 @@ func paste(t:float) -> bool:
 	_sync()
 	return true
 
-func shift(dt:float):
+func shift(dt:float,row=-1):
 	if chosen.is_empty() or not is_finite(dt): return
 	for n in chosen: dt=clampf(dt,-n.time,86400.0-n.time)
-	if absf(dt)<0.00000001: return
+	var change_row=chosen.size()==1 and chosen[0].type not in DIRECTIONS and row>=0 and row<rows[group_of(chosen[0])] and row!=row_of(chosen[0])
+	if absf(dt)<0.00000001 and not change_row: return
 	checkpoint()
+	if change_row: set_row(chosen[0],row)
 	for n in chosen: n.time+=dt
 	_sync()
 
@@ -291,6 +368,7 @@ func edit(item:Dictionary,patch:Dictionary) -> bool:
 	if item.type in DIRECTIONS and candidate.type not in DIRECTIONS: return false
 	checkpoint()
 	item.merge(patch,true)
+	if item.has("_l"): set_row(item,mini(row_of(item),rows[group_of(item)]-1))
 	_sync()
 	return true
 
@@ -299,6 +377,8 @@ func replace_tracks(notes:Array,events:Array):
 	checkpoint()
 	data.notes=notes.duplicate(true)
 	data.events=events.duplicate(true)
+	for obj in data.events:
+		if obj.has("_l"): set_row(obj,mini(row_of(obj),rows[group_of(obj)]-1))
 	chosen.clear()
 	_sync()
 	return true

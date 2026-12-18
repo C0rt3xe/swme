@@ -169,12 +169,10 @@ static func save_text(path:String,text:String) -> bool:
 
 func save(path:String,doc) -> bool:
 	error="Ошибка записи. Проверьте место и права на папку"
-	var chart=doc.data.duplicate(true)
-	for key in ["notes","events"]:
-		for x in chart[key]:
-			x.erase("_l")
-			x.erase("_swme2")
+	var chart=doc.game_chart()
 	var metadata=doc.meta.duplicate(true)
+	if doc.rows!=[1,1]:
+		metadata.swmeEditorRows={"version":1,"counts":doc.rows,"offsets":doc.data.events.map(func(o):return doc.row_of(o))}
 	metadata.title=chart.title
 	metadata.artist=chart.artist
 	var json=JSON.stringify(chart,"",false,true)

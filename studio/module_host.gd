@@ -357,6 +357,7 @@ func refresh_chart():
 			var id=str(d.revision)+"_"+str(list.size())
 			by_id[id]=o
 			var item={"id":id,"data":o.duplicate(true),"kind":"note" if o.type in Core.DIRECTIONS else ("fx" if o.type in Core.FX or o.type in ["BLACKOUT","DISCO"] else "event")}
+			item.data.erase("_l")
 			if o.type=="REVERSE":
 				item.flow="reverse"
 				prev=id

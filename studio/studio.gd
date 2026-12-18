@@ -13,6 +13,7 @@ var list_scroll:=0
 var assembly_scroll:=0
 var playing=false
 var rate:=1.0
+var clicks=preload("res://studio/click_track.gd").new()
 var volume:=0.45
 var follow:=true
 var has_sound:=false
@@ -77,7 +78,10 @@ func _ready():
 	if OS.has_feature("mobile"):
 		use_scale=clampf(float(DisplayServer.screen_get_dpi())/165.0,1.0,minf(3.5,minf(w.size.x,w.size.y)/320.0))
 		w.content_scale_factor=use_scale
+	clicks.setup(self)
 	load_prefs()
+	clicks.metro=prefs.get("metro")==true
+	clicks.notes=prefs.get("ticks")==true
 	if prefs.get("favorite") is Array:
 		for k in prefs.favorite:
 			if k in Core.DIRECTIONS+Core.EVENTS+Core.FX: favorite.append(k)
@@ -110,7 +114,7 @@ func load_prefs():
 			if Core.number(old.get("sound")): prefs.sound=clampf(old.sound,0,1)
 			if old.get("classic") is bool: classic=old.classic
 			if old.get("follow") is bool: prefs.follow=old.follow
-			for k in ["delay_ms","favorite","snap_mode"]:
+			for k in ["delay_ms","favorite","snap_mode","metro","ticks"]:
 				if old.has(k):prefs[k]=old[k]
 	volume=prefs.sound
 	follow=prefs.follow
@@ -127,6 +131,8 @@ func valid_layout(v):
 	return true
 
 func save_prefs():
+	prefs.metro=clicks.metro
+	prefs.ticks=clicks.notes
 	prefs.favorite=favorite.duplicate()
 	prefs.snap_mode=doc.snap_mode
 	prefs.delay_ms=delay_ms
@@ -238,10 +244,40 @@ func write_draft():
 	notify("Ошибка автосохранения")
 	return false
 
+func local_slot(index):
+	return "user://"+("test-"+str(get_instance_id())+"-" if test_mode else "")+"slot-"+str(index)+".swmap"
+
+func store_slot(index):
+	if not index in [1,2,3]: return false
+	var ok=files.save(local_slot(index),doc)
+	notify("Копия сохранена   ·   "+str(index) if ok else files.error)
+	return ok
+
+func remove_slot(index):
+	if index in [1,2,3]:
+		if DirAccess.remove_absolute(ProjectSettings.globalize_path(local_slot(index)))!=OK: notify("Не удалось удалить копию")
+
+func slots_menu():
+	sheet("Локальные копии")
+	info("Сохраняются карта, фон и музыка. Автосохранение работает отдельно.")
+	for index in range(1,4):
+		var path=local_slot(index)
+		var exists=FileAccess.file_exists(path)
+		var title="Копия "+str(index)
+		if exists:
+			var stamp_local=Time.get_datetime_string_from_unix_time(FileAccess.get_modified_time(path)+int(Time.get_time_zone_from_system().bias)*60,true)
+			info(title+"    ·    "+stamp_local.left(16),accent)
+			menu("Открыть",protect.bind(load_path.bind(path)))
+			var row=stack(form_stack,true)
+			menu("Заменить",confirm.bind("Заменить копию?",title,store_slot.bind(index),"Заменить"),false,row)
+			menu("Удалить",confirm.bind("Удалить копию?",title,remove_slot.bind(index),"Удалить"),false,row)
+		else: menu("Сохранить   ·   "+title,store_slot.bind(index))
+
 func recovery_prompt():
 	confirm("Продолжить работу?","В SWME есть локальный черновик. Его можно открыть и позже через меню файлов.",func(): load_path(DRAFT),"Открыть черновик","Позже")
 
 func seek_to(t:float,track=true):
+	clicks.reset()
 	time=clampf(t,0,duration)
 	if playing and has_sound: audio.play(time)
 	if track and (time<offset or time>offset+span()*0.96): pan_to(time-span()*0.24)
@@ -249,6 +285,7 @@ func seek_to(t:float,track=true):
 	queue_redraw()
 
 func pause():
+	clicks.reset()
 	playing=false
 	if is_instance_valid(audio): audio.stop()
 	queue_redraw()
@@ -259,6 +296,7 @@ func playback():
 		return
 	if time>=duration-0.002: seek_to(0)
 	playing=true
+	clicks.advance(doc,time,volume)
 	if has_sound:
 		audio.pitch_scale=rate
 		audio.play(time)
@@ -295,6 +333,9 @@ func _process(delta):
 		if has_sound:
 			t=maxf(time,audio.get_playback_position()+(AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency())*rate)
 		time=minf(t,duration)
+		if clicks.metro or clicks.notes:
+			var ahead=rate*AudioServer.get_output_latency() if has_sound else 0.0
+			clicks.advance(doc,minf(time+ahead,duration),volume)
 		if time>=duration: pause()
 		if follow and page=="editor" and dragging.is_empty() and (time<offset or time>offset+span()*0.83): pan_to(time-span()*0.22)
 		if game_panel.visible: game.sync_time(time)
@@ -842,7 +883,7 @@ func save_path(path,mode):
 		cutter.start(path)
 		return
 	if mode in ["export","json"]:
-		if not (Files.save_text(path,JSON.stringify(doc.data,"",false,true)) if mode=="json" and path.begins_with("content://") else files.save(path,doc)):
+		if not (Files.save_text(path,JSON.stringify(doc.game_chart(),"",false,true)) if mode=="json" and path.begins_with("content://") else files.save(path,doc)):
 			notify(files.error)
 			return
 		if mode=="export":
@@ -928,6 +969,7 @@ func file_menu():
 	menu("Новая карта",func(): protect(new_chart))
 	menu("Пример   ·   Polar Orbit",func(): protect(example))
 	if FileAccess.file_exists(DRAFT): menu("Восстановить черновик",func(): protect(func(): load_path(DRAFT)))
+	menu("Локальные копии",slots_menu)
 	menu("Экспортировать .swmap",func(): file_dialog("export"))
 	menu("Сохранить chart.json без музыки",func(): file_dialog("json"))
 	menu("Параметры карты",project_form)
@@ -1072,13 +1114,47 @@ func pick_replace(k,replace):
 	if replace and doc.chosen.size()==1: doc.edit(doc.chosen[0],{"type":k})
 	else: pick(k)
 
+func place_on_row(kind,point,exact):
+	var row=drop_row(point,track_index({"type":kind}))
+	if not doc.add(kind,at(point),exact,maxi(0,row)): notify(doc.message)
+
+func rows_menu():
+	sheet("Ряды событий и FX")
+	menu("Разнести пересечения по рядам",doc.pack_rows,true)
+	for group in 2:
+		var count=doc.rows[group]
+		info(("События" if group==0 else "FX")+"   ·   "+str(count),accent)
+		if count<Core.MAX_ROWS: menu("Добавить ряд",doc.add_row.bind(group))
+		var occupied={}
+		for item in doc.data.events:
+			if Core.group_of(item)==group: occupied[Core.row_of(item)]=true
+		for index in count:
+			if count>1 and index not in occupied: menu("Удалить пустой ряд "+str(index+1),doc.delete_row.bind(group,index))
+	info("Перетащите объект за центр в другой ряд его группы. В каждой группе до 8 рядов. Раскладка сохраняется в .swmap.")
+
+func jump_to_issue(obj):
+	pause()
+	page="editor"
+	preview_large=false
+	doc.select(obj)
+	seek_to(obj.time)
+	pan_to(time-span()*0.25)
+	queue_redraw()
+
 func show_report():
 	sheet("Проверка карты")
 	var issues=doc.issues.duplicate()
-	if has_sound and doc.last_time>duration: issues.append("Есть объекты после конца фонограммы")
+	var items=doc.issue_items.duplicate()
+	if has_sound and doc.last_time>duration:
+		for lane in [doc.data.notes,doc.data.events]:
+			for item in lane:
+				if item.time+item.get("duration",0)>duration:
+					issues.append("За концом аудио · "+stamp(item.time))
+					items.append(item)
+					break
 	info("Нот  "+str(doc.data.notes.size())+"     Событий и FX  "+str(doc.data.events.size()))
 	info("Замечаний  ·  "+str(issues.size()) if issues else "Ошибок в структуре карты не обнаружено",GOLD if issues else MINT)
-	for i in mini(issues.size(),75): info(issues[i])
+	for i in mini(issues.size(),75): menu(issues[i].left(64),jump_to_issue.bind(items[i]))
 	if issues.size()>75: info("Показаны первые 75 замечаний")
 
 func toggle_look():
@@ -1102,6 +1178,7 @@ func settings():
 	info("Вид редактора    ·    "+("Классический" if classic else "Постоянное превью"))
 	menu("Включить постоянное превью" if classic else "Вернуть классический вид",toggle_look)
 	menu("Ритм · запись и привязка",rhythm)
+	menu("Ряды событий и FX",rows_menu)
 	menu("Краткий гид",guide)
 	info("Цвет интерфейса")
 	for i in THEMES.size():
@@ -1133,7 +1210,7 @@ func more_menu():
 			["zin","Приблизить"],["zout","Отдалить"],
 			["start","В начало"],["rate","Скорость  "+str(rate)+"×"],
 			["audio","Песня…"],["generate","Генератор"],
-			["report","Проверка"],["settings","Настройки"]]
+			["report","Проверка"],["settings","Настройки"],["rows","Ряды FX"],["rhythm","Ритм"]]
 		var row
 		for i in tools.size():
 			if i%2==0: row=stack(form_stack,true)
@@ -1434,6 +1511,8 @@ func action(id:String,v=null):
 		"more": more_menu()
 		"settings": settings()
 		"report": show_report()
+		"rows": rows_menu()
+		"rhythm": rhythm()
 		"modules": modules_menu()
 		"revoke": revoke()
 		"export","audio","partOpen","asmSave": file_dialog(id)
@@ -1713,6 +1792,8 @@ func move_at(p,ctrl=false):
 				drag_delta=doc.snap(n.time+z,ctrl)-n.time
 				if dragging.grip=="start": drag_delta=minf(dragging.initial_duration-0.01,drag_delta)
 				else:
+					dragging.row=drop_row(p,track_index(n)) if doc.chosen.size()==1 else -1
+					if dragging.row>=0 and absf(axis(delta))<4: drag_delta=0.0
 					for obj in doc.chosen: drag_delta=maxf(-obj.time,drag_delta)
 		_:
 			if sidebar.has_point(gesture_start): list_scroll=int(before_drag-delta.y/35)
@@ -1731,11 +1812,11 @@ func release_at(p,ctrl=false):
 		"object":
 			var n=g.value
 			if drag_ready:
-				if absf(drag_delta)>0.0000001:
+				if absf(drag_delta)>0.0000001 or g.get("row",-1)>=0:
 					match g.grip:
 						"start": doc.edit(n,{"time":n.time+drag_delta,"duration":g.initial_duration-drag_delta})
 						"end": doc.edit(n,{"duration":g.initial_duration+drag_delta})
-						_: doc.shift(drag_delta)
+						_: doc.shift(drag_delta,g.get("row",-1))
 			elif not multi:
 				var key=n.type+str(n.time)
 				if key==last_tap and now-tap_ms<380:
@@ -1756,9 +1837,9 @@ func release_at(p,ctrl=false):
 			if not drag_ready:
 				if multi: doc.chosen.clear()
 				else:
-					var i=clampi(int(12*cross(p-plot.position)/cross(plot.size)),0,11)
+					var i=row_kind(row_at(p))
 					var kind=lane_name(i)
-					if not doc.add(kind,at(p),ctrl or g.exact): notify(doc.message)
+					place_on_row(kind,p,ctrl or g.exact)
 					pick(kind)
 		"pan": pass
 		"resize": save_prefs()
@@ -1834,6 +1915,9 @@ func rhythm():
 		var v=num("delay")
 		if not (v>=-500 and v<=500): return warn("Поправка от −500 до 500 мс")
 		delay_ms=v
+		clicks.metro=fields.metro.button_pressed
+		clicks.notes=fields.ticks.button_pressed
+		clicks.reset()
 		doc.snap_mode=["grid","onset","grid-onset"][fields.mode.selected]
 		save_prefs()
 		return true)
@@ -1845,6 +1929,12 @@ func rhythm():
 	choice.select(["grid","onset","grid-onset"].find(doc.snap_mode))
 	form_stack.add_child(choice)
 	fields.mode=choice
+	for key in ["metro","ticks"]:
+		var opt=CheckBox.new()
+		opt.text="Метроном" if key=="metro" else "Щелчки на нотах"
+		opt.button_pressed=clicks.metro if key=="metro" else clicks.notes
+		form_stack.add_child(opt)
+		fields[key]=opt
 	entry("delay","Поправка записи, мс",delay_ms)
 	info("Для привязки к звуку редактор ищет атаку рядом с курсором или долей. Если удара рядом нет, используется сетка. Анализируются первые 15 минут.")
 func start_take():

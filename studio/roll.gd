@@ -75,6 +75,24 @@ func track_index(obj) -> int:
 	var i=Core.DIRECTIONS.find(obj.type)
 	return i if i>=0 else (11 if obj.type in Core.FX else 10)
 
+func row_count():
+	return 10+doc.rows[0]+doc.rows[1]
+func lane_base(kind):
+	return 10+doc.rows[0] if kind==11 else kind
+func row_kind(index):
+	return index if index<10 else (10 if index<10+doc.rows[0] else 11)
+func row_at(point):
+	return clampi(floori(row_count()*cross(point-plot.position)/maxf(1.0,cross(plot.size))),0,row_count()-1)
+func drop_row(point,kind):
+	var index=row_at(point)
+	return index-lane_base(kind) if kind>=10 and row_kind(index)==kind and plot.has_point(point) else -1
+func track_row(obj):
+	var kind=track_index(obj)
+	if kind<10: return kind
+	if dragging.get("id")=="object" and dragging.get("grip","")=="" and doc.chosen.size()==1 and is_same(obj,dragging.value) and dragging.get("row",-1)>=0:
+		return lane_base(kind)+dragging.row
+	return lane_base(kind)+mini(Core.row_of(obj),doc.rows[kind-10]-1)
+
 func lane_name(i):
 	if i<10: return Core.DIRECTIONS[i]
 	return fx_tool if i==11 else event_tool
@@ -142,24 +160,25 @@ func draw_roll(frame:Rect2):
 	else: overview=Rect2()
 	ruler=band(0,-(49 if vertical else oh),axis(plot.size),49 if vertical else oh)
 	var length=axis(plot.size)
-	var lane=cross(plot.size)/12.0
+	var lane=cross(plot.size)/row_count()
 	box(plot,Color("07132a") if classic_ink else INSET,6)
 	hit(plot,"plot")
 	hit(ruler,"ruler",null,"Нажмите для перемотки")
 	var active=track_index({"type":brush})
-	for i in 12:
-		var col=lane_color(i)
+	for i in row_count():
+		var kind=row_kind(i)
+		var col=lane_color(kind)
 		var r=band(0,i*lane,length,lane)
 		if i%2: draw_rect(r,fade(TXT,0.018))
-		if i==active: draw_rect(r,fade(col,0.063))
+		if kind==active: draw_rect(r,fade(col,0.063))
 		if i>=10: draw_rect(r,fade(col,0.036))
 		draw_line(xy(0,i*lane),xy(length,i*lane),BORDER if i>=8 else fade(BORDER,0.59),1)
 		var side=band(-oh if vertical else -ow,i*lane,oh if vertical else ow,lane)
-		if i==active: box(side.grow(-1.5),fade(col,0.16),6)
+		if kind==active: box(side.grow(-1.5),fade(col,0.16),6)
 		var sz=minf(17,lane*0.71)
 		if i<10: arrow(side.get_center(),i,col,sz)
-		else: symbol(side.get_center(),"fx" if i==11 else "event",col,sz)
-		hit(side,"lane",i,note_name(lane_name(i)))
+		else: symbol(side.get_center(),"fx" if kind==11 else "event",col,sz)
+		hit(side,"lane",kind,note_name(lane_name(kind)))
 	# Walk only visible subdivisions. The upper bound prevents a malformed high BPM from hanging a frame.
 	var b=floor(doc.beat_at(offset)*doc.division)
 	var prev_label=-100.0
@@ -211,9 +230,9 @@ func draw_roll(frame:Rect2):
 		draw_line(xy(mp,0),xy(mp,cross(plot.size)),GOLD,2)
 
 func draw_object(obj,lane,length):
-	var i=track_index(obj)
+	var i=track_row(obj)
 	var selected=(doc.chosen.size()==doc.data.notes.size()+doc.data.events.size()) or doc.index_of(obj)>=0
-	var col=lane_color(i)
+	var col=lane_color(row_kind(i))
 	var t=obj.time
 	var dur=Core.length_of(obj)
 	var grip=dragging.get("grip","")

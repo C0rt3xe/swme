@@ -266,7 +266,7 @@ func begin():
 		var item=h.dragging.value
 		var t=h.doc.snap(h.at(h.pointer),h.dragging.exact)
 		var kind=h.track_index({"type":item})
-		var loc=h.xy(clampf((t-h.offset)*h.zoom,0,h.axis(h.plot.size)),h.cross(h.plot.size)*(kind+0.5)/12)
+		var loc=h.xy(clampf((t-h.offset)*h.zoom,0,h.axis(h.plot.size)),h.cross(h.plot.size)*(h.lane_base(kind)+0.5)/h.row_count())
 		var c=lane_color(kind)
 		h.draw_line(h.xy(h.axis(loc-h.plot.position),0),h.xy(h.axis(loc-h.plot.position),h.cross(h.plot.size)),c,1.5)
 		h.draw_circle(loc,6,c,true,-1,true)
@@ -638,7 +638,7 @@ func timeline(r):
 	h.ruler=Rect2(px,y,w-left,top)
 	h.overview=Rect2(x,bottom,w,overview_h)
 	h.offset=clampf(h.offset,0,maxf(0,h.duration-h.span()*0.8))
-	var lane=h.plot.size.y/12.0
+	var lane=h.plot.size.y/h.row_count()
 	h.draw_rect(h.plot,DARK)
 	h.hit(h.plot,"plot")
 	h.hit(h.ruler,"ruler",null,"Перемотка по звуковой волне")
@@ -646,8 +646,9 @@ func timeline(r):
 	if top>66: draw_text(Rect2(x,y+top/2-9,left,23),"∿",21,NOTE,false,true)
 	draw_text(Rect2(x,y+top-23,left,21),"+ BPM",11,EV,true,true)
 	h.hit(Rect2(x,y+top-26,left,26),"addBpm",null,"Вставить смену темпа")
-	for i in 12:
-		var ty=h.plot.position.y+i*lane
+	for index in h.row_count():
+		var i=h.row_kind(index)
+		var ty=h.plot.position.y+index*lane
 		var col=lane_color(i)
 		if i%2: h.draw_rect(Rect2(px,ty,w-left,lane),Color(FG,0.02))
 		if i==8 or i==9: h.draw_rect(Rect2(px,ty,w-left,lane),Color(REV,0.025))
@@ -656,7 +657,10 @@ func timeline(r):
 			h.arrow(Vector2(x+left*0.34,ty+lane*0.5),i,col,minf(15,lane*0.72))
 			var tag="%02d"%(i+1) if i<8 else ("R" if i==8 else "B")
 			draw_text(Rect2(x+left*0.63-10,ty,20,lane),tag,10,MUTED,true,true,mono_bold)
-		else: draw_text(band,("EV" if left==53 else "События") if i==10 else "FX",11,col,true,true)
+		else:
+			var tag="FX" if i==11 else ("EV" if left==53 or h.doc.rows[0]>1 else "События")
+			if h.doc.rows[i-10]>1: tag+=" "+str(index-h.lane_base(i)+1)
+			if lane>10: draw_text(band,tag,11,col,true,true)
 		h.hit(band,"lane",i,h.note_name(h.lane_name(i)))
 		h.stroke(x,ty, right,ty,Color("345879") if i==10 else Color(LINE,0.57))
 	var start=h.offset
@@ -779,7 +783,7 @@ func object(o,lane):
 		if grip=="start": d-=h.drag_delta
 	var color=lane_color(i)
 	var xx=h.plot.position.x+(t-h.offset)*h.zoom
-	var yy=h.plot.position.y+(i+0.5)*lane
+	var yy=h.plot.position.y+(h.track_row(o)+0.5)*lane
 	var size=clampf(lane*0.70,7,29)
 	var hh=minf(27,size)
 	var mid=Vector2(xx,yy)
@@ -1044,7 +1048,7 @@ func stop_drag(g,p):
 			prior_pick=""
 			if h.plot.has_point(p):
 				h.pick(g.value)
-				if not h.doc.add(g.value,h.at(p),g.exact): h.notify(h.doc.message)
+				h.place_on_row(g.value,p,g.exact)
 		"swapPanel":
 			var to=drop_slot(p)
 			if h.drag_ready and to>=0 and to!=g.value:
@@ -1087,12 +1091,13 @@ func context_menu(pos,hit):
 			if other.id=="object" and other.r.has_point(pos) and not is_same(other.value,hit.value):
 				h.menu("Выбрать   ·   "+h.note_name(other.value.type)+"   "+h.stamp(other.value.time),select_object.bind(other.value))
 	elif hit.id=="plot":
-		var idx=clampi(int(12*h.cross(pos-h.plot.position)/h.cross(h.plot.size)),0,11)
+		var idx=h.row_kind(h.row_at(pos))
 		var k=h.lane_name(idx)
-		h.menu("Добавить   ·   "+h.note_name(k),h.action.bind("quick",k))
+		h.menu("Добавить   ·   "+h.note_name(k),h.place_on_row.bind(k,pos,false))
 	h.menu("Вставить",h.doc.paste.bind(t))
 	h.menu("Смена BPM",add_tempo)
 	h.menu("Палитра",h.palette_menu)
+	h.menu("Ряды событий и FX",h.rows_menu)
 	h.queue_redraw()
 	return true
 
