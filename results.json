@@ -44,7 +44,7 @@
   "art/x.svg": "f82ef29c9169b674d8c21214406cb29ebe0cfb8fe90191a698bafcaaf1d954b7",
   "art/zoom.svg": "282fda0a4461fd5134db16c5b24d6f3b5ebb17bffeeacd8ba18096eedf91aee3",
   "runtime/bridge.js": "ad27f855ca7de9a1259e257dbf2eed703c07a816cf94b58decf23c24a9273078",
-  "runtime/BUILD.md": "18bbad7205c772002256e93fe08f0b4d6885d4d07c51fb74bb5e33ef57425188",
+  "runtime/BUILD.md": "3ea09ff11d00f697f1e5c4c4accc0fbcf88660350cbb1777a646cb11b9abdaa2",
   "runtime/config.h": "c97731015205a8fa3bc140eb308a3900f826da9400968ff2762817cb0fe56f2f",
   "runtime/encoder.c": "c6307eaecf4a60f67ab453290cc0edb27fb4daa6598e0d4108f236cc33492f66",
   "runtime/Install-WindowsTools.ps1": "587fa446103544449fd1f92401e737643dcdea5a9fed13b9e4d4e42704c7b313",
