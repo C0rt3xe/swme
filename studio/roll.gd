@@ -83,6 +83,8 @@ func row_kind(index):
 	return index if index<10 else (10 if index<10+doc.rows[0] else 11)
 func row_at(point):
 	return clampi(floori(row_count()*cross(point-plot.position)/maxf(1.0,cross(plot.size))),0,row_count()-1)
+func row_region(index,lane):
+	return Rect2(plot.position.x,plot.position.y+index*lane,plot.size.x,lane)
 func drop_row(point,kind):
 	var index=row_at(point)
 	return index-lane_base(kind) if kind>=10 and row_kind(index)==kind and plot.has_point(point) else -1

@@ -185,12 +185,14 @@ func editor():
 	var tools=[["leaveUI","Выйти","back"],["undo","Отмена","undo"],["redo","","redo"],["builder","Интерфейс","layout"],["modules","Модули","modules"],["restoreUI","Откат","reset"],["settings","","settings"]]
 	if test_view: tools[0]=["builder","Назад","back"]
 	if slim: tools.remove_at(2)
+	if h.fixed_layout:
+		tools=tools.filter(func(a): return a[0]!="builder")
 	var low=h.size.y<510 and h.modules.active=="studio.phase"
 	if low: tools.push_front(["switchPanel","","stack"])
 	var xx=w-7
 	for j in range(tools.size()-1,-1,-1):
 		var a=tools[j]
-		var ww=clampf((w-54)/tools.size(),35,57) if slim else [89,96,37,125,102,83,38][j]
+		var ww=clampf((w-54)/tools.size(),35,57) if slim else ({"leaveUI":89,"undo":96,"redo":37,"builder":125,"modules":102,"restoreUI":83,"settings":38}.get(a[0],38))
 		xx-=ww
 		s.chip(Rect2(xx,(height-34)*0.5,ww-3,34),a[0],"" if slim else a[1],a[2],2 if a[0]=="builder" else 3,a[1],12)
 	if h.module_name!="":
@@ -382,6 +384,7 @@ func restore():
 func save_local():
 	if not h.test_mode: Files.save_text(LOCAL,JSON.stringify(presets))
 func enter():
+	if h.fixed_layout: return
 	if not working:
 		var native=h.layout_file()
 		native.compact={"type":"group","axis":"col","id":"stack","size":1,"style":{},"children":[{"type":"timeline","id":"roll","size":70,"style":{}},{"type":"group","id":"panels","axis":"row","size":30,"style":{},"children":[{"type":"inspector","id":"inspector","size":1,"style":{}},{"type":"audio","id":"audio","size":1,"style":{}}]}]}

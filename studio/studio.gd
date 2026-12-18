@@ -54,6 +54,7 @@ var modules
 var cutter
 var board
 var classic:=true
+var fixed_layout:=false
 
 func _ready():
 	setup_skin()
@@ -368,6 +369,10 @@ func _draw():
 	else: draw_layout(body)
 	if compact and not slim: draw_tools()
 	if not compact: draw_status()
+	update_preview()
+	if notice_text!="": draw_notice(y,body.end.y)
+
+func update_preview():
 	if preview_rect.has_area():
 		if not game_panel.visible: pending_reload=true
 		game_panel.position=preview_rect.position
@@ -377,7 +382,6 @@ func _draw():
 	else:
 		game_panel.visible=false
 		screen.render_target_update_mode=SubViewport.UPDATE_DISABLED
-	if notice_text!="": draw_notice(y,body.end.y)
 
 func draw_notice(y,bottom):
 	var wid=minf(size.x-22,font_bold.get_string_size(notice_text,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x+36)
@@ -948,6 +952,9 @@ func load_path(path):
 			modules.install(path)
 			return
 		"swui":
+			if fixed_layout:
+				notify("Редактирование макетов доступно на ПК")
+				return
 			var tree=Files.parse_json(Files.read_bytes(path,12000000))
 			if classic and board.valid(tree):
 				if modules.active: modules.leave()
@@ -1175,8 +1182,9 @@ func settings():
 		save_prefs()
 		return true
 	)
-	info("Вид редактора    ·    "+("Классический" if classic else "Постоянное превью"))
-	menu("Включить постоянное превью" if classic else "Вернуть классический вид",toggle_look)
+	if not fixed_layout:
+		info("Вид редактора    ·    "+("Классический" if classic else "Постоянное превью"))
+		menu("Включить постоянное превью" if classic else "Вернуть классический вид",toggle_look)
 	menu("Ритм · запись и привязка",rhythm)
 	menu("Ряды событий и FX",rows_menu)
 	menu("Краткий гид",guide)
@@ -1190,7 +1198,10 @@ func settings():
 	f.button_pressed=follow
 	form_stack.add_child(f)
 	fields.follow=f
-	info("Пробел · пуск и пауза     Home · начало\nCtrl + Z / Y · история     Ctrl + S · экспорт\nCtrl + колесо · масштаб     Shift · выбор нескольких\nF6 · превью     Delete · удалить\nНа телефоне масштаб меняется двумя пальцами.")
+	if fixed_layout:
+		info("Свайп по сетке сдвигает дорожки. Двумя пальцами меняйте масштаб. Поворот экрана открывает превью.")
+	else:
+		info("Пробел · пуск и пауза     Home · начало\nCtrl + Z / Y · история     Ctrl + S · экспорт\nCtrl + колесо · масштаб     Shift · выбор нескольких\nF6 · превью     Delete · удалить\nНа телефоне масштаб меняется двумя пальцами.")
 
 func change_theme(i):
 	prefs.theme=i
@@ -1698,7 +1709,7 @@ func _gui_input(e:InputEvent):
 		if touch_points.size()==2 and page=="editor":
 			var pts=touch_points.values()
 			var dist=pts[0].distance_to(pts[1])
-			if pinch_distance>5 and dist>5: magnify(dist/pinch_distance,at((pts[0]+pts[1])*0.5))
+			if pinch_distance>5 and dist>5 and not preview_large: magnify(dist/pinch_distance,at((pts[0]+pts[1])*0.5))
 			pinch_distance=dist
 		elif e.index==active_touch: move_at(e.position)
 	elif e is InputEventMagnifyGesture: magnify(e.factor,at(e.position))

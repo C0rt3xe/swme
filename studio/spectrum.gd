@@ -662,6 +662,21 @@ func timeline(r):
 			if lane>10: draw_text(band,tag,11,col,true,true)
 		h.hit(band,"lane",i,h.note_name(h.lane_name(i)))
 		h.stroke(x,ty, right,ty,Color("334b62") if i==10 else Color(LINE,0.57))
+	timeline_grid(y,top,px,right,bottom,lane*10)
+	timeline_objects(lane)
+	if overview_h:
+		overview(h.overview)
+		var sy=bottom+overview_h
+		h.stroke(x,sy,right,sy,LINE)
+		var xx=x+15
+		for i in 4:
+			var title=["Ноты","Реверс","События","FX"][i]
+			h.draw_circle(Vector2(xx,sy+foot*0.5),3.4,[NOTE,REV,EV,FX][i],true,-1,true)
+			draw_text(Rect2(xx+8,sy,54,foot),title,11,MUTED)
+			xx+=[51,61,68,37][i]
+		if w>306: draw_text(Rect2(right-83,sy,80,foot),str(roundi(h.zoom))+" px/s",12,MUTED,false,true,mono)
+
+func timeline_grid(y,top,px,right,bottom,note_height):
 	var start=h.offset
 	var b=floori(h.doc.beat_at(start)*h.doc.division)
 	var prev=-100.0
@@ -680,7 +695,7 @@ func timeline(r):
 		var col=Color("304861") if measure else (LINE if whole else Color("132136"))
 		if measure:
 			var ww=minf(right-q,(h.doc.time_at(beat+1)-t)*h.zoom)
-			h.draw_rect(Rect2(q,y+top,ww,lane*10),Color(NOTE,0.03))
+			h.draw_rect(Rect2(q,y+top,ww,note_height),Color(NOTE,0.03))
 		h.stroke(roundf(q)+0.5,y+21,roundf(q)+0.5,bottom,col)
 		var every=1
 		while every*60.0*h.zoom/h.doc.segment(t).bpm<54: every*=2
@@ -694,7 +709,7 @@ func timeline(r):
 		var step=window/h.wave.size()
 		var cy=y+top*0.52+4
 		var available=maxf(3.0,minf(cy-y-21,y+top-cy))
-		for i in range(0,int(w-left),2):
+		for i in range(0,int(right-px),2):
 			var a=start+i/h.zoom
 			if a>window: break
 			var ii=clampi(floori(a/step),0,h.wave.size()-1)
@@ -714,6 +729,14 @@ func timeline(r):
 			draw_text(flag,str(pt.bpm).trim_suffix(".0")+" BPM",11,BLACK,true,true,mono_bold)
 			h.hit(flag,"marker",idx,"Темп · тяните для смены позиции")
 	h.stroke(px,y,px,bottom,LINE)
+
+func timeline_objects(lane):
+	var px=h.plot.position.x
+	var right=h.plot.end.x
+	var y=h.ruler.position.y
+	var bottom=h.plot.end.y
+	var start=h.offset
+	var final_t=start+h.span()
 	var top_item=h.doc.chosen[0] if h.doc.chosen.size()==1 else null
 	for key in ["notes","events"]:
 		var list=h.doc.data[key]
@@ -734,17 +757,6 @@ func timeline(r):
 	if line_x>=px and line_x<right:
 		h.stroke(line_x,y,line_x,bottom,PLAY,1.2)
 		h.draw_colored_polygon(PackedVector2Array([Vector2(maxf(px,line_x-6),y),Vector2(minf(right,line_x+6),y),Vector2(minf(right,line_x+6),y+6),Vector2(line_x,y+12),Vector2(maxf(px,line_x-6),y+6)]),PLAY)
-	if overview_h:
-		overview(h.overview)
-		var sy=bottom+overview_h
-		h.stroke(x,sy,right,sy,LINE)
-		var xx=x+15
-		for i in 4:
-			var title=["Ноты","Реверс","События","FX"][i]
-			h.draw_circle(Vector2(xx,sy+foot*0.5),3.4,[NOTE,REV,EV,FX][i],true,-1,true)
-			draw_text(Rect2(xx+8,sy,54,foot),title,11,MUTED)
-			xx+=[51,61,68,37][i]
-		if w>306: draw_text(Rect2(right-83,sy,80,foot),str(roundi(h.zoom))+" px/s",12,MUTED,false,true,mono)
 
 func overview(r):
 	h.draw_rect(r,BG)
@@ -784,7 +796,10 @@ func object(o,lane):
 		if grip=="start": d-=h.drag_delta
 	var color=lane_color(i)
 	var xx=h.plot.position.x+(t-h.offset)*h.zoom
-	var yy=h.plot.position.y+(h.track_row(o)+0.5)*lane
+	var region=h.row_region(h.track_row(o),lane)
+	if region.size.y<=0: return
+	var yy=region.get_center().y
+	lane=region.size.y
 	var size=clampf(lane*0.70,7,29)
 	var hh=minf(27,size)
 	var mid=Vector2(xx,yy)
@@ -813,7 +828,10 @@ func object(o,lane):
 				h.stroke(q,yy-hh*0.32,q,yy+hh*0.32,color,2.5)
 	if selected: h.box(rect.grow(2),Color.TRANSPARENT,7,FG)
 	elif rect.has_point(h.pointer) and not h.dragging: h.box(rect.grow(1),Color(FG,0.13),6,Color(FG,0.6))
-	h.hit(rect.grow(2).intersection(h.plot),"object",o,h.note_name(o.type)+"  ·  "+h.stamp(o.time))
+	var area=rect.grow(2).intersection(h.plot)
+	if h.fixed_layout and not h.board.working:
+		area=rect.grow_individual(3,7,3,7).intersection(region)
+	h.hit(area,"object",o,h.note_name(o.type)+"  ·  "+h.stamp(o.time))
 
 func columns(r):
 	var side=255.0 if r.size.x>=1200 else 210.0
