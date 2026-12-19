@@ -51,16 +51,4 @@ Get-FileHash "$out/swme-js.exe","$out/swme-ogg.exe" -Algorithm SHA256
 - apps.dos в API 1.3 на Windows разрешает локальный запуск гостевой программы в DOSBox. Доступны только выбранные файлы с именами 8.3 и расширениями EXE, COM, WAD, CFG или DAT. Для DOSBox запрещены другие права, кроме theme. Обёртка host.cjs запускает движок в отдельном процессе [Node 24.24.0](https://nodejs.org/dist/v24.24.0/win-x64/node.exe) с ограничениями чтения, без дополнений. Хэши трёх файлов находятся в studio/dos.gd. Лицензии и исходники эмулятора находятся в [dos](dos/README.md). Игры в поставку не входят.
 - Для видео на Windows используется отдельный [архив imageio-ffmpeg](https://files.pythonhosted.org/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl). Скрипт проверяет архив и бинарник. Выбирайте файлы из доверенного источника. Программы обработки медиа работают от имени пользователя.
 
-## Android 2.0.2
-
-На Android QuickJS и кодировщик OGG загружаются через RuntimeBridge.java и host.c. У панелей отдельные окружения QuickJS и ограничения ресурсов. Они работают в процессе приложения. Уязвимость в нативной библиотеке может привести к падению редактора или доступу к его данным. ОС не изолирует отдельные модули друг от друга. Независимого аудита не было.
-
-На исходном компьютере запустите Build-Android.cmd рядом с каталогом SWME. Он использует локальную копию экспортёра и её профиль в work/transfer/engine. Скрипт относится только к этому компьютеру.
-
-На другой машине потребуются [экспортёр Godot и Android SDK](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html). Использованы Godot 4.8 stable, JDK 21, Android SDK 36 и Build Tools 36.1.0. Получите исходные android_debug.apk и android_release.apk от Godot 4.8. Из папки проекта подготовьте отдельную копию шаблонов. Оригиналы не изменяются.
-
-```powershell
-.\runtime\android\Prepare-Templates.ps1 -Original C:\GodotTemplates\4.8.stable -Destination C:\SWME-Templates
-```
-
-В настройках Android в Godot выберите созданные APK как Custom Template Debug и Release для проекта. Проверьте пути к JDK и SDK, импортируйте проект и выполните экспорт. Обычный шаблон Godot не содержит мост к QuickJS. В prebuilt лежат DEX и две библиотеки, использованные в сборке. Для их пересборки применялись javac с уровнем 11, D8 с min-api 24 и NDK 29.0.14206865 с выравниванием 16 КиБ. Файл host.c компилируется вместе с библиотеками выше, включая config.h. Для публикации потребуется собственный ключ выпуска. Секреты в проект не включены.
+[Сборка Android](https://github.com/C0rt3xe/swme-mobile/blob/main/runtime/BUILD.md) ведётся в отдельном репозитории.
