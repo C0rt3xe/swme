@@ -161,6 +161,9 @@ func _resize():
 	if is_instance_valid(sheet_back): resize_sheet()
 	queue_redraw()
 
+func close_overlay():
+	return false
+
 func _notification(what):
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and not test_mode:
 		if spectrum and spectrum.editing(): get_viewport().gui_release_focus()
@@ -172,6 +175,7 @@ func _notification(what):
 		else: get_tree().quit()
 	elif what==NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
 		if open_sheet: dismiss()
+		elif close_overlay(): return
 		elif board.test_view: board.action("builder",null)
 		elif preview_large or page!="editor": action("editor")
 		else: _notification(NOTIFICATION_WM_CLOSE_REQUEST)
@@ -1602,7 +1606,8 @@ func _unhandled_key_input(e:InputEvent):
 	var mod=e.ctrl_pressed or e.meta_pressed
 	match e.keycode:
 		KEY_ESCAPE:
-			if preview_large: preview_large=false
+			if close_overlay(): return
+			elif preview_large: preview_large=false
 			elif board.test_view: board.action("builder",null)
 			elif page!="editor": page="editor"
 			else:

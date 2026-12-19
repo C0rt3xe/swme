@@ -755,8 +755,10 @@ func timeline_objects(lane):
 		h.stroke(q,y,q,bottom,EV,2)
 	var line_x=roundf(px+(h.time-start)*h.zoom)+0.5
 	if line_x>=px and line_x<right:
-		h.stroke(line_x,y,line_x,bottom,PLAY,1.2)
-		h.draw_colored_polygon(PackedVector2Array([Vector2(maxf(px,line_x-6),y),Vector2(minf(right,line_x+6),y),Vector2(minf(right,line_x+6),y+6),Vector2(line_x,y+12),Vector2(maxf(px,line_x-6),y+6)]),PLAY)
+		var mobile=h.fixed_layout and not h.board.working
+		var cursor=Color("ff6459") if mobile else PLAY
+		h.stroke(line_x,y,line_x,bottom,cursor,2 if mobile else 1.2)
+		h.draw_colored_polygon(PackedVector2Array([Vector2(maxf(px,line_x-6),y),Vector2(minf(right,line_x+6),y),Vector2(minf(right,line_x+6),y+6),Vector2(line_x,y+12),Vector2(maxf(px,line_x-6),y+6)]),cursor)
 
 func overview(r):
 	h.draw_rect(r,BG)

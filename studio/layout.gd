@@ -204,6 +204,7 @@ func editor():
 	if not ui.get("hideBar",false) and not ui.get("minimalChrome",false):
 		top=s.transport(top)
 	h.stroke(0,top-1,w,top-1,Color.html(theme.border))
+	if h.fixed_layout and h.draw_module_menu(top): return
 	var margin=5 if slim else 10
 	var rr=Rect2(margin,top+margin,w-margin*2,h.size.y-top-2*margin)
 	if low and parts.has("score") and parts.has("deck"):
