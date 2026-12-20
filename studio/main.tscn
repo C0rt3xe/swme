@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://studio/studio.gd" id="1"]
 [ext_resource type="PackedScene" path="res://panel.tscn" id="2"]
+[ext_resource type="Script" path="res://studio/layout_part.gd" id="3"]
 
 [node name="SWME" type="Control"]
 layout_mode = 3
@@ -11,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+metadata/_edit_lock_ = true
 
 [node name="Transport" type="AudioStreamPlayer" parent="."]
 volume_db = -7.0
@@ -25,3 +27,1273 @@ anchor_bottom = 0.0
 offset_right = 200.0
 offset_bottom = 355.0
 stretch_mode = 5
+
+[node name="Layout" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Desktop" type="Node2D" parent="Layout"]
+metadata/_edit_lock_ = true
+
+[node name="Шапка" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_right = 1366
+offset_bottom = 60
+mouse_filter = 2
+script = ExtResource("3")
+slot = "header"
+home = Rect2(0, 0, 1366, 60)
+
+[node name="Значок" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011713
+anchor_top = 0.2
+anchor_right = 0.0380673
+anchor_bottom = 0.8
+mouse_filter = 2
+script = ExtResource("3")
+slot = "logo"
+home = Rect2(16, 12, 36, 36)
+
+[node name="SWME" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0439239
+anchor_right = 0.0871157
+anchor_bottom = 1
+mouse_filter = 2
+script = ExtResource("3")
+slot = "brand"
+home = Rect2(60, 0, 59, 60)
+
+[node name="Версия" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0893119
+anchor_top = 0.3333333
+anchor_right = 0.1105417
+anchor_bottom = 0.6666667
+mouse_filter = 2
+script = ExtResource("3")
+slot = "version"
+home = Rect2(122, 20, 29, 20)
+
+[node name="Файлы" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1325037
+anchor_top = 0.2166667
+anchor_right = 0.1910688
+anchor_bottom = 0.7833333
+mouse_filter = 2
+script = ExtResource("3")
+slot = "files"
+home = Rect2(181, 13, 80, 34)
+
+[node name="Редактор" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3799414
+anchor_top = 0.2
+anchor_right = 0.4590044
+anchor_bottom = 0.8
+mouse_filter = 2
+script = ExtResource("3")
+slot = "editor"
+home = Rect2(519, 12, 108, 36)
+
+[node name="Сборка" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4619327
+anchor_top = 0.2
+anchor_right = 0.5322108
+anchor_bottom = 0.8
+mouse_filter = 2
+script = ExtResource("3")
+slot = "assembly"
+home = Rect2(631, 12, 96, 36)
+
+[node name="Интерфейс" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5351391
+anchor_top = 0.2
+anchor_right = 0.6229868
+anchor_bottom = 0.8
+mouse_filter = 2
+script = ExtResource("3")
+slot = "builder"
+home = Rect2(731, 12, 120, 36)
+
+[node name="Экспорт" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9180088
+anchor_top = 0.2333333
+anchor_right = 0.988287
+anchor_bottom = 0.7666667
+mouse_filter = 2
+script = ExtResource("3")
+slot = "export"
+home = Rect2(1254, 14, 96, 32)
+
+[node name="Настройки" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.885798
+anchor_top = 0.2166667
+anchor_right = 0.9121523
+anchor_bottom = 0.7833333
+mouse_filter = 2
+script = ExtResource("3")
+slot = "settings"
+home = Rect2(1210, 13, 36, 34)
+
+[node name="Модули" type="Control" parent="Layout/Desktop/Шапка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8103953
+anchor_top = 0.2166667
+anchor_right = 0.8792094
+anchor_bottom = 0.7833333
+mouse_filter = 2
+script = ExtResource("3")
+slot = "modules"
+home = Rect2(1107, 13, 94, 34)
+
+[node name="Транспорт" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_top = 60
+offset_right = 1366
+offset_bottom = 116
+mouse_filter = 2
+script = ExtResource("3")
+slot = "transport"
+home = Rect2(0, 60, 1366, 56)
+
+[node name="В начало" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011713
+anchor_top = 0.1785714
+anchor_right = 0.0380673
+anchor_bottom = 0.8214286
+mouse_filter = 2
+script = ExtResource("3")
+slot = "start"
+home = Rect2(16, 10, 36, 36)
+
+[node name="Пуск" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0439239
+anchor_top = 0.1785714
+anchor_right = 0.0702782
+anchor_bottom = 0.8214286
+mouse_filter = 2
+script = ExtResource("3")
+slot = "play"
+home = Rect2(60, 10, 36, 36)
+
+[node name="Время" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.079063
+anchor_right = 0.1522694
+anchor_bottom = 1
+mouse_filter = 2
+script = ExtResource("3")
+slot = "clock"
+home = Rect2(108, 0, 100, 56)
+
+[node name="Длина" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1522694
+anchor_right = 0.2166911
+anchor_bottom = 1
+mouse_filter = 2
+script = ExtResource("3")
+slot = "length"
+home = Rect2(208, 0, 88, 56)
+
+[node name="Темп" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2291362
+anchor_top = 0.2142857
+anchor_right = 0.2847731
+anchor_bottom = 0.7857143
+mouse_filter = 2
+script = ExtResource("3")
+slot = "tempo"
+home = Rect2(313, 12, 76, 32)
+
+[node name="Скорость" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2906296
+anchor_top = 0.2142857
+anchor_right = 0.3140556
+anchor_bottom = 0.7857143
+mouse_filter = 2
+script = ExtResource("3")
+slot = "rate"
+home = Rect2(397, 12, 32, 32)
+
+[node name="Превью" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9633968
+anchor_top = 0.1964286
+anchor_right = 0.988287
+anchor_bottom = 0.8035714
+mouse_filter = 2
+script = ExtResource("3")
+slot = "preview"
+home = Rect2(1316, 11, 34, 34)
+
+[node name="Проверка" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9355783
+anchor_top = 0.1964286
+anchor_right = 0.9604685
+anchor_bottom = 0.8035714
+mouse_filter = 2
+script = ExtResource("3")
+slot = "report"
+home = Rect2(1278, 11, 34, 34)
+
+[node name="Масштаб" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8572474
+anchor_top = 0.2142857
+anchor_right = 0.9311859
+anchor_bottom = 0.7857143
+mouse_filter = 2
+script = ExtResource("3")
+slot = "zoomBar"
+home = Rect2(1171, 12, 101, 32)
+
+[node name="Приблизить" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8382138
+anchor_top = 0.2142857
+anchor_right = 0.8572474
+anchor_bottom = 0.7857143
+mouse_filter = 2
+script = ExtResource("3")
+slot = "zin"
+home = Rect2(1145, 12, 26, 32)
+
+[node name="Деление" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7906296
+anchor_top = 0.1964286
+anchor_right = 0.8345534
+anchor_bottom = 0.8035714
+mouse_filter = 2
+script = ExtResource("3")
+slot = "division"
+home = Rect2(1080, 11, 60, 34)
+
+[node name="Сетка" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.761347
+anchor_top = 0.2321429
+anchor_right = 0.7833089
+anchor_bottom = 0.7678571
+mouse_filter = 2
+script = ExtResource("3")
+slot = "grid"
+home = Rect2(1040, 13, 30, 30)
+
+[node name="Правка" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6698389
+anchor_top = 0.2321429
+anchor_right = 0.6918009
+anchor_bottom = 0.7678571
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pen"
+home = Rect2(915, 13, 30, 30)
+
+[node name="Выделение" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6939971
+anchor_top = 0.2321429
+anchor_right = 0.715959
+anchor_bottom = 0.7678571
+mouse_filter = 2
+script = ExtResource("3")
+slot = "multi"
+home = Rect2(948, 13, 30, 30)
+
+[node name="Рука" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7181552
+anchor_top = 0.2321429
+anchor_right = 0.7401171
+anchor_bottom = 0.7678571
+mouse_filter = 2
+script = ExtResource("3")
+slot = "hand"
+home = Rect2(981, 13, 30, 30)
+
+[node name="Повторить" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.624451
+anchor_top = 0.1964286
+anchor_right = 0.6493411
+anchor_bottom = 0.8035714
+mouse_filter = 2
+script = ExtResource("3")
+slot = "redo"
+home = Rect2(853, 11, 34, 34)
+
+[node name="Отменить" type="Control" parent="Layout/Desktop/Транспорт"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5951684
+anchor_top = 0.1964286
+anchor_right = 0.6200586
+anchor_bottom = 0.8035714
+mouse_filter = 2
+script = ExtResource("3")
+slot = "undo"
+home = Rect2(813, 11, 34, 34)
+
+[node name="Проект" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 12
+offset_top = 128
+offset_right = 249
+offset_bottom = 367
+mouse_filter = 2
+script = ExtResource("3")
+slot = "project"
+home = Rect2(12, 128, 237, 239)
+
+[node name="Название" type="Control" parent="Layout/Desktop/Проект"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.2803347
+anchor_right = 0.9493671
+anchor_bottom = 0.3797071
+mouse_filter = 2
+script = ExtResource("3")
+slot = "field_title"
+home = Rect2(12, 67, 213, 23.75)
+
+[node name="Артист" type="Control" parent="Layout/Desktop/Проект"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.4801255
+anchor_right = 0.9493671
+anchor_bottom = 0.5794979
+mouse_filter = 2
+script = ExtResource("3")
+slot = "field_artist"
+home = Rect2(12, 114.75, 213, 23.75)
+
+[node name="Темп" type="Control" parent="Layout/Desktop/Проект"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.6799163
+anchor_right = 0.4831224
+anchor_bottom = 0.7792887
+mouse_filter = 2
+script = ExtResource("3")
+slot = "field_bpm"
+home = Rect2(12, 162.5, 102.5, 23.75)
+
+[node name="Сложность" type="Control" parent="Layout/Desktop/Проект"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5168776
+anchor_top = 0.6799163
+anchor_right = 0.9493671
+anchor_bottom = 0.7792887
+mouse_filter = 2
+script = ExtResource("3")
+slot = "field_diff"
+home = Rect2(122.5, 162.5, 102.5, 23.75)
+
+[node name="Сдвиг" type="Control" parent="Layout/Desktop/Проект"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.8797071
+anchor_right = 0.4831224
+anchor_bottom = 0.9790795
+mouse_filter = 2
+script = ExtResource("3")
+slot = "field_offset"
+home = Rect2(12, 210.25, 102.5, 23.75)
+
+[node name="Полёт" type="Control" parent="Layout/Desktop/Проект"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5168776
+anchor_top = 0.8797071
+anchor_right = 0.9493671
+anchor_bottom = 0.9790795
+mouse_filter = 2
+script = ExtResource("3")
+slot = "field_travel"
+home = Rect2(122.5, 210.25, 102.5, 23.75)
+
+[node name="Аудио" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 12
+offset_top = 379
+offset_right = 249
+offset_bottom = 586
+mouse_filter = 2
+script = ExtResource("3")
+slot = "audio"
+home = Rect2(12, 379, 237, 207)
+
+[node name="Громкость" type="Control" parent="Layout/Desktop/Аудио"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5359494
+anchor_top = 0.2125604
+anchor_right = 0.9493671
+anchor_bottom = 0.3429952
+mouse_filter = 2
+script = ExtResource("3")
+slot = "volBar"
+home = Rect2(127.0200043, 44, 97.9800034, 27)
+
+[node name="Аудио" type="Control" parent="Layout/Desktop/Аудио"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.3864734
+anchor_right = 0.4831224
+anchor_bottom = 0.5410628
+mouse_filter = 2
+script = ExtResource("3")
+slot = "audio"
+home = Rect2(12, 80, 102.5, 32)
+
+[node name="Обрезать" type="Control" parent="Layout/Desktop/Аудио"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5168776
+anchor_top = 0.3864734
+anchor_right = 0.9493671
+anchor_bottom = 0.5410628
+mouse_filter = 2
+script = ExtResource("3")
+slot = "cut"
+home = Rect2(122.5, 80, 102.5, 32)
+
+[node name="Авто BPM" type="Control" parent="Layout/Desktop/Аудио"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.5700483
+anchor_right = 0.4831224
+anchor_bottom = 0.7246377
+mouse_filter = 2
+script = ExtResource("3")
+slot = "autoBpm"
+home = Rect2(12, 118, 102.5, 32)
+
+[node name="Синхронизация" type="Control" parent="Layout/Desktop/Аудио"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5168776
+anchor_top = 0.5700483
+anchor_right = 0.9493671
+anchor_bottom = 0.7246377
+mouse_filter = 2
+script = ExtResource("3")
+slot = "sync"
+home = Rect2(122.5, 118, 102.5, 32)
+
+[node name="Авто" type="Control" parent="Layout/Desktop/Аудио"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.7536232
+anchor_right = 0.9493671
+anchor_bottom = 0.9082126
+mouse_filter = 2
+script = ExtResource("3")
+slot = "generate"
+home = Rect2(12, 156, 213, 32)
+
+[node name="Стрелки" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 12
+offset_top = 598
+offset_right = 249
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "arrows"
+home = Rect2(12, 598, 237, 182)
+
+[node name="Вверх влево" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.2527473
+anchor_right = 0.3389592
+anchor_bottom = 0.4065934
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick0"
+home = Rect2(12, 46, 68.3333359, 28)
+
+[node name="Вверх" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3558369
+anchor_top = 0.2527473
+anchor_right = 0.6441632
+anchor_bottom = 0.4065934
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick1"
+home = Rect2(84.3333359, 46, 68.3333359, 28)
+
+[node name="Вверх вправо" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6610408
+anchor_top = 0.2527473
+anchor_right = 0.9493671
+anchor_bottom = 0.4065934
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick2"
+home = Rect2(156.6666718, 46, 68.3333359, 28)
+
+[node name="Влево" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.4285714
+anchor_right = 0.3389592
+anchor_bottom = 0.5824176
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick3"
+home = Rect2(12, 78, 68.3333359, 28)
+
+[node name="Добавить" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3558369
+anchor_top = 0.4285714
+anchor_right = 0.6441632
+anchor_bottom = 0.5824176
+mouse_filter = 2
+script = ExtResource("3")
+slot = "addCursor"
+home = Rect2(84.3333359, 78, 68.3333359, 28)
+
+[node name="Вправо" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6610408
+anchor_top = 0.4285714
+anchor_right = 0.9493671
+anchor_bottom = 0.5824176
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick4"
+home = Rect2(156.6666718, 78, 68.3333359, 28)
+
+[node name="Вниз влево" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.6043956
+anchor_right = 0.3389592
+anchor_bottom = 0.7582418
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick5"
+home = Rect2(12, 110, 68.3333359, 28)
+
+[node name="Вниз" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3558369
+anchor_top = 0.6043956
+anchor_right = 0.6441632
+anchor_bottom = 0.7582418
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick6"
+home = Rect2(84.3333359, 110, 68.3333359, 28)
+
+[node name="Вниз вправо" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6610408
+anchor_top = 0.6043956
+anchor_right = 0.9493671
+anchor_bottom = 0.7582418
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick7"
+home = Rect2(156.6666718, 110, 68.3333359, 28)
+
+[node name="Реверс" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0506329
+anchor_top = 0.7802198
+anchor_right = 0.3389592
+anchor_bottom = 0.9340659
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick8"
+home = Rect2(12, 142, 68.3333359, 28)
+
+[node name="Возврат" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3558369
+anchor_top = 0.7802198
+anchor_right = 0.6441632
+anchor_bottom = 0.9340659
+mouse_filter = 2
+script = ExtResource("3")
+slot = "pick9"
+home = Rect2(84.3333359, 142, 68.3333359, 28)
+
+[node name="Инспектор" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 1090
+offset_top = 128
+offset_right = 1354
+offset_bottom = 365
+mouse_filter = 2
+script = ExtResource("3")
+slot = "inspector"
+home = Rect2(1090, 128, 264, 237)
+
+[node name="Направление" type="Control" parent="Layout/Desktop/Инспектор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0454545
+anchor_top = 0.4725738
+anchor_right = 0.9545455
+anchor_bottom = 0.5864979
+mouse_filter = 2
+script = ExtResource("3")
+slot = "changeDirection"
+home = Rect2(12, 112, 240, 27)
+
+[node name="Время" type="Control" parent="Layout/Desktop/Инспектор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0454545
+anchor_top = 0.6962025
+anchor_right = 0.9545455
+anchor_bottom = 0.8101266
+mouse_filter = 2
+script = ExtResource("3")
+slot = "field_time"
+home = Rect2(12, 165, 240, 27)
+
+[node name="Копия" type="Control" parent="Layout/Desktop/Инспектор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0454545
+anchor_top = 0.8396624
+anchor_right = 0.4848485
+anchor_bottom = 0.9578059
+mouse_filter = 2
+script = ExtResource("3")
+slot = "duplicate"
+home = Rect2(12, 199, 116, 28)
+
+[node name="Удалить" type="Control" parent="Layout/Desktop/Инспектор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5151515
+anchor_top = 0.8396624
+anchor_right = 0.9545455
+anchor_bottom = 0.9578059
+mouse_filter = 2
+script = ExtResource("3")
+slot = "remove"
+home = Rect2(136, 199, 116, 28)
+
+[node name="Палитра" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 1090
+offset_top = 377
+offset_right = 1354
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "palette"
+home = Rect2(1090, 377, 264, 403)
+
+[node name="События" type="Control" parent="Layout/Desktop/Палитра"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0454545
+anchor_top = 0.1191067
+anchor_right = 0.4848485
+anchor_bottom = 0.1985112
+mouse_filter = 2
+script = ExtResource("3")
+slot = "events"
+home = Rect2(12, 48, 116, 32)
+
+[node name="Эффекты" type="Control" parent="Layout/Desktop/Палитра"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5151515
+anchor_top = 0.1191067
+anchor_right = 0.9545455
+anchor_bottom = 0.1985112
+mouse_filter = 2
+script = ExtResource("3")
+slot = "fx"
+home = Rect2(136, 48, 116, 32)
+
+[node name="Поиск" type="Control" parent="Layout/Desktop/Палитра"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0454545
+anchor_top = 0.2183623
+anchor_right = 0.9545455
+anchor_bottom = 0.2878412
+mouse_filter = 2
+script = ExtResource("3")
+slot = "field_search"
+home = Rect2(12, 88, 240, 28)
+
+[node name="Таймлайн" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(200, 155)
+layout_mode = 3
+offset_left = 261
+offset_top = 128
+offset_right = 1078
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "timeline"
+home = Rect2(261, 128, 817, 652)
+
+[node name="Вся карта" type="Control" parent="Layout/Desktop/Таймлайн"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7588739
+anchor_top = 0.0030675
+anchor_right = 0.8616891
+anchor_bottom = 0.0582822
+mouse_filter = 2
+script = ExtResource("3")
+slot = "fitAll"
+home = Rect2(620, 2, 84, 36)
+
+[node name="Повернуть" type="Control" parent="Layout/Desktop/Таймлайн"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8616891
+anchor_top = 0.0030675
+anchor_right = 0.9889841
+anchor_bottom = 0.0582822
+mouse_filter = 2
+script = ExtResource("3")
+slot = "turn"
+home = Rect2(704, 2, 104, 36)
+
+[node name="Статус" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 3
+offset_top = 792
+offset_right = 1366
+offset_bottom = 820
+mouse_filter = 2
+script = ExtResource("3")
+slot = "status"
+home = Rect2(0, 792, 1366, 28)
+
+[node name="Проверка" type="Control" parent="Layout/Desktop/Статус"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9172767
+anchor_right = 0.9978038
+anchor_bottom = 1
+mouse_filter = 2
+script = ExtResource("3")
+slot = "report"
+home = Rect2(1253, 0, 110, 28)
+
+[node name="Компоненты" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 12
+offset_top = 128
+offset_right = 267
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "builder0"
+home = Rect2(12, 128, 255, 652)
+
+[node name="Слои" type="Control" parent="Layout/Desktop/Компоненты"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.4355828
+anchor_right = 0.9372549
+anchor_bottom = 0.4892638
+mouse_filter = 2
+script = ExtResource("3")
+slot = "layers"
+home = Rect2(16, 284, 223, 35)
+
+[node name="Позиция" type="Control" parent="Layout/Desktop/Компоненты"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.5030675
+anchor_right = 0.9372549
+anchor_bottom = 0.5567485
+mouse_filter = 2
+script = ExtResource("3")
+slot = "position"
+home = Rect2(16, 328, 223, 35)
+
+[node name="Размеры" type="Control" parent="Layout/Desktop/Компоненты"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.5705521
+anchor_right = 0.9372549
+anchor_bottom = 0.6242331
+mouse_filter = 2
+script = ExtResource("3")
+slot = "props"
+home = Rect2(16, 372, 223, 35)
+
+[node name="Конструктор" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 279
+offset_top = 128
+offset_right = 1087
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "builder1"
+home = Rect2(279, 128, 808, 652)
+
+[node name="Полный конструктор" type="Control" parent="Layout/Desktop/Конструктор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019802
+anchor_top = 0.0858896
+anchor_right = 0.2475248
+anchor_bottom = 0.1319018
+mouse_filter = 2
+script = ExtResource("3")
+slot = "advanced"
+home = Rect2(16, 56, 184, 30)
+
+[node name="Применить" type="Control" parent="Layout/Desktop/Конструктор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8440594
+anchor_top = 0.0245399
+anchor_right = 0.980198
+anchor_bottom = 0.0766871
+mouse_filter = 2
+script = ExtResource("3")
+slot = "editor"
+home = Rect2(682, 16, 110, 34)
+
+[node name="Раскладка" type="Control" parent="Layout/Desktop/Конструктор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6943069
+anchor_top = 0.0245399
+anchor_right = 0.8341584
+anchor_bottom = 0.0766871
+mouse_filter = 2
+script = ExtResource("3")
+slot = "variant"
+home = Rect2(561, 16, 113, 34)
+
+[node name="Повторить" type="Control" parent="Layout/Desktop/Конструктор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.644802
+anchor_top = 0.0245399
+anchor_right = 0.6856436
+anchor_bottom = 0.0766871
+mouse_filter = 2
+script = ExtResource("3")
+slot = "uiRedo"
+home = Rect2(521, 16, 33, 34)
+
+[node name="Отменить" type="Control" parent="Layout/Desktop/Конструктор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5965347
+anchor_top = 0.0245399
+anchor_right = 0.6373762
+anchor_bottom = 0.0766871
+mouse_filter = 2
+script = ExtResource("3")
+slot = "uiUndo"
+home = Rect2(482, 16, 33, 34)
+
+[node name="Сохранить" type="Control" parent="Layout/Desktop/Конструктор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019802
+anchor_top = 0.8742331
+anchor_right = 0.1522277
+anchor_bottom = 0.9263804
+mouse_filter = 2
+script = ExtResource("3")
+slot = "layoutSave"
+home = Rect2(16, 570, 107, 34)
+
+[node name="Импорт" type="Control" parent="Layout/Desktop/Конструктор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1633663
+anchor_top = 0.8742331
+anchor_right = 0.2920792
+anchor_bottom = 0.9263804
+mouse_filter = 2
+script = ExtResource("3")
+slot = "layoutOpen"
+home = Rect2(132, 570, 104, 34)
+
+[node name="Сброс" type="Control" parent="Layout/Desktop/Конструктор"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3032178
+anchor_top = 0.8742331
+anchor_right = 0.4220297
+anchor_bottom = 0.9263804
+mouse_filter = 2
+script = ExtResource("3")
+slot = "resetLayout"
+home = Rect2(245, 570, 96, 34)
+
+[node name="Свойства" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 1099
+offset_top = 128
+offset_right = 1354
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "builder2"
+home = Rect2(1099, 128, 255, 652)
+
+[node name="Вид" type="Control" parent="Layout/Desktop/Свойства"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.154908
+anchor_right = 0.9372549
+anchor_bottom = 0.2101227
+mouse_filter = 2
+script = ExtResource("3")
+slot = "switchNode"
+home = Rect2(16, 101, 223, 36)
+
+[node name="Цвет 0" type="Control" parent="Layout/Desktop/Свойства"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.4769939
+anchor_right = 0.1843137
+anchor_bottom = 0.5245399
+mouse_filter = 2
+script = ExtResource("3")
+slot = "swatch0"
+home = Rect2(16, 311, 31, 31)
+
+[node name="Цвет 1" type="Control" parent="Layout/Desktop/Свойства"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2235294
+anchor_top = 0.4769939
+anchor_right = 0.345098
+anchor_bottom = 0.5245399
+mouse_filter = 2
+script = ExtResource("3")
+slot = "swatch1"
+home = Rect2(57, 311, 31, 31)
+
+[node name="Цвет 2" type="Control" parent="Layout/Desktop/Свойства"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3843137
+anchor_top = 0.4769939
+anchor_right = 0.5058824
+anchor_bottom = 0.5245399
+mouse_filter = 2
+script = ExtResource("3")
+slot = "swatch2"
+home = Rect2(98, 311, 31, 31)
+
+[node name="Цвет 3" type="Control" parent="Layout/Desktop/Свойства"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.545098
+anchor_top = 0.4769939
+anchor_right = 0.6666667
+anchor_bottom = 0.5245399
+mouse_filter = 2
+script = ExtResource("3")
+slot = "swatch3"
+home = Rect2(139, 311, 31, 31)
+
+[node name="Настройки" type="Control" parent="Layout/Desktop/Свойства"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.5690184
+anchor_right = 0.9372549
+anchor_bottom = 0.6180982
+mouse_filter = 2
+script = ExtResource("3")
+slot = "settings"
+home = Rect2(16, 371, 223, 32)
+
+[node name="Части" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 12
+offset_top = 128
+offset_right = 267
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "assembly0"
+home = Rect2(12, 128, 255, 652)
+
+[node name="Добавить" type="Control" parent="Layout/Desktop/Части"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.0797546
+anchor_right = 0.9372549
+anchor_bottom = 0.1319018
+mouse_filter = 2
+script = ExtResource("3")
+slot = "partOpen"
+home = Rect2(16, 52, 223, 34)
+
+[node name="Из текущей карты" type="Control" parent="Layout/Desktop/Части"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.1503067
+anchor_right = 0.9372549
+anchor_bottom = 0.202454
+mouse_filter = 2
+script = ExtResource("3")
+slot = "partSave"
+home = Rect2(16, 98, 223, 34)
+
+[node name="Новая сборка" type="Control" parent="Layout/Desktop/Части"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.2576687
+anchor_right = 0.9372549
+anchor_bottom = 0.309816
+mouse_filter = 2
+script = ExtResource("3")
+slot = "newAssembly"
+home = Rect2(16, 168, 223, 34)
+
+[node name="Открыть" type="Control" parent="Layout/Desktop/Части"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.3282209
+anchor_right = 0.9372549
+anchor_bottom = 0.3803681
+mouse_filter = 2
+script = ExtResource("3")
+slot = "openAssembly"
+home = Rect2(16, 214, 223, 34)
+
+[node name="Сохранить" type="Control" parent="Layout/Desktop/Части"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0627451
+anchor_top = 0.398773
+anchor_right = 0.9372549
+anchor_bottom = 0.4509202
+mouse_filter = 2
+script = ExtResource("3")
+slot = "asmSave"
+home = Rect2(16, 260, 223, 34)
+
+[node name="Сборка" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 279
+offset_top = 128
+offset_right = 1087
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "assembly1"
+home = Rect2(279, 128, 808, 652)
+
+[node name="Подряд" type="Control" parent="Layout/Desktop/Сборка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8341584
+anchor_top = 0.0245399
+anchor_right = 0.980198
+anchor_bottom = 0.0782209
+mouse_filter = 2
+script = ExtResource("3")
+slot = "arrange"
+home = Rect2(674, 16, 118, 35)
+
+[node name="Объединить" type="Control" parent="Layout/Desktop/Сборка"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019802
+anchor_top = 0.559816
+anchor_right = 0.980198
+anchor_bottom = 0.6119632
+mouse_filter = 2
+script = ExtResource("3")
+slot = "merge"
+home = Rect2(16, 365, 776, 34)
+
+[node name="Инспектор части" type="Control" parent="Layout/Desktop"]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 3
+offset_left = 1099
+offset_top = 128
+offset_right = 1354
+offset_bottom = 780
+mouse_filter = 2
+script = ExtResource("3")
+slot = "assembly2"
+home = Rect2(1099, 128, 255, 652)

@@ -56,6 +56,7 @@ var cutter
 var board
 var classic:=true
 var fixed_layout:=false
+var scene_layout=preload("res://studio/scene_layout.gd").new()
 
 ## Страница, которую показывает холст Godot. На запуск SWME не влияет.
 @export_custom(PROPERTY_HINT_ENUM,"Редактор,Сборка,Интерфейс",PROPERTY_USAGE_EDITOR)
@@ -99,6 +100,7 @@ func prepare_canvas_preview(view_size:Vector2):
 	offset=maxf(0,time-view_size.x*0.32/zoom)
 
 func _ready():
+	scene_layout.attach(self)
 	setup_skin()
 	if Engine.is_editor_hint():
 		setup_canvas_preview()
