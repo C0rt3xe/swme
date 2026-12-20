@@ -1,3 +1,4 @@
+@tool
 extends RefCounted
 ## Native rendition of the original SWME workspace. One shared Core, audio clock and selection.
 const Core=preload("res://studio/core.gd")
@@ -240,7 +241,6 @@ func begin():
 	h.draw_rect(Rect2(Vector2.ZERO,h.size),BG)
 	h.sidebar=Rect2()
 	h.preview_rect=Rect2()
-	var was_visible=h.game_panel.visible
 	var custom=h.board.working and h.page=="editor"
 	var y=0 if custom else header()
 	if h.module_name!="" and not custom:
@@ -273,15 +273,7 @@ func begin():
 		var tip=Rect2(clampf(h.pointer.x-88,4,h.size.x-180),maxf(h.pointer.y-45,4),176,31)
 		h.box(tip,FIELD,7,c)
 		draw_text(tip,short_name(item)+"  ·  "+h.stamp(t),12,FG,true,true)
-	if h.preview_rect.has_area():
-		if not was_visible: h.pending_reload=true
-		h.game_panel.visible=true
-		h.game_panel.position=h.preview_rect.position
-		h.game_panel.size=h.preview_rect.size
-		h.screen.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
-	else:
-		h.game_panel.visible=false
-		h.screen.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	if not Engine.is_editor_hint(): h.update_preview()
 	if foot: status(foot)
 	for key in fields:
 		if not used.has(key): fields[key].visible=false
