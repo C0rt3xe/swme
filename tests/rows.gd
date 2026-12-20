@@ -1,16 +1,71 @@
 extends "res://tests/editor.gd"
 const Doc=preload("res://studio/core.gd")
 
+func row_buttons(d):
+	name="Кнопки рядов на ПК"
+	root.size=Vector2i(1102,662)
+	await frames(5)
+	for axis in [false,true]:
+		if axis!=app.vertical:
+			await tap("turn",false)
+		var data=d.data.duplicate(true)
+		var selected=d.data.events[0]
+		d.select(selected)
+		for group in 2:
+			var id="addEventRow" if group==0 else "addFxRow"
+			var add=region(id)
+			var lane=region("lane",10+group)
+			check(add.has_area() and lane.has_area() and not lane.intersects(add) and not app.plot.intersects(add),"Раздельные кнопки "+str(axis)+" · "+id)
+			check(app.target(add.get_center()).get("tip","").begins_with("Добавить ряд"),"Подсказка "+id)
+			await tap_at(lane.get_center(),false)
+			check(app.brush==app.lane_name(10+group) and d.rows[group]==1,"Выбор инструмента без добавления ряда")
+			await tap(id,false)
+			check(d.rows[group]==2 and d.data==data and is_same(selected,d.chosen[0]) and not app.open_sheet,"Добавление ряда без сдвига объектов "+id)
+		await tap("undo",false)
+		check(d.rows==[2,1] and d.data==data,"Отмена ряда FX сохраняет порядок")
+		await tap("redo",false)
+		check(d.rows==[2,2] and d.data==data,"Повтор ряда FX сохраняет порядок")
+		await tap("undo",false)
+		await tap("undo",false)
+		check(d.rows==[1,1] and d.data==data,"Возврат к одному ряду каждой группы")
+	await tap("turn",false)
+	for i in range(1,Doc.MAX_ROWS): await tap("addFxRow",false)
+	check(d.rows==[1,Doc.MAX_ROWS] and not app.targets.any(func(t): return t.id=="addFxRow"),"После восьмого ряда FX кнопка скрывается")
+	check(region("addEventRow").has_area(),"Кнопка событий остаётся доступна")
+	for i in range(1,Doc.MAX_ROWS): await tap("undo",false)
+	check(d.rows==[1,1] and region("addFxRow").has_area(),"После отмены кнопка FX снова доступна")
+	name="Узкое окно ПК"
+	for dims in [Vector2i(900,650),Vector2i(1102,590),Vector2i(320,568)]:
+		root.size=dims
+		await frames(6)
+		check(app.compact and not app.fixed_layout,"Компактная раскладка ПК "+str(dims))
+		for axis in [false,true]:
+			if axis!=app.vertical: await tap("turn",false)
+			for group in 2:
+				var id="addFxRow" if group else "addEventRow"
+				var add=region(id)
+				var lane=region("lane",10+group)
+				check(add.has_area() and lane.has_area() and not lane.intersects(add) and not app.plot.intersects(add),"Отдельная кнопка ПК "+id+" "+str(dims)+" "+str(axis))
+				await tap(id,false)
+				check(d.rows[group]==2 and not app.open_sheet,"Добавление ряда в узком окне "+id)
+				await tap("undo",false)
+		await tap("turn",false)
+	root.size=Vector2i(1366,820)
+	await frames(5)
+
 func test():
 	root.size=Vector2i(1366,820)
 	app=load("res://studio/main.tscn").instantiate()
 	root.add_child(app)
 	await frames(20)
 	var d=app.doc
+	await row_buttons(d)
 	name="Ряды"
 	check(d.rows==[1,1],"Исходная раскладка")
 	check(not d.delete_row(0,0),"Защита последнего ряда")
-	check(d.add_row(0) and d.add_row(1),"Добавить ряды")
+	await tap("addEventRow",false)
+	await tap("addFxRow",false)
+	check(d.rows==[2,2],"Добавить ряды")
 	check(d.add("FX_INVERT",1.291,true,1),"Вставка в FX 2")
 	var n=d.chosen[0]
 	check(app.track_row(n)==13,"Позиция в FX 2")
@@ -67,6 +122,7 @@ func test():
 	z.close()
 	var other=Doc.new()
 	check(Files.new().open(app.local_slot(1),other),"Повторное открытие")
+	check(other.data.notes==d.data.notes,"Порядок одновременных нот после загрузки")
 	check(other.rows==d.rows and slots==other.data.events.map(func(o):return Doc.row_of(o)),"Порядок рядов сохраняется")
 	app.slots_menu()
 	await frames()

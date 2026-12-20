@@ -99,6 +99,36 @@ func lane_name(i):
 	if i<10: return Core.DIRECTIONS[i]
 	return fx_tool if i==11 else event_tool
 
+# Keep the lane picker and the add button in separate parts of the header.
+func row_header(side:Rect2,kind:int,index:int,col:Color) -> Rect2:
+	var tip=note_name(lane_name(kind))
+	var group=kind-10
+	if not classic_ink or group<0 or doc.rows[group]>=Core.MAX_ROWS or minf(side.size.x,side.size.y)<12:
+		hit(side,"lane",kind,tip)
+		return side
+	if index!=lane_base(kind):
+		hit(side,"lane",kind,tip)
+		if not vertical: side.size.x-=24
+		return side
+	var add=side
+	if vertical and side.size.x<38:
+		add.size.y=floorf(side.size.y/2)
+		side.size.y-=add.size.y
+		add.position.y=side.end.y
+	else:
+		add.size.x=minf(24,side.size.x*0.5)
+		side.size.x-=add.size.x
+		add.position.x=side.end.x
+	var id="addFxRow" if group==1 else "addEventRow"
+	var d=minf(19,minf(add.size.x,add.size.y)-2)
+	var center=add.get_center().round()
+	var shade=0.32 if dragging.get("id")==id else (0.22 if hover==id else 0.1)
+	box(Rect2(center-Vector2.ONE*d/2,Vector2.ONE*d),Color(col,shade),5)
+	symbol(center,"plus",col,minf(16,d))
+	hit(side,"lane",kind,tip)
+	hit(add,id,group,"Добавить ряд FX" if group==1 else "Добавить ряд событий")
+	return side
+
 func lane_color(i):
 	if classic_ink:
 		if i<8: return Color("88deff") if accent==ACCENTS[0] else accent
@@ -176,11 +206,11 @@ func draw_roll(frame:Rect2):
 		if i>=10: draw_rect(r,fade(col,0.036))
 		draw_line(xy(0,i*lane),xy(length,i*lane),BORDER if i>=8 else fade(BORDER,0.59),1)
 		var side=band(-oh if vertical else -ow,i*lane,oh if vertical else ow,lane)
+		side=row_header(side,kind,i,col)
 		if kind==active: box(side.grow(-1.5),fade(col,0.16),6)
 		var sz=minf(17,lane*0.71)
 		if i<10: arrow(side.get_center(),i,col,sz)
-		else: symbol(side.get_center(),"fx" if kind==11 else "event",col,sz)
-		hit(side,"lane",kind,note_name(lane_name(kind)))
+		else: symbol(side.get_center(),"fx" if kind==11 else "event",col,minf(sz,side.size.y))
 	# Walk only visible subdivisions. The upper bound prevents a malformed high BPM from hanging a frame.
 	var b=floor(doc.beat_at(offset)*doc.division)
 	var prev_label=-100.0

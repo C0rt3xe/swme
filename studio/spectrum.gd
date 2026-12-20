@@ -124,6 +124,7 @@ func paint_chip(r:Rect2,id:String,t,ico,state,tip,sz,value):
 	if state!=4: h.hit(r,id,value,tip if tip else t)
 
 func tick(dt):
+	check_hold()
 	if fields.has("search") and fields.search.has_focus() and fields.search.text!=query:
 		query=fields.search.text
 		h.list_scroll=0
@@ -457,34 +458,67 @@ func status(foot):
 		draw_text(r,"✓ Проверено" if valid else "Есть замечания",12,MINT if valid else REV,false,true)
 		h.hit(r,"report")
 
+# Old profiles store just the permutation, with the first three panels on the left.
+# Each slice is independent so a potential drop can be computed without editing prefs.
+func panel_columns(profile):
+	var slots=profile.get("slots",DEFAULT_SLOTS)
+	var split=int(profile.get("left_count",3))
+	return [slots.slice(0,split),slots.slice(split)]
+
+func column_heights(profile,side,count,usable,minimum):
+	if count==0: return []
+	if count==1: return [usable]
+	if side==0 and count==3:
+		var project_height=roundf(usable*0.38)
+		var audio_height=roundf(usable*0.33)
+		return [project_height,audio_height,usable-project_height-audio_height]
+	var first=usable/count
+	if side==1:
+		var ratio=profile.get("split_ratio",0.37 if count==2 else 1.0/count)
+		var limit=minf(minimum,usable/count)
+		first=clampf(usable*ratio,limit,usable-limit*(count-1))
+	var heights=[first]
+	for j in count-1: heights.append((usable-first)/(count-1))
+	return heights
+
+func workspace_column(profile,side,cells,r):
+	var usable=r.size.y-12*(cells.size()-1)
+	var heights=column_heights(profile,side,cells.size(),usable,150.0 if cells.size()==2 else 64.0)
+	var y=r.position.y
+	for j in cells.size():
+		var height=roundf(heights[j]) if j<cells.size()-1 else r.end.y-y
+		panel(cells[j],Rect2(r.position.x,y,r.size.x,height))
+		y+=height
+		if side==1 and j==0 and cells.size()>1:
+			h.hit(Rect2(r.position.x,y,r.size.x,12),"resizeV",{"initial":height,"height":usable})
+		y+=12
+
 func workspace(body):
 	var horizontal=not h.compact
 	var p=h.profile()
-	var slots=p.get("slots",DEFAULT_SLOTS)
 	var x=body.position.x
 	var y=body.position.y
 	var w=body.size.x
 	var height=body.size.y
 	var center=body
 	if horizontal:
-		var left=clampf(roundf((w-24)*0.18) if p.left==214 else p.left,172,w*0.25) if p.palette else 0.0
-		var right=clampf(roundf((w-24)*0.2) if p.right==264 else p.right,198,w*0.27) if p.preview else 0.0
+		var groups=panel_columns(p)
+		var show_left=p.palette and not groups[0].is_empty()
+		var show_right=p.preview and not groups[1].is_empty()
+		var desired_right=roundf((w-24)*0.2) if p.right==264 else float(p.right)
+		var reserved=clampf(desired_right,16.0,maxf(16.0,w-56.0)) if show_right else 0.0
+		var left=clampf(roundf((w-24)*0.18) if p.left==214 else float(p.left),16.0,maxf(16.0,w-reserved-40.0)) if show_left else 0.0
+		var right=clampf(desired_right,16.0,maxf(16.0,w-left-40.0)) if show_right else 0.0
 		widths={"left":left,"right":right}
 		var cl=left+12 if left else 0
 		var cr=right+12 if right else 0
 		if left:
 			var r=Rect2(body.end.x-left if p.mirror else x,y,left,height)
-			var ph=roundf((height-24)*0.38)
-			var ah=roundf((height-24)*0.33)
-			panel(slots[0],Rect2(r.position.x,y,left,ph))
-			panel(slots[1],Rect2(r.position.x,y+ph+12,left,ah))
-			panel(slots[2],Rect2(r.position.x,y+ph+ah+24,left,height-ph-ah-24))
+			workspace_column(p,0,groups[0],r)
 			h.hit(Rect2(r.position.x-12 if p.mirror else r.end.x,y,12,height),"resize","left","Изменить ширину")
 		if right:
 			var r=Rect2(x if p.mirror else body.end.x-right,y,right,height)
-			var ih=roundf((height-12)*0.37)
-			panel(slots[3],Rect2(r.position.x,y,right,ih))
-			panel(slots[4],Rect2(r.position.x,y+ih+12,right,height-ih-12))
+			workspace_column(p,1,groups[1],r)
 			h.hit(Rect2(r.end.x if p.mirror else r.position.x-12,y,12,height),"resize","right","Изменить ширину")
 		center=Rect2(x+(cr if p.mirror else cl),y,w-cl-cr,height)
 	elif not h.slim and height>475 and p.palette:
@@ -503,6 +537,10 @@ func workspace(body):
 		center.position.y+=ph+8
 		center.size.y-=ph+8
 	center=h.scene_layout.panel("timeline",center)
+	if center.size.x<160:
+		h.plot=Rect2()
+		if center.size.x>0: card(center)
+		return
 	if h.vertical:
 		h.draw_roll(center)
 		if h.dragging.get("id")=="boxSelect":
@@ -682,7 +720,7 @@ func timeline(r):
 		var col=lane_color(i)
 		if i%2: h.draw_rect(Rect2(px,ty,w-left,lane),Color(FG,0.02))
 		if i==8 or i==9: h.draw_rect(Rect2(px,ty,w-left,lane),Color(REV,0.025))
-		var band=Rect2(x,ty,left,lane)
+		var band=h.row_header(Rect2(x,ty,left,lane),i,index,col)
 		if i<10:
 			h.arrow(Vector2(x+left*0.34,ty+lane*0.5),i,col,minf(15,lane*0.72))
 			var tag="%02d"%(i+1) if i<8 else ("R" if i==8 else "B")
@@ -691,7 +729,6 @@ func timeline(r):
 			var tag="FX" if i==11 else ("EV" if left==53 or h.doc.rows[0]>1 else "События")
 			if h.doc.rows[i-10]>1: tag+=" "+str(index-h.lane_base(i)+1)
 			if lane>10: draw_text(band,tag,11,col,true,true)
-		h.hit(band,"lane",i,h.note_name(h.lane_name(i)))
 		h.stroke(x,ty, right,ty,Color("334b62") if i==10 else Color(LINE,0.57))
 	timeline_grid(y,top,px,right,bottom,lane*10)
 	timeline_objects(lane)
@@ -892,9 +929,8 @@ func builder(body):
 	var profile=h.prefs[h.edit_variant]
 	use_column(0,l)
 	draw_text(Rect2(l.position.x,l.position.y,l.size.x,25),"Компоненты",14,FG,true)
-	var slots=profile.get("slots",DEFAULT_SLOTS)
-	var ids=slots.slice(0,3)+[3]+slots.slice(3)
-	if profile.mirror: ids=slots.slice(3)+[3]+slots.slice(0,3)
+	var groups=panel_columns(profile)
+	var ids=groups[1]+[3]+groups[0] if profile.mirror else groups[0]+[3]+groups[1]
 	if h.edit_variant=="compact":
 		ids=[4,1,3] if profile.mirror else [3,4,1]
 		if layout_choice not in ids: layout_choice=3
@@ -924,8 +960,6 @@ func builder(body):
 	draw_text(Rect2(c.position.x+200,c.position.y+40,180,29),"Холст   "+str(int(area.size.x))+" px",12,MUTED)
 	h.box(area,DARK,8,LINE)
 	var rect=area.grow(-13)
-	var widths2=[profile.left if profile.palette else 0,500,profile.right if profile.preview else 0]
-	var total=widths2[0]+widths2[1]+widths2[2]
 	if h.edit_variant=="compact":
 		var small=Rect2(rect.get_center().x-minf(178,rect.size.x*0.5),rect.position.y,minf(rect.size.x,356),rect.size.y)
 		var height=small.size.y*0.29 if profile.palette else 0
@@ -941,21 +975,27 @@ func builder(body):
 			for j in 2:
 				builder_tile(Rect2(small.position.x+small.size.x*j/2,small.position.y if profile.mirror else small.end.y-height,small.size.x/2,height),[4,1][j])
 	else:
+		# Keep narrow columns reachable even after resizing the editor to its limits.
+		var widths2=[profile.left if profile.palette else 0,500,profile.right if profile.preview else 0]
+		var scale=rect.size.x/(widths2[0]+widths2[1]+widths2[2])
+		for i in 3: widths2[i]*=scale
+		for i in 3:
+			if widths2[i]>0 and widths2[i]<64:
+				widths2[widths2.find(widths2.max())]-=64-widths2[i]
+				widths2[i]=64.0
 		var xx=rect.position.x
 		for i in ([2,1,0] if profile.mirror else [0,1,2]):
 			if widths2[i]==0: continue
-			var ww=rect.size.x*widths2[i]/total
-			var cells=[slots.slice(0,3),[3],slots.slice(3)][i]
-			var yy=rect.position.y
-			for j in cells.size():
-				var hh=rect.size.y*[[0.38,0.33,0.29],[1.0],[0.37,0.63]][i][j]
-				builder_tile(Rect2(xx,yy,ww,hh),cells[j])
-				yy+=hh
-			xx+=ww
+			var column=Rect2(xx,rect.position.y,widths2[i],rect.size.y)
+			if i==1: builder_tile(column,3)
+			else:
+				var side=0 if i==0 else 1
+				builder_column(profile,side,groups[side],column)
+			xx+=widths2[i]
 	chip(Rect2(c.position.x,area.end.y+10,107,34),"layoutSave","↓ .swui","save")
 	chip(Rect2(c.position.x+116,area.end.y+10,104,34),"layoutOpen","Импорт","folder")
 	chip(Rect2(c.position.x+229,area.end.y+10,96,34),"resetLayout","Сброс","undo")
-	draw_text(Rect2(c.position.x,area.end.y+50,c.size.x,25),"Перетащите одну боковую панель на другую, чтобы поменять их местами." if h.edit_variant=="wide" else "Выберите панель, чтобы настроить раскладку.",12,MUTED)
+	draw_text(Rect2(c.position.x,area.end.y+50,c.size.x,25),"Перетащите панель. Полоска покажет место вставки." if h.edit_variant=="wide" else "Выберите панель, чтобы настроить раскладку.",12,MUTED)
 	use_column(2,r)
 	draw_text(Rect2(r.position.x,r.position.y,r.size.x,24),"Свойства",14,FG,true)
 	draw_text(Rect2(r.position.x,r.position.y+39,r.size.x,27),panel_names[layout_choice],15,h.accent,true)
@@ -966,7 +1006,7 @@ func builder(body):
 	if layout_choice!=3 and h.edit_variant=="wide":
 		var k="left" if key=="palette" else "right"
 		draw_text(Rect2(r.position.x,y+59,r.size.x,25),"Размер   "+str(int(profile[k]))+" px",12,MUTED)
-		slider(Rect2(r.position.x,y+90,r.size.x,35),"widthBar",(profile[k]-150)/270)
+		slider(Rect2(r.position.x,y+90,r.size.x,35),"widthBar",(profile[k]-150)/270.0)
 	h.stroke(r.position.x,y+154,r.end.x,y+154,LINE)
 	draw_text(Rect2(r.position.x,y+173,r.size.x,28),"Цвет",14,FG,true)
 	for i in 4:
@@ -976,21 +1016,29 @@ func builder(body):
 		h.hit(rr,"swatch"+str(i),i)
 	chip(Rect2(r.position.x,y+270,r.size.x,32),"settings","Настройки","settings")
 
-	if h.dragging.get("id")=="swapPanel" and h.drag_ready:
-		var dest=drop_slot(h.pointer)
-		for target in h.targets:
-			if target.id=="tile"+str(dest) or target.id=="node"+str(dest):
-				h.box(target.r,Color(h.accent,0.16),7,h.accent)
-		var tag=Rect2(clampf(h.pointer.x-60,3,h.size.x-123),maxf(3,h.pointer.y-45),120,32)
-		h.box(tag,h.accent,7)
-		draw_text(tag,panel_names[layout_choice],12,BLACK,true,true)
+	if h.dragging.get("id")=="movePanel" and h.drag_ready:
+		var drop=panel_drop(h.dragging.value,h.pointer)
+		if drop: h.box(drop.line,h.accent,2)
+
+func builder_column(profile,side,cells,r):
+	if cells.is_empty():
+		var empty=r.grow(-5)
+		h.box(empty,DARK,10,LINE)
+		draw_text(empty,"Пусто",12,MUTED,false,true)
+		h.hit(empty,"emptyColumn",side)
+		return
+	var heights=column_heights(profile,side,cells.size(),r.size.y,40.0)
+	var y=r.position.y
+	for j in cells.size():
+		builder_tile(Rect2(r.position.x,y,r.size.x,heights[j]),cells[j])
+		y+=heights[j]
 
 func builder_tile(rect,i):
 	var tile=rect.grow(-5)
 	h.box(tile,SURF,10,h.accent if i==layout_choice else LINE)
 	var m=tile.get_center()
-	h.symbol(m-Vector2(0,12),panel_icons[i],FG,20)
-	draw_text(Rect2(tile.position.x,m.y+2,tile.size.x,26),panel_names[i],12,FG,false,true)
+	if tile.size.y>=52: h.symbol(m-Vector2(0,12),panel_icons[i],FG,20)
+	draw_text(Rect2(tile.position.x,m.y+(2 if tile.size.y>=52 else -13),tile.size.x,26),panel_names[i],12,FG,false,true)
 	h.hit(tile,"tile"+str(i),i)
 
 func assembly(body):
@@ -1072,8 +1120,8 @@ func object_cursor(hit,p):
 	return Control.CURSOR_MOVE
 
 func start_drag(g,p,shift):
-	if h.page=="builder" and not h.compact and h.edit_variant=="wide" and (g.id.begins_with("tile") or g.id.begins_with("node")) and g.value!=3:
-		g.id="swapPanel"
+	if h.page=="builder" and not h.compact and h.edit_variant=="wide" and (g.id.begins_with("tile") or g.id.begins_with("node")) and g.value in DEFAULT_SLOTS:
+		g.id="movePanel"
 		layout_choice=g.value
 		h.queue_redraw()
 		return true
@@ -1088,6 +1136,10 @@ func start_drag(g,p,shift):
 	return move_drag(g,p)
 
 func move_drag(g,p,ctrl=false):
+	if g.id=="resizeV":
+		h.profile()["split_ratio"]=clampf((g.value.initial+p.y-h.gesture_start.y)/maxf(g.value.height,1.0),0.0,1.0)
+		h.queue_redraw()
+		return true
 	if h.drag_ready and g.id.begins_with("pick") and not h.sidebar.has_point(p):
 		if h.sidebar.has_point(h.gesture_start): h.list_scroll=int(h.before_drag)
 		g.id="paletteDrag"
@@ -1095,7 +1147,7 @@ func move_drag(g,p,ctrl=false):
 		g.exact=ctrl
 		h.queue_redraw()
 		return true
-	if g.id not in ["swapPanel","boxSelect","mapScroll","zoomBar","widthBar","volBar"]: return false
+	if g.id not in ["movePanel","boxSelect","mapScroll","zoomBar","widthBar","volBar"]: return false
 	var frac=clampf((p.x-g.r.position.x-7)/maxf(1,g.r.size.x-14),0,1)
 	match g.id:
 		"mapScroll":
@@ -1118,18 +1170,14 @@ func stop_drag(g,p):
 			if h.plot.has_point(p):
 				h.pick(g.value)
 				h.place_on_row(g.value,p,g.exact)
-		"swapPanel":
-			var to=drop_slot(p)
-			if h.drag_ready and to>=0 and to!=g.value:
+		"movePanel":
+			var drop=panel_drop(g.value,p) if h.drag_ready else {}
+			if drop:
 				h.ui_checkpoint()
-				var slots=h.prefs.wide.get("slots",DEFAULT_SLOTS).duplicate()
-				var a=slots.find(g.value)
-				var b=slots.find(to)
-				slots[a]=to
-				slots[b]=g.value
-				h.prefs.wide.slots=slots
+				h.prefs.wide.slots=drop.slots
+				h.prefs.wide.left_count=drop.left_count
 				h.save_prefs()
-		"volBar","widthBar": h.save_prefs()
+		"volBar","widthBar","resizeV": h.save_prefs()
 		"mapScroll","zoomBar": pass
 		"boxSelect":
 			if not g.extend: h.doc.chosen.clear()
@@ -1142,37 +1190,27 @@ func stop_drag(g,p):
 	h.queue_redraw()
 	return true
 
-func context_menu(pos,hit):
-	if h.page!="editor" or h.preview_large or hit.get("id","") not in ["object","plot","ruler"]: return false
-	var t=h.at(pos)
-	var picked=hit.id=="object"
-	if picked:
-		if h.doc.index_of(hit.value)<0: h.doc.select(hit.value)
-		t=hit.value.time
-	h.seek_to(t,false)
-	h.sheet(("Выделено   "+str(h.doc.chosen.size())+"    ·    " if picked else "")+h.stamp(t))
-	if picked:
-		h.menu("Свойства",h.inspect_form)
-		h.menu("Копировать",h.doc.copy_selection)
-		h.menu("Дублировать",h.duplicate_selected)
-		h.menu("Удалить",h.doc.remove)
-		for other in h.targets:
-			if other.id=="object" and other.r.has_point(pos) and not is_same(other.value,hit.value):
-				h.menu("Выбрать   ·   "+h.note_name(other.value.type)+"   "+h.stamp(other.value.time),select_object.bind(other.value))
-	elif hit.id=="plot":
-		var idx=h.row_kind(h.row_at(pos))
-		var k=h.lane_name(idx)
-		h.menu("Добавить   ·   "+h.note_name(k),h.place_on_row.bind(k,pos,false))
-	h.menu("Вставить",h.doc.paste.bind(t))
-	h.menu("Смена BPM",add_tempo)
-	h.menu("Палитра",h.palette_menu)
-	h.menu("Ряды событий и FX",h.rows_menu)
-	h.queue_redraw()
+func check_hold():
+	if not h.dragging.has("hold_until") or h.drag_ready or Time.get_ticks_msec()<h.dragging.hold_until: return false
+	var held=h.dragging
+	h.dragging={}
+	h.active_touch=-1
+	h.touch_points.clear()
+	if not h.open_sheet and not h.dialog.visible:
+		context_menu(h.gesture_start,held)
+		if held.get("was_playing",false): h.playback()
 	return true
 
-func add_tempo():
+func context_menu(pos,hit):
+	if h.page!="editor" or h.preview_large: return false
+	if hit.get("id") not in ["object","marker","plot","ruler"]: return false
+	h.dragging={}
+	h.timeline_actions.open_at(hit,pos)
+	return true
+
+func add_tempo(at_time=null):
 	var pts=h.doc.points()
-	var t=h.time
+	var t=h.time if at_time==null else at_time
 	var step=60.0/h.doc.segment(t).bpm
 	if t<=pts[0].time: t=pts[0].time+step
 	for pt in pts:
@@ -1194,6 +1232,7 @@ func action(id,v):
 				h.zoom=fit_restore[2]
 				h.pan_to(0)
 		"addBpm": add_tempo()
+		"addEventRow","addFxRow": h.doc.add_row(v)
 		"changeDirection": h.palette_menu(true)
 		"addCursor": h.action("quick",h.brush if h.brush in Core.DIRECTIONS else "UP")
 		"switchNode": h.ui_toggle(v)
@@ -1221,7 +1260,7 @@ func action(id,v):
 		_:
 			if id.begins_with("node") or (id.begins_with("tile") and id!="tile"):
 				layout_choice=v
-				h.ui_selected="roll" if v==3 else ("palette" if v<3 else "preview")
+				h.ui_selected="roll" if v==3 else side_key(v)
 			elif id.begins_with("swatch"):
 				h.ui_checkpoint()
 				h.prefs.theme=v
@@ -1321,6 +1360,9 @@ const TYPES=["project","audio","notes","timeline","inspector","library"]
 
 func panel(i,r):
 	r=h.scene_layout.panel(["project","audio","arrows","timeline","inspector","palette"][i],r)
+	if r.size.x<140:
+		if r.size.x>0 and r.size.y>0: card(r)
+		return
 	var min_height=[132,116,125,0,135,208][i]
 	if r.size.y<min_height:
 		card(r)
@@ -1334,71 +1376,114 @@ func panel(i,r):
 		4: inspector(r)
 		5: palette(r)
 
-func drop_slot(p):
-	var target=h.target(p)
-	var id=target.get("id","")
-	if (id.begins_with("tile") or id.begins_with("node")) and target.value!=3: return target.value
-	return -1
+# Preview and release resolve the same gap, including the spaces between tiles.
+func panel_drop(source,p):
+	if h.edit_variant!="wide" or source not in DEFAULT_SLOTS: return {}
+	var groups=panel_columns(h.prefs.wide)
+	var origin=0 if source in groups[0] else 1
+	var old=groups[origin].find(source)
+	for target in h.targets:
+		var empty=target.id=="emptyColumn"
+		var row=target.id.begins_with("node")
+		if not empty and not row and not target.id.begins_with("tile"): continue
+		var pad=1.5 if row else 5.0
+		var r=target.r.grow_individual(0,pad,0,pad)
+		if not r.has_point(p): continue
+		var dest=target.value
+		var index=0
+		var after=false
+		if not empty:
+			if target.value not in DEFAULT_SLOTS or target.value==source: return {}
+			dest=0 if target.value in groups[0] else 1
+			index=groups[dest].find(target.value)
+			var part=(p.y-target.r.position.y)/target.r.size.y
+			after=part>=0.5
+			if origin==dest and absf(part-0.5)<0.12: after=old<index
+			if after: index+=1
+		if origin==dest:
+			if index>old: index-=1
+			if index==old: return {}
+		groups[origin].remove_at(old)
+		groups[dest].insert(index,source)
+		var line=Rect2(r.position.x,(r.end.y if after else r.position.y)-2,r.size.x,4)
+		return {"line":line,"slots":groups[0]+groups[1],"left_count":groups[0].size()}
+	return {}
 
 func side_key(i):
 	if i==3: return "vertical"
 	if h.edit_variant=="compact": return "palette"
-	return "palette" if h.prefs.wide.get("slots",DEFAULT_SLOTS).find(i)<3 else "preview"
+	return "palette" if i in panel_columns(h.prefs.wide)[0] else "preview"
 
 func valid_slots(slots):
-	if not slots is Array or slots.size()!=5: return false
+	if not slots is Array or slots.size()!=DEFAULT_SLOTS.size(): return false
 	for i in DEFAULT_SLOTS:
 		if not slots.has(i): return false
 	return true
 
-func export_columns(profile,roll):
-	var slots=profile.get("slots",DEFAULT_SLOTS)
+func export_columns(profile,roll,tree={}):
+	var groups=panel_columns(profile)
 	var result=[roll]
+	if profile.has("split_ratio"): tree.studio_split=profile.split_ratio
 	for i in 2:
 		var k=["left","right"][i]
-		if not profile[["palette","preview"][i]]: continue
+		var column=groups[i]
+		if not profile[["palette","preview"][i]]:
+			# Hidden panels stay out of the visible SWME.UI tree.
+			if not tree.has("studio_hidden"): tree.studio_hidden={"mirror":profile.mirror}
+			tree.studio_hidden[k]={"size":profile[k],"slots":column}
+			continue
+		var weights=column_heights(profile,i,column.size(),100.0,1.0)
 		var cells=[]
-		for j in (3 if i==0 else 2):
-			var kind=TYPES[slots[j+3*i]]
-			cells.append({"id":kind,"type":kind,"size":[[38,33,29],[37,63]][i][j],"style":{}})
+		for j in column.size():
+			var kind=TYPES[column[j]]
+			cells.append({"id":kind,"type":kind,"size":weights[j],"style":{}})
 		var group={"id":"studio_"+k,"type":"group","axis":"col","size":profile[k],"style":{},"children":cells}
 		if i==0: result.push_front(group)
 		else: result.append(group)
 	return result
 
 func restore_columns(tree,p):
-	var slots=[-1,-1,-1,-1,-1]
+	var groups=[[],[]]
+	var visible=[false,false]
 	var seen_roll=false
-	var left=false
-	var right=false
-	var mirrored=false
+	var hidden=tree.get("studio_hidden",{})
+	if not hidden is Dictionary: return false
+	p.mirror=hidden.get("mirror",false)
 	for node in tree.children:
-		if node.get("type") in ["timeline","module"]:
+		if node.get("type")=="timeline" or (node.get("type")=="module" and node.get("module")=="swme.orbit"):
+			if seen_roll: return false
 			seen_roll=true
 		elif node.get("type")=="group" and node.get("id") in ["studio_left","studio_right"]:
-			var first=node.id=="studio_left"
-			if node.children.size()!=(3 if first else 2): return false
-			for i in node.children.size():
-				var kind=TYPES.find(node.children[i].get("type"))
-				if kind not in DEFAULT_SLOTS or slots.has(kind): return false
-				slots[i+(0 if first else 3)]=kind
-			if first:
-				left=true
-				p.left=clampf(node.size,150,420)
-			else:
-				right=true
-				p.right=clampf(node.size,150,420)
-			mirrored=seen_roll==first
+			var side=0 if node.id=="studio_left" else 1
+			var mirrored=seen_roll==(side==0)
+			if visible[side] or (visible[1-side] and p.mirror!=mirrored): return false
+			if node.get("axis")!="col" or node.children.size()>DEFAULT_SLOTS.size(): return false
+			visible[side]=true
+			p.mirror=mirrored
+			p[["left","right"][side]]=clampf(node.size,16,32768)
+			for cell in node.children:
+				var kind=TYPES.find(cell.get("type"))
+				if kind not in DEFAULT_SLOTS or cell.size<=0: return false
+				groups[side].append(kind)
 		else: return false
 	if not seen_roll: return false
-	for i in DEFAULT_SLOTS:
-		if not slots.has(i): slots[slots.find(-1)]=i
-	p.slots=slots
-	p.mirror=mirrored
-	p.palette=left
-	p.preview=right
-	return true
-
-func select_object(obj):
-	h.doc.select(obj)
-	h.queue_redraw()
+	for side in 2:
+		var key=["left","right"][side]
+		if visible[side]: continue
+		if hidden.has(key):
+			var saved=hidden[key]
+			if not saved is Dictionary or not saved.get("slots") is Array or saved.slots.size()>DEFAULT_SLOTS.size(): return false
+			groups[side]=h.Assembly.clean(saved.slots)
+			p[key]=saved.get("size")
+		elif hidden.is_empty():
+			# Legacy exports omitted the hidden column entirely.
+			for kind in DEFAULT_SLOTS:
+				if kind not in groups[1-side]: groups[side].append(kind)
+		else: return false
+	p.slots=groups[0]+groups[1]
+	p.left_count=groups[0].size()
+	p.palette=visible[0]
+	p.preview=visible[1]
+	p.erase("split_ratio")
+	if tree.has("studio_split"): p.split_ratio=tree.studio_split
+	return h.valid_layout(p)

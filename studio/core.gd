@@ -158,8 +158,12 @@ func _issue(obj,detail):
 	issue_items.append(obj)
 
 func _sync(modified=true):
-	data.notes.sort_custom(earlier)
-	data.events.sort_custom(earlier)
+	# sort_custom is unstable. Keep simultaneous objects in order on row edits and undo.
+	for lane in [data.notes,data.events]:
+		for i in range(1,lane.size()):
+			if lane[i].time<lane[i-1].time:
+				lane.sort_custom(earlier)
+				break
 	segments=[]
 	var phase:=0.0
 	for pt in points():
@@ -416,6 +420,13 @@ func shift(dt:float,row=-1):
 	checkpoint()
 	if change_row: set_row(chosen[0],row)
 	for n in chosen: n.time+=dt
+	_sync()
+
+func mirror_selection(axis:String):
+	var changed_notes=chosen.filter(func(n): return n.type in DIRECTIONS and reflected(n.type,axis)!=n.type)
+	if not changed_notes: return
+	checkpoint()
+	for n in changed_notes: n.type=reflected(n.type,axis)
 	_sync()
 
 func edit(item:Dictionary,patch:Dictionary) -> bool:

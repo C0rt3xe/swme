@@ -51,6 +51,7 @@ const MOBILE_DEFAULT={"left":200,"right":230,"preview":false,"palette":true,"mir
 var edit_variant="wide"
 
 var spectrum
+var timeline_actions
 var modules
 var cutter
 var board
@@ -112,6 +113,8 @@ func _ready():
 	board=preload("res://studio/layout.gd").new(self)
 	cutter=preload("res://studio/trim.gd").new(self)
 	spectrum=preload("res://studio/spectrum.gd").new(self)
+	timeline_actions=preload("res://studio/timeline_actions.gd").new(self)
+	add_child(timeline_actions)
 	test_mode="--swme-test" in OS.get_cmdline_user_args()
 	if not test_mode:
 		get_tree().auto_accept_quit=false
@@ -160,7 +163,8 @@ func load_prefs():
 		var old=Files.parse_json(Files.read_bytes(PREFS,65536))
 		if old is Dictionary:
 			for k in ["wide","compact"]:
-				if valid_layout(old.get(k)): prefs[k]=old[k]
+				var saved=profile_from_json(old.get(k))
+				if saved: prefs[k]=saved
 			if Core.number(old.get("theme")): prefs.theme=clampi(int(old.theme),0,3)
 			if Core.number(old.get("sound")): prefs.sound=clampf(old.sound,0,1)
 			if old.get("classic") is bool: classic=old.classic
@@ -172,13 +176,22 @@ func load_prefs():
 	accent=ACCENTS[int(prefs.theme)]
 	audio.volume_db=linear_to_db(volume)
 
+func profile_from_json(data):
+	# Godot parses JSON numbers as floats, but Array.has/find distinguish 4.0 from 4.
+	var decoded=Assembly.clean(data)
+	return decoded if valid_layout(decoded) else {}
+
 func valid_layout(v):
 	if not v is Dictionary: return false
 	if v.has("slots") and not spectrum.valid_slots(v.slots): return false
+	var split=v.get("left_count",3)
+	if not Core.number(split) or split!=floor(split) or split<0 or split>spectrum.DEFAULT_SLOTS.size(): return false
+	var ratio=v.get("split_ratio",0.37)
+	if not Core.number(ratio) or ratio<0 or ratio>1: return false
 	for k in ["preview","palette","mirror","vertical"]:
 		if not v.get(k) is bool: return false
 	for k in ["left","right"]:
-		if not Core.number(v.get(k)) or v[k]<150 or v[k]>420: return false
+		if not Core.number(v.get(k)) or v[k]<16 or v[k]>32768: return false
 	return true
 
 func save_prefs():
@@ -212,7 +225,7 @@ func _resize():
 	queue_redraw()
 
 func close_overlay():
-	return false
+	return timeline_actions and timeline_actions.close()
 
 func _notification(what):
 	if Engine.is_editor_hint(): return
@@ -234,7 +247,9 @@ func _notification(what):
 		pause()
 		if doc.dirty: write_draft()
 	elif what==NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		close_overlay()
 		dragging={}
+		touch_points.clear()
 		active_touch=-1
 		queue_redraw()
 
@@ -293,6 +308,8 @@ func use_sound():
 		audio_worker.start(Files.analyze.bind(from_audio),Thread.PRIORITY_LOW)
 
 func _changed():
+	close_overlay()
+	if dragging.has("hold_until"): dragging={}
 	pending_reload=true
 	if not has_sound: duration=maxf(60,doc.last_time+4)
 	if doc.dirty: saving_at=Time.get_ticks_msec()+1700
@@ -420,8 +437,10 @@ func _draw():
 	if classic and not preview_large:
 		spectrum.begin()
 		modules.finish()
+		timeline_actions.follow_targets()
 		if notice_text!="": draw_notice(16,size.y-28)
 		return
+	close_overlay()
 	modules.finish()
 	spectrum.nodes.visible=false
 	var y=draw_header()
@@ -800,6 +819,7 @@ func native_button(parent,title:String,action:Callable,primary=false) -> Button:
 	return b
 
 func dismiss():
+	close_overlay()
 	if sheet_type=="dos":modules.dos.close()
 	if sheet_type=="record": pause()
 	if is_instance_valid(sheet_back):
@@ -1288,6 +1308,7 @@ func more_menu():
 			["start","В начало"],["rate","Скорость  "+str(rate)+"×"],
 			["audio","Песня…"],["generate","Генератор"],
 			["report","Проверка"],["settings","Настройки"],["rows","Ряды FX"],["rhythm","Ритм"]]
+		if can_select_all(): tools.insert(6,["selectAll","Выбрать всё"])
 		var row
 		for i in tools.size():
 			if i%2==0: row=stack(form_stack,true)
@@ -1329,14 +1350,16 @@ func layout_file():
 	var u={"format":"SWME.UI","version":2,"vars":{},"assets":{},"dependencies":[],"settings":{},"breakpoint":940}
 	for k in ["wide","compact"]:
 		var p=prefs[k]
-		var nodes=[{"type":"module","module":"swme.orbit","id":"roll","size":500,"style":{}} if p.vertical else {"type":"timeline","id":"roll","size":500,"style":{}}]
+		var roll={"type":"module","module":"swme.orbit","id":"roll","size":500,"style":{}} if p.vertical else {"type":"timeline","id":"roll","size":500,"style":{}}
 		if p.vertical: u.dependencies=["swme.orbit"]
-		if p.palette: nodes.push_front({"type":"library","id":"palette","size":p.left,"style":{}})
-		if p.preview: nodes.append({"type":"preview","id":"preview","size":p.right,"style":{}})
+		var tree={"type":"group","id":"root","size":1,"axis":"col" if k=="compact" else "row","children":[roll],"style":{"accent":"#"+accent.to_html(false)}}
 		if classic and k=="wide":
-			nodes=spectrum.export_columns(p,nodes[1 if p.palette else 0])
-		if p.mirror!=(k=="compact"): nodes.reverse()
-		u[k]={"type":"group","id":"root","size":1,"axis":"col" if k=="compact" else "row","children":nodes,"style":{"accent":"#"+accent.to_html(false)}}
+			tree.children=spectrum.export_columns(p,roll,tree)
+		else:
+			if p.palette: tree.children.push_front({"type":"library","id":"palette","size":p.left,"style":{}})
+			if p.preview: tree.children.append({"type":"preview","id":"preview","size":p.right,"style":{}})
+		if p.mirror!=(k=="compact"): tree.children.reverse()
+		u[k]=tree
 	return u
 
 func apply_layout(u):
@@ -1375,9 +1398,12 @@ func apply_layout(u):
 						p.vertical=true
 						found=true
 		if not found: return false
-		if k=="wide" and tree.children.any(func(o): return o.get("id") in ["studio_left","studio_right"]):
+		if k=="wide" and (tree.has("studio_hidden") or tree.children.any(func(o): return o.get("id") in ["studio_left","studio_right"])):
 			if not spectrum.restore_columns(tree,p): return false
-		elif k=="wide": p.erase("slots")
+		elif k=="wide":
+			p.erase("slots")
+			p.erase("left_count")
+			p.erase("split_ratio")
 		var root_style=tree.get("style",{})
 		if root_style is Dictionary:
 			for i in ACCENTS.size():
@@ -1409,10 +1435,11 @@ func ui_toggle(k):
 func layout_menu(section):
 	var label_a="Палитра"
 	var label_b="Превью"
-	if classic:
-		label_a="Инспектор и аудио" if edit_variant=="compact" else "Колонка проекта"
-		if edit_variant=="wide": label_b="Колонка инспектора"
 	var p=prefs[edit_variant]
+	if classic and edit_variant=="compact": label_a="Инспектор и аудио"
+	elif classic:
+		label_a="Правая колонка" if p.mirror else "Левая колонка"
+		label_b="Левая колонка" if p.mirror else "Правая колонка"
 	match section:
 		"layers":
 			sheet("Слои")
@@ -1571,7 +1598,16 @@ func duplicate_selected():
 	var t=doc.chosen[0].time
 	doc.paste(doc.time_at(doc.beat_at(t)+1.0/doc.division))
 
+func nudge_selection(steps):
+	if not doc.chosen: return
+	var t=doc.chosen[0].time
+	doc.shift(doc.time_at(doc.beat_at(t)+steps)-t)
+
+func can_select_all():
+	return doc.chosen.size()<doc.data.notes.size()+doc.data.events.size()
+
 func action(id:String,v=null):
+	close_overlay()
 	if classic and board.action(id,v):
 		queue_redraw()
 		return
@@ -1635,6 +1671,7 @@ func action(id:String,v=null):
 		"zin","zout": magnify(1.26 if id=="zin" else 1.0/1.26,clampf(time,offset,offset+span()))
 		"division": doc.division=Core.DIVISIONS[(Core.DIVISIONS.find(doc.division)+1)%Core.DIVISIONS.size()]
 		"grid": doc.snapping=not doc.snapping
+		"selectAll": doc.chosen=doc.data.notes+doc.data.events
 		"pen","multi","hand":
 			hand=id=="hand" and not hand
 			multi=id=="multi" and not multi
@@ -1654,6 +1691,9 @@ func action(id:String,v=null):
 
 func _input(e):
 	if Engine.is_editor_hint(): return
+	if timeline_actions.handle_input(e):
+		get_viewport().set_input_as_handled()
+		return
 	if sheet_type=="dos" and modules.dos.input(e):get_viewport().set_input_as_handled()
 
 func _unhandled_key_input(e:InputEvent):
@@ -1670,7 +1710,9 @@ func _unhandled_key_input(e:InputEvent):
 	var mod=e.ctrl_pressed or e.meta_pressed
 	match e.keycode:
 		KEY_ESCAPE:
-			if close_overlay(): return
+			if dragging.has("hold_until"):
+				dragging={}
+			elif close_overlay(): return
 			elif preview_large: preview_large=false
 			elif board.test_view: board.action("builder",null)
 			elif page!="editor": page="editor"
@@ -1686,8 +1728,7 @@ func _unhandled_key_input(e:InputEvent):
 			var dir=1 if e.keycode in [KEY_RIGHT,KEY_DOWN] else -1
 			var step=dir*(1.0 if e.shift_pressed else 1.0/doc.division)
 			if doc.chosen and page=="editor":
-				var t=doc.chosen[0].time
-				doc.shift(doc.time_at(doc.beat_at(t)+step)-t)
+				nudge_selection(step)
 			else: seek_to(doc.time_at(doc.beat_at(time)+step))
 		KEY_DELETE,KEY_BACKSPACE:
 			if page=="editor": doc.remove()
@@ -1709,7 +1750,7 @@ func _unhandled_key_input(e:InputEvent):
 		KEY_O:
 			if mod: protect(file_dialog.bind("open"))
 		KEY_A:
-			if mod and page=="editor": doc.chosen=doc.data.notes+doc.data.events
+			if mod and page=="editor": action("selectAll")
 		_: return
 	get_viewport().set_input_as_handled()
 	queue_redraw()
@@ -1727,6 +1768,7 @@ func _gui_input(e:InputEvent):
 	if Engine.is_editor_hint(): return
 	if open_sheet or dialog.visible: return
 	if e is InputEventMouse and e.device==InputEvent.DEVICE_ID_EMULATION: return
+	if e is InputEventMouseMotion and active_touch>=0 and dragging.has("hold_until"): return
 	if not dragging and modules.event(e): return
 	if e is InputEventMouseButton:
 		if e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN,MOUSE_BUTTON_WHEEL_LEFT,MOUSE_BUTTON_WHEEL_RIGHT]:
@@ -1786,6 +1828,7 @@ func _gui_input(e:InputEvent):
 	elif e is InputEventPanGesture: pan_to(offset+(e.delta.x+e.delta.y)*32/zoom)
 
 func press(p,ctrl=false,shift=false,middle=false):
+	var dismissed=close_overlay()
 	if spectrum.editing(): get_viewport().gui_release_focus()
 	pointer=p
 	gesture_start=p
@@ -1797,15 +1840,21 @@ func press(p,ctrl=false,shift=false,middle=false):
 		if page=="assembly": dragging={"id":"asmScroll","r":Rect2(),"value":null}
 		else: return
 	var id=dragging.id
+	if dismissed and id=="plot": dragging.dismiss_only=true
 	if (hand or middle) and id in ["object","plot"]:
 		dragging.id="pan"
 		return
 	if classic and board.start(dragging,p,shift): return
+	if classic and page=="editor" and not preview_large and not middle and not hand and (id in ["object","marker","ruler"] or (id=="plot" and not multi and not dismissed)):
+		dragging.hold_until=Time.get_ticks_msec()+timeline_actions.HOLD_MS
 	if classic and spectrum.start_drag(dragging,p,shift): return
 	match id:
 		"object":
 			var o=dragging.value
-			if multi or shift: doc.select(o,true)
+			if classic and (multi or shift) and doc.index_of(o)>=0:
+				# Defer toggling off so holding a selected member can act on the whole group.
+				dragging.toggle_off=true
+			elif multi or shift: doc.select(o,true)
 			elif doc.index_of(o)<0: doc.select(o)
 			dragging.grip=""
 			dragging.initial_duration=Core.length_of(o)
@@ -1863,7 +1912,8 @@ func move_at(p,ctrl=false):
 		"overview","ruler": scrub(dragging.id,p)
 		"resize":
 			var dir=1 if (dragging.value=="left")!=profile().mirror else -1
-			profile()[dragging.value]=clampf(before_drag+dir*delta.x,160,380)
+			var max_width=maxf(16.0,size.x-spectrum.width_for("right" if dragging.value=="left" else "left")-64.0) if classic else 380.0
+			profile()[dragging.value]=clampf(before_drag+dir*delta.x,16.0 if classic else 160.0,max_width)
 		"object":
 			var n=dragging.value
 			if dragging.grip=="end":
@@ -1884,8 +1934,11 @@ func move_at(p,ctrl=false):
 func release_at(p,ctrl=false):
 	if not dragging: return
 	move_at(p,ctrl)
+	# The hold deadline can fall between the last frame and pointer release.
+	if classic and spectrum.check_hold(): return
 	var g=dragging
 	dragging={}
+	if g.get("dismiss_only",false) and not drag_ready: return
 	var now=Time.get_ticks_msec()
 	if classic and board.stop(g,p): return
 	if classic and spectrum.stop_drag(g,p): return
@@ -1898,6 +1951,7 @@ func release_at(p,ctrl=false):
 						"start": doc.edit(n,{"time":n.time+drag_delta,"duration":g.initial_duration-drag_delta})
 						"end": doc.edit(n,{"duration":g.initial_duration+drag_delta})
 						_: doc.shift(drag_delta,g.get("row",-1))
+			elif g.get("toggle_off",false): doc.select(n,true)
 			elif not multi:
 				var key=n.type+str(n.time)
 				if key==last_tap and now-tap_ms<380:
