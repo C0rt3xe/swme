@@ -8,7 +8,7 @@ const LIBRARY="user://approved-modules.json"
 const Request=preload("res://studio/net.gd")
 var requests={}
 var traffic={}
-const CAPS={"apps.dos":"локальная программа DOS по выбору пользователя","network.get":"HTTPS · получить JSON по точным адресам","browser.open":"открыть ссылку в системном браузере после подтверждения","theme":"цвета интерфейса","chart.read":"чтение карты","chart.write":"изменение дорожек","selection":"выделение","playback":"воспроизведение","grid":"сетка","project.write":"метаданные карты после трёх подтверждений","settings.write":"параметры этого модуля","audio.waveform":"огибающая звука","ui.layout":"предлагать раскладки","core.extend":"правила Core после трёх подтверждений","core.inspect":"сводка после трёх подтверждений"}
+const CAPS={"apps.dos":"локальная программа DOS по выбору пользователя","network.get":"HTTPS · получить JSON по точным адресам","browser.open":"открыть ссылку в системном браузере после подтверждения","theme":"цвета интерфейса","chart.read":"чтение карты","chart.write":"изменение дорожек","selection":"выделение","playback":"воспроизведение","grid":"сетка","project.write":"метаданные карты после трёх подтверждений","settings.write":"параметры этого модуля","audio.waveform":"огибающая и показ спектрограммы","ui.layout":"предлагать раскладки","core.extend":"правила Core после трёх подтверждений","core.inspect":"сводка после трёх подтверждений"}
 const DEFAULT={"bg":"#040b1d","surface":"#0c1930","timeline":"#07132a","elevated":"#162c46","border":"#233c58","text":"#effaff","muted":"#a5bdd5","ink":"#05203a","accent":"#7bdcff","note":"#88deff","event":"#62e9cf","fx":"#baaaff","reverse":"#fbc06d","danger":"#ff8394","hover":"#1b3654","selection":"#163e5d","cursor":"#ff7891","playhead":"#ff7891","grid":"#233c58"}
 var h
 var dos
@@ -40,6 +40,7 @@ var active=""
 var pending={}
 var access_hash=""
 var hovered=""
+var spectrogram=preload("res://studio/module_spectrogram.gd").new()
 
 func _init(app):
 	h=app
@@ -183,6 +184,7 @@ func install(path):
 		h.call_deferred("open_package",m.id)
 		return true
 	,"Установить и открыть","install")
+	h.sheet_design="Установка модуля"
 	h.info(m.id+"   ·   "+m.version+"    /    API 1."+str(int(m.get("apiMinor",0))),h.accent)
 	h.info(str(m.get("description","")).left(320))
 	var rights=[]
@@ -254,6 +256,7 @@ func leave():
 	h.preview_large=false
 	h.queue_redraw()
 func stop_all():
+	spectrogram.clear()
 	dos.close()
 	cancel_requests()
 	capture=""
@@ -307,6 +310,7 @@ func config(id):
 		return true
 	)
 	h.info(m.id+"   ·   "+m.version+"\n"+hashes[id])
+	h.sheet_design="Параметры PHASE" if id=="studio.phase" else "Настройки модуля"
 	h.info(", ".join(m.capabilities))
 	h.menu("Открыть",open.bind(id),true)
 	for preset in m.get("presets",[]): h.menu(preset.name,open.bind(id,preset.layout))
@@ -357,7 +361,10 @@ func refresh_chart():
 			var id=str(d.revision)+"_"+str(list.size())
 			by_id[id]=o
 			var item={"id":id,"data":o.duplicate(true),"kind":"note" if o.type in Core.DIRECTIONS else ("fx" if o.type in Core.FX or o.type in ["BLACKOUT","DISCO"] else "event")}
+			if o.has("_l"): item.row=Core.row_of(o)
 			item.data.erase("_l")
+			item.data.erase("_locked")
+			item.data.erase("_group")
 			if o.type=="REVERSE":
 				item.flow="reverse"
 				prev=id
@@ -367,11 +374,17 @@ func refresh_chart():
 				prev=""
 			list.append(item)
 	chart_cache={"items":list,"links":links,"directions":Core.DIRECTIONS,"glyphs":{"UP_LEFT":"↖","UP":"↑","UP_RIGHT":"↗","LEFT":"←","RIGHT":"→","DOWN_LEFT":"↙","DOWN":"↓","DOWN_RIGHT":"↘","REVERSE":"⟳","REVERSE_BACK":"⟲"},"events":Core.EVENTS+Core.FX,"title":d.data.title,"artist":d.data.artist,"difficulty":d.meta.get("difficulty",5),"noteTravelTime":d.data.noteTravelTime,"bpm":d.data.bpm}
+	chart_cache.rows=d.rows.duplicate()
+	chart_cache.generation=d.generation
+	chart_cache.marks=d.meta.get("swmeMarks",[]).map(func(mark):return {"time":mark.time,"name":mark.name.left(80)})
 	revision=d.revision
 func frame():
 	dos.tick()
 	poll_requests()
 	if not workers: return
+	if spectrogram.poll(h.audio.stream):
+		for w in workers.values():
+			if w.canvas.spectrogram: w.canvas.queue_redraw()
 	if revision!=h.doc.revision: refresh_chart()
 	if seen_wave!=h.wave.size():
 		seen_wave=h.wave.size()
@@ -437,6 +450,7 @@ func draw(node,r):
 		h.move_child(p,h.spectrum.nodes.get_index())
 		p.launch(self,node,script,hashes[id])
 	var panel=workers[key]
+	if id=="studio.phase": panel.design_controls=h.designs.controls_for(key)
 	if panel.failure:
 		h.spectrum.draw_text(r,panel.failure,12,h.PINK,true,true)
 		return
@@ -448,6 +462,12 @@ func finish():
 	for key in workers:
 		if not seen.has(key): workers[key].visible=false
 	seen.clear()
+
+func cancel_input():
+	for panel in workers.values():
+		if panel.visible: panel.event("pointercancel",{})
+	capture=""
+	touch=-1
 
 func event(e):
 	if not workers or h.page!="editor" or h.preview_large: return false
@@ -474,6 +494,7 @@ func event(e):
 		else:
 			kind="pointerdown" if e.pressed else "pointerup"
 			val.button=2 if e.button_index==2 else (1 if e.button_index==3 else 0)
+			val.doubleClick=e.double_click
 	elif e is InputEventScreenTouch:
 		if touch!=-1 and touch!=e.index: return true
 		touch=e.index if e.pressed else -1
@@ -504,7 +525,7 @@ func dispatch(w,c):
 		"command":
 			if not v is Dictionary: return {}
 			key=v.get("op","")
-			if key in ["add","move","update","remove","duplicate","undo","redo","project"]:
+			if key in ["add","move","update","remove","duplicate","undo","redo","project","addRow","deleteRow"]:
 				if w.spent or w.gesture_revision!=h.doc.revision: return {}
 				w.spent=true
 			if key=="project":
@@ -599,18 +620,45 @@ func command(c,caps,rev):
 				ids[k]=true
 				chosen.append(by_id[k])
 			d.chosen=chosen
+		"properties":
+			if "selection" not in caps or "chart.write" not in caps or rev!=d.revision or not d.chosen: return false
+			h.inspect_form()
+		"addRow","deleteRow":
+			if "chart.write" not in caps or rev!=d.revision or c.get("group") not in ["event","fx"]: return false
+			var group=1 if c.group=="fx" else 0
+			if c.op=="addRow": return d.add_row(group)
+			return d.delete_row(group,d.rows[group]-1)
 		"add","move","remove","update","undo","redo","duplicate":
 			if "chart.write" not in caps or rev!=d.revision or not c.get("snap",false) is bool: return false
 			if c.op=="add":
 				if not Core.number(t) or not c.get("type") is String or t<0 or t>86400: return false
-				return d.add(c.type,t,not c.get("snap",false))
+				var exact=not c.get("snap",false)
+				var row=c.get("row",0)
+				if not valid_row(row,c.type): return false
+				var style={}
+				if c.has("duration"):
+					if not Core.can_stretch({"type":c.type}) or not Core.number(c.duration) or c.duration<0 or c.duration>86400: return false
+					if c.duration==0 and c.type not in ["FLASH","BG_COLOR"]: return false
+					style={"type":c.type,"duration":c.duration}
+				if c.get("stack")==true and c.type in Core.ARROWS:
+					var at=d.snap(t,exact)
+					var arrows=d.arrows_at(at)
+					if arrows:
+						var types=arrows.map(func(n): return n.type)
+						if not d.set_big_note(at,types+[d.added_direction(c.type)]): return false
+						# A single click appends one independently selectable arrow.
+						d.select(d.chosen.back())
+						return true
+				return d.add(c.type,t,exact,int(row),style)
 			if c.op in ["undo","redo"]: return d.undo(c.op=="redo")
 			if not "selection" in caps or not d.chosen: return false
 			if c.op=="remove": d.remove()
 			if c.op in ["move","duplicate"]:
 				if not Core.number(c.get("delta")) or absf(c.delta)>86400: return false
 				var first=d.chosen[0].time
-				if c.op=="move": d.shift(d.snap(first+c.delta,not c.get("snap",false))-first)
+				if c.op=="move":
+					if c.has("row") and (d.chosen.size()!=1 or not valid_row(c.row,d.chosen[0].type)): return false
+					d.shift(d.snap(first+c.delta,not c.get("snap",false))-first,int(c.get("row",-1)))
 				else:
 					var saved=d.clipboard
 					d.copy_selection()
@@ -635,6 +683,11 @@ func command(c,caps,rev):
 				return d.edit(d.chosen[0],c.fields)
 		_: return false
 	return true
+
+func valid_row(row,type):
+	if not Core.number(row) or floor(row)!=row or row<0: return false
+	if type in Core.DIRECTIONS: return row==0
+	return row<h.doc.rows[Core.group_of({"type":type})]
 
 func project_patch(fields):
 	if not fields is Dictionary or fields.is_empty(): return false

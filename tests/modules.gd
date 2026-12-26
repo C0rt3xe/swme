@@ -23,7 +23,7 @@ func test():
 	name="Оформление"
 	check(app.art.texture("swme").get_width()==1254 and app.art.texture("swme").get_height()==1254,"Полный размер исходного PNG")
 	check(ProjectSettings.get_setting("application/config/icon")=="res://art/app.png","Значок приложения")
-	check(app.accent==Color("7bdcff") and app.BG==Color("040b1d"),"Тема Лёд по умолчанию")
+	check(app.accent==Color("b5c9ee") and app.BG==Color("111318"),"Тема Лёд по умолчанию")
 	check((app.TXT.srgb_to_linear().get_luminance()+0.05)/(app.SURFACE.srgb_to_linear().get_luminance()+0.05)>12.0,"Светлый текст на тёмной панели")
 	name="PHASE · установка"
 	var d=app.doc

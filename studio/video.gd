@@ -17,7 +17,7 @@ var failed=false
 var source=""
 func _init(app):h=app
 func binary():
-	return ProjectSettings.globalize_path("res://project.godot").get_base_dir().get_base_dir().path_join("Engine/tools/ffmpeg.exe")
+	return Files.external_path("project.godot").get_base_dir().get_base_dir().path_join("Engine/tools/ffmpeg.exe")
 static func pages(bytes):
 	var pos=0
 	var serial=-1

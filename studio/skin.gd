@@ -1,19 +1,42 @@
 extends Control
 var art
-const BG=Color("040b1d")
-const SURFACE=Color("101a2a")
-const RAISED=Color("1c2b40")
-const INSET=Color("0a1424")
-const BORDER=Color("26364b")
-const TXT=Color("eef6ff")
-const DIM=Color("a6bad0")
-const MINT=Color("5ae0c4")
-const GOLD=Color("ffbd76")
-const PINK=Color("ff82a6")
-const SKY=Color("6ebeff")
-const DARK=Color("05203a")
+const PALETTES=[
+	{"base":Color("111318"),"panel":Color("191c22"),"raised":Color("292e36"),"well":Color("11151c"),
+	 "edge":Color("434751"),"ink":Color("e2e2e9"),"muted":Color("bbc3ce"),
+	 "note":Color("88deff"),"reverse":Color("fbc06d"),"event":Color("62e9cf"),"fx":Color("baaaff")},
+	{"base":Color("0e161f"),"panel":Color("15232e"),"raised":Color("253645"),"well":Color("0c1720"),
+	 "edge":Color("405563"),"ink":Color("e0edf2"),"muted":Color("b2c7d1"),
+	 "note":Color("58e4ca"),"reverse":Color("ffb77e"),"event":Color("8dcaff"),"fx":Color("d1b4ff")},
+	{"base":Color("191517"),"panel":Color("241f22"),"raised":Color("393134"),"well":Color("191519"),
+	 "edge":Color("564a50"),"ink":Color("f2e8e5"),"muted":Color("d2c2bf"),
+	 "note":Color("ffa67f"),"reverse":Color("90ccff"),"event":Color("88e2c3"),"fx":Color("d4b5ff")},
+	{"base":Color("161321"),"panel":Color("211d2e"),"raised":Color("353047"),"well":Color("151223"),
+	 "edge":Color("514b67"),"ink":Color("eee8f6"),"muted":Color("c8bfd9"),
+	 "note":Color("ff94bd"),"reverse":Color("ffce83"),"event":Color("b3b4ff"),"fx":Color("80e3d3")}
+]
+var palette=PALETTES[0]
+var BG:Color:
+	get: return palette.base
+var SURFACE:Color:
+	get: return palette.panel
+var RAISED:Color:
+	get: return palette.raised
+var INSET:Color:
+	get: return palette.well
+var BORDER:Color:
+	get: return palette.edge
+var TXT:Color:
+	get: return palette.ink
+var DIM:Color:
+	get: return palette.muted
+const MINT=Color("a1d5c6")
+const GOLD=Color("e8c28a")
+const PINK=Color("f2b8d2")
+const SKY=Color("b5c9ee")
+const DARK=Color("171b21")
 const THEMES=["Лёд","Лагуна","Персик","Роза"]
-const ACCENTS=[Color("7bdcff"),Color("58dec9"),Color("ffb781"),Color("ff92ba")]
+const ACCENTS=[Color("b5c9ee"),Color("9edbd3"),Color("ffd0b2"),Color("f1bfdf")]
+
 const ICONS={
 	"music":[[8,18,8,6,20,3,20,15],[8,18,6,16,3,17,2,20,5,21,8,20,8,18],[20,15,18,13,15,14,14,17,17,18,20,17,20,15]],
 	"inspect":[[3,3,21,3,21,21,3,21,3,3],[12,3,12,21],[6,7,8,7],[6,11,8,11]],
@@ -53,6 +76,26 @@ var hover:=""
 var compact:=false
 var slim:=false
 var boxes:Dictionary={}
+var press_motion:Dictionary={}
+func animate_skin(dt:float):
+	var pressing=Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	if pressing and hover!="": press_motion[hover]=press_motion.get(hover,0.0)
+	var running=false
+	for key in press_motion.keys():
+		var goal=1.0 if pressing and key==hover else 0.0
+		var old:float=float(press_motion[key])
+		var value:float=move_toward(old,goal,dt*9.0)
+		if value==0.0 and goal==0.0: press_motion.erase(key)
+		else: press_motion[key]=value
+		if value!=old: running=true
+	if running: queue_redraw()
+
+
+func theme_from_accent(value):
+	# Existing SWME.UI files store the accent rather than a theme ID.
+	for i in ACCENTS.size():
+		if value=="#"+ACCENTS[i].to_html(false): return i
+	return {"#68ddc7":1,"#ffb785":2,"#ffb0ce":3,"#a1d5c6":1,"#f6bb90":2,"#f2b8d2":3}.get(value,-1)
 
 func setup_skin():
 	font_normal=ThemeDB.fallback_font
@@ -132,21 +175,23 @@ func symbol(mid:Vector2,id:String,col=TXT,d=18.0):
 			for j in range(0,path.size(),2): pts.append(a+Vector2(path[j],path[j+1])*s)
 			draw_polyline(pts,col,clampf(d*0.08,1.0,1.65),true)
 
-func arrow(mid:Vector2,i:int,col:Color,d=16.0):
+func arrow(mid:Vector2,i:int,col:Color,d=16.0,canvas:CanvasItem=self):
 	var weight=clampf(d*0.10,0.92,1.8)
 	if i>=8:
 		var dir=1.0 if i==8 else -1.0
 		var r=d*0.335
-		draw_arc(mid,r,PI*0.43 if i==8 else PI*0.03,PI*1.97 if i==8 else PI*1.57,20,col,weight,true)
+		# Mirror the arc along with the arrowhead for REVERSE_BACK.
+		var axis=0.0 if i==8 else PI
+		canvas.draw_arc(mid,r,axis+dir*PI*0.43,axis+dir*PI*1.97,20,col,weight,true)
 		var p=mid+Vector2(r*dir,0)
-		draw_colored_polygon(PackedVector2Array([p+Vector2(0,r*0.6),p+Vector2(-r*0.72,-r*0.28),p+Vector2(r*0.72,-r*0.28)]),col)
+		canvas.draw_colored_polygon(PackedVector2Array([p+Vector2(0,r*0.6),p+Vector2(-r*0.72,-r*0.28),p+Vector2(r*0.72,-r*0.28)]),col)
 		return
 	var v=Vector2.RIGHT.rotated([5,6,7,4,0,3,2,1][i]*PI/4)
 	var point=mid+v*d*0.43
 	var tip=mid+v*d*0.07
 	var side=v.orthogonal()*d*0.21
-	draw_line(mid-v*d*0.38,tip+v*0.5,col,weight,true)
-	draw_colored_polygon(PackedVector2Array([point,tip+side,tip-side]),col)
+	canvas.draw_line(mid-v*d*0.38,tip+v*0.5,col,weight,true)
+	canvas.draw_colored_polygon(PackedVector2Array([point,tip+side,tip-side]),col)
 
 func hit(r:Rect2,id:String,value=null,tip=""):
 	if r.has_area(): targets.append({"r":r,"id":id,"value":value,"tip":tip})
@@ -162,7 +207,7 @@ func button(r:Rect2,id:String,text="",ico="",state=0,tip="",fs=13):
 	if hover==id and state!=4:
 		bg=bg.blend(fade(Color.WHITE,0.08))
 		if state==3: fg=TXT
-	box(r,bg,8,fade(accent,0.34) if state==2 else Color.TRANSPARENT)
+	box(r,bg,mini(roundi(r.size.y*0.5),roundi(lerpf(8.0 if state in [1,2] else 18.0,8.0,float(press_motion.get(id,0.0))))),fade(accent,0.34) if state==2 else Color.TRANSPARENT)
 	if ico and text:
 		var m=font_bold.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x
 		var start=maxf(4,(r.size.x-m-23)*0.5)

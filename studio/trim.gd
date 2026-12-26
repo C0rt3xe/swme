@@ -60,13 +60,18 @@ func start(path):
 	if h.path_now and path.simplify_path().to_lower()==h.path_now.simplify_path().to_lower():
 		h.notify("Выберите другое имя для копии")
 		return false
-	var exe=ProjectSettings.globalize_path("res://runtime/swme-ogg.exe")
+	var exe=Files.external_path("runtime/swme-ogg.exe")
 	var mobile=OS.has_feature("android")
 	if not mobile and FileAccess.get_sha256(exe)!=HASH:
 		h.notify("Кодировщик OGG недоступен")
 		return false
 	var d=Core.new()
-	if not d.load_map(segment(h.doc,begin,end),h.doc.meta):
+	var metadata=h.doc.meta.duplicate(true)
+	metadata.erase("swmeDocument")
+	if metadata.has("swmeMarks"):
+		metadata.swmeMarks=metadata.swmeMarks.filter(func(m):return m.time>=begin and m.time<end)
+		for mark in metadata.swmeMarks: mark.time-=begin
+	if not d.load_map(segment(h.doc,begin,end),metadata):
 		h.notify("Ошибка границ карты")
 		return false
 	var files=Files.new()

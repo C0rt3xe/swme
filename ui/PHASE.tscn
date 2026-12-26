@@ -1,0 +1,1694 @@
+[gd_scene format=3 uid="uid://cjh1qp6drrys8"]
+
+[ext_resource type="Script" uid="uid://it4xdfn7vi2p" path="res://studio/designer.gd" id="1"]
+[ext_resource type="Script" uid="uid://b7qgw8a2uwkur" path="res://studio/design_part.gd" id="2"]
+
+[node name="PHASE" type="Control" unique_id=269765767]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1366.0
+offset_bottom = 820.0
+script = ExtResource("1")
+phase = true
+metadata/_edit_lock_ = true
+
+[node name="Компьютер" type="Control" parent="." unique_id=1601710248]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 60.0
+offset_right = 1356.0
+offset_bottom = 810.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "profile"
+slot = "Desktop"
+home = Rect2(10, 60, 1346, 750)
+metadata/_edit_lock_ = true
+
+[node name="Транспорт" type="Control" parent="Компьютер" unique_id=2014967356]
+anchors_preset = 0
+offset_right = 987.0
+offset_bottom = 66.6
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "deck"
+home = Rect2(0, 0, 987, 66.6)
+
+[node name="Логотип" type="Control" parent="Компьютер/Транспорт" unique_id=1188442700]
+anchors_preset = 0
+anchor_left = 0.0081218
+anchor_right = 0.1532995
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "brand"
+home = Rect2(8.016, 0, 143.29, 66.6)
+
+[node name="Название трека" type="Control" parent="Компьютер/Транспорт" unique_id=1779154711]
+anchors_preset = 0
+anchor_left = 0.2299695
+anchor_top = 0.1875
+anchor_right = 0.4008122
+anchor_bottom = 0.8125
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "track"
+home = Rect2(226.98, 12.487, 168.622, 41.625)
+
+[node name="В начало" type="Control" parent="Компьютер/Транспорт" unique_id=1479593166]
+anchors_preset = 0
+anchor_left = 0.4225178
+anchor_top = 0.1875
+anchor_right = 0.4550051
+anchor_bottom = 0.8125
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "start"
+home = Rect2(417.025, 12.487, 32.065, 41.625)
+
+[node name="Следующий такт" type="Control" parent="Компьютер/Транспорт" unique_id=1918624045]
+anchors_preset = 0
+anchor_left = 0.5257056
+anchor_top = 0.1875
+anchor_right = 0.5581929
+anchor_bottom = 0.8125
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "end"
+home = Rect2(518.871, 12.487, 32.065, 41.625)
+
+[node name="Пуск" type="Control" parent="Компьютер/Транспорт" unique_id=44906175]
+layout_mode = 1
+anchor_left = 0.4695635
+anchor_top = 0.18
+anchor_right = 0.5111472
+anchor_bottom = 0.82
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "play"
+home = Rect2(463.459, 11.988, 41.043, 42.624)
+
+[node name="Время" type="Control" parent="Компьютер/Транспорт" unique_id=1038711834]
+anchors_preset = 0
+anchor_left = 0.5756345
+anchor_top = 0.265625
+anchor_right = 0.706599
+anchor_bottom = 0.734375
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "clock"
+home = Rect2(568.151, 17.691, 129.262, 31.219)
+
+[node name="Темп" type="Control" parent="Компьютер/Транспорт" unique_id=454162]
+anchors_preset = 0
+anchor_left = 0.7238579
+anchor_top = 0.28125
+anchor_right = 0.8152284
+anchor_bottom = 0.71875
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "tempo"
+home = Rect2(714.448, 18.731, 90.183, 29.137)
+
+[node name="Скорость" type="Control" parent="Компьютер/Транспорт" unique_id=1716209170]
+anchors_preset = 0
+anchor_left = 0.8274112
+anchor_top = 0.265625
+anchor_right = 0.8771574
+anchor_bottom = 0.734375
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "rate"
+home = Rect2(816.655, 17.691, 49.099, 31.219)
+
+[node name="Отменить" type="Control" parent="Компьютер/Транспорт" unique_id=1154332571]
+anchors_preset = 0
+anchor_left = 0.9106599
+anchor_top = 0.25
+anchor_right = 0.9431472
+anchor_bottom = 0.75
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "undo"
+home = Rect2(898.821, 16.65, 32.065, 33.3)
+
+[node name="Повторить" type="Control" parent="Компьютер/Транспорт" unique_id=1391024006]
+anchors_preset = 0
+anchor_left = 0.9502538
+anchor_top = 0.25
+anchor_right = 0.9827411
+anchor_bottom = 0.75
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "redo"
+home = Rect2(937.901, 16.65, 32.065, 33.3)
+
+[node name="Файлы" type="Control" parent="Компьютер" unique_id=42874190]
+anchors_preset = 0
+offset_left = 997.0
+offset_right = 1102.28
+offset_bottom = 66.6
+mouse_filter = 2
+script = ExtResource("2")
+kind = "Button"
+caption = "Файлы"
+slot = "btn-files"
+home = Rect2(997, 0, 105.28, 66.6)
+
+[node name="Превью" type="Control" parent="Компьютер" unique_id=535195825]
+anchors_preset = 0
+offset_left = 1112.28
+offset_right = 1224.14
+offset_bottom = 66.6
+mouse_filter = 2
+script = ExtResource("2")
+kind = "Button"
+caption = "Превью"
+slot = "btn-preview"
+home = Rect2(1112.28, 0, 111.86, 66.6)
+
+[node name="Экспорт" type="Control" parent="Компьютер" unique_id=2061375726]
+anchors_preset = 0
+offset_left = 1234.14
+offset_right = 1346.0
+offset_bottom = 66.6
+mouse_filter = 2
+script = ExtResource("2")
+kind = "Button"
+caption = "Экспорт"
+primary = true
+slot = "btn-export"
+home = Rect2(1234.14, 0, 111.86, 66.6)
+
+[node name="Секвенсор" type="Control" parent="Компьютер" unique_id=853260825]
+anchors_preset = 0
+offset_top = 76.6
+offset_right = 1015.36
+offset_bottom = 750.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "score"
+home = Rect2(0, 76.6, 1015.36, 673.4)
+
+[node name="Заголовок" type="Control" parent="Компьютер/Секвенсор" unique_id=1656629049]
+anchors_preset = 0
+anchor_left = 0.0157947
+anchor_top = 0.0171386
+anchor_right = 0.1401777
+anchor_bottom = 0.0648286
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "heading"
+home = Rect2(16.037, 11.541, 126.294, 32.114)
+
+[node name="Кисть" type="Control" parent="Компьютер/Секвенсор" unique_id=1856790261]
+anchors_preset = 0
+anchor_left = 0.1589339
+anchor_top = 0.0171386
+anchor_right = 0.1905232
+anchor_bottom = 0.0648286
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "pen"
+home = Rect2(161.375, 11.541, 32.075, 32.114)
+
+[node name="Выделение" type="Control" parent="Компьютер/Секвенсор" unique_id=1188389704]
+anchors_preset = 0
+anchor_left = 0.1944719
+anchor_top = 0.0171386
+anchor_right = 0.2260612
+anchor_bottom = 0.0648286
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "select"
+home = Rect2(197.459, 11.541, 32.075, 32.114)
+
+[node name="Панорама" type="Control" parent="Компьютер/Секвенсор" unique_id=1570643426]
+anchors_preset = 0
+anchor_left = 0.2300099
+anchor_top = 0.0171386
+anchor_right = 0.2615992
+anchor_bottom = 0.0648286
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "grab"
+home = Rect2(233.543, 11.541, 32.075, 32.114)
+
+[node name="Привязка" type="Control" parent="Компьютер/Секвенсор" unique_id=1071951191]
+anchors_preset = 0
+anchor_left = 0.2773939
+anchor_top = 0.0186289
+anchor_right = 0.3830207
+anchor_bottom = 0.0633383
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "magnet"
+home = Rect2(281.655, 12.545, 107.249, 30.107)
+
+[node name="Деление сетки" type="Control" parent="Компьютер/Секвенсор" unique_id=1706196284]
+anchors_preset = 0
+anchor_left = 0.3879566
+anchor_top = 0.0186289
+anchor_right = 0.4333662
+anchor_bottom = 0.0633383
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "division"
+home = Rect2(393.916, 12.545, 46.107, 30.107)
+
+[node name="Весь трек" type="Control" parent="Компьютер/Секвенсор" unique_id=1923346039]
+anchors_preset = 0
+anchor_left = 0.9555775
+anchor_top = 0.0186289
+anchor_right = 0.9851925
+anchor_bottom = 0.0633383
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "fit"
+home = Rect2(970.255, 12.545, 30.07, 30.107)
+
+[node name="Приблизить" type="Control" parent="Компьютер/Секвенсор" unique_id=1711601907]
+anchors_preset = 0
+anchor_left = 0.9200395
+anchor_top = 0.0186289
+anchor_right = 0.9496545
+anchor_bottom = 0.0633383
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "plus"
+home = Rect2(934.171, 12.545, 30.07, 30.107)
+
+[node name="Отдалить" type="Control" parent="Компьютер/Секвенсор" unique_id=902489178]
+anchors_preset = 0
+anchor_left = 0.834156
+anchor_top = 0.0186289
+anchor_right = 0.863771
+anchor_bottom = 0.0633383
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "minus"
+home = Rect2(846.969, 12.545, 30.07, 30.107)
+
+[node name="Поток" type="Control" parent="Компьютер/Секвенсор" unique_id=682784275]
+anchors_preset = 0
+anchor_left = 0.4412636
+anchor_top = 0.0186289
+anchor_right = 0.5350444
+anchor_bottom = 0.0633383
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "view"
+home = Rect2(448.041, 12.545, 95.221, 30.107)
+
+[node name="Аудио" type="Control" parent="Компьютер/Секвенсор" unique_id=1487008844]
+anchors_preset = 0
+anchor_top = 0.1281669
+anchor_right = 0.1164857
+anchor_bottom = 0.2401669
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "audio"
+home = Rect2(0, 86.308, 118.275, 75.421)
+
+[node name="Время и такты" type="Control" parent="Компьютер/Секвенсор" unique_id=570569531]
+anchors_preset = 0
+anchor_top = 0.0819672
+anchor_right = 0.1164857
+anchor_bottom = 0.1281669
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "clockMode"
+home = Rect2(0, 55.197, 118.275, 31.111)
+
+[node name="Дорожка Вверх влево" type="Control" parent="Компьютер/Секвенсор" unique_id=91077870]
+anchors_preset = 0
+anchor_top = 0.2401669
+anchor_right = 0.1164857
+anchor_bottom = 0.3027395
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane0"
+home = Rect2(0, 161.728, 118.275, 42.136)
+
+[node name="Дорожка Вверх" type="Control" parent="Компьютер/Секвенсор" unique_id=959876308]
+anchors_preset = 0
+anchor_top = 0.3027395
+anchor_right = 0.1164857
+anchor_bottom = 0.365312
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane1"
+home = Rect2(0, 203.865, 118.275, 42.136)
+
+[node name="Дорожка Вверх вправо" type="Control" parent="Компьютер/Секвенсор" unique_id=1199156456]
+anchors_preset = 0
+anchor_top = 0.365312
+anchor_right = 0.1164857
+anchor_bottom = 0.4278846
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane2"
+home = Rect2(0, 246.001, 118.275, 42.136)
+
+[node name="Дорожка Влево" type="Control" parent="Компьютер/Секвенсор" unique_id=683133591]
+anchors_preset = 0
+anchor_top = 0.4278846
+anchor_right = 0.1164857
+anchor_bottom = 0.4904571
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane3"
+home = Rect2(0, 288.137, 118.275, 42.136)
+
+[node name="Дорожка Вправо" type="Control" parent="Компьютер/Секвенсор" unique_id=1143647986]
+anchors_preset = 0
+anchor_top = 0.4904571
+anchor_right = 0.1164857
+anchor_bottom = 0.5530297
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane4"
+home = Rect2(0, 330.274, 118.275, 42.136)
+
+[node name="Дорожка Вниз влево" type="Control" parent="Компьютер/Секвенсор" unique_id=931014496]
+anchors_preset = 0
+anchor_top = 0.5530297
+anchor_right = 0.1164857
+anchor_bottom = 0.6156022
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane5"
+home = Rect2(0, 372.41, 118.275, 42.136)
+
+[node name="Дорожка Вниз" type="Control" parent="Компьютер/Секвенсор" unique_id=1682358528]
+anchors_preset = 0
+anchor_top = 0.6156022
+anchor_right = 0.1164857
+anchor_bottom = 0.6781748
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane6"
+home = Rect2(0, 414.547, 118.275, 42.136)
+
+[node name="Дорожка Вниз вправо" type="Control" parent="Компьютер/Секвенсор" unique_id=289290134]
+anchors_preset = 0
+anchor_top = 0.6781748
+anchor_right = 0.1164857
+anchor_bottom = 0.7407473
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane7"
+home = Rect2(0, 456.683, 118.275, 42.136)
+
+[node name="Дорожка Реверс" type="Control" parent="Компьютер/Секвенсор" unique_id=804129590]
+anchors_preset = 0
+anchor_top = 0.7407473
+anchor_right = 0.1164857
+anchor_bottom = 0.8033199
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane8"
+home = Rect2(0, 498.819, 118.275, 42.136)
+
+[node name="Дорожка События" type="Control" parent="Компьютер/Секвенсор" unique_id=1187704896]
+anchors_preset = 0
+anchor_top = 0.8033199
+anchor_right = 0.1164857
+anchor_bottom = 0.8658924
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane9"
+home = Rect2(0, 540.956, 118.275, 42.136)
+
+[node name="Дорожка Эффекты" type="Control" parent="Компьютер/Секвенсор" unique_id=1188917019]
+anchors_preset = 0
+anchor_top = 0.8658924
+anchor_right = 0.1164857
+anchor_bottom = 0.928465
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane10"
+home = Rect2(0, 583.092, 118.275, 42.136)
+
+[node name="Радар" type="Control" parent="Компьютер" unique_id=182583518]
+anchors_preset = 0
+offset_left = 1025.36
+offset_top = 76.6
+offset_right = 1346.0
+offset_bottom = 381.764
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "scope"
+home = Rect2(1025.36, 76.6, 320.64, 305.164)
+
+[node name="Инспектор" type="Control" parent="Компьютер" unique_id=81678743]
+anchors_preset = 0
+offset_left = 1025.36
+offset_top = 391.764
+offset_right = 1346.0
+offset_bottom = 750.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "edit"
+home = Rect2(1025.36, 391.764, 320.64, 358.236)
+
+[node name="Инспектор" type="Control" parent="Компьютер/Инспектор" unique_id=1582715042]
+anchors_preset = 0
+anchor_right = 0.51
+anchor_bottom = 0.1264045
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "tab-edit"
+home = Rect2(0, 0, 163.526, 45.283)
+
+[node name="Палитра" type="Control" parent="Компьютер/Инспектор" unique_id=422213272]
+anchors_preset = 0
+anchor_left = 0.51
+anchor_right = 1.0
+anchor_bottom = 0.1264045
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "tab-add"
+home = Rect2(163.526, 0, 157.114, 45.283)
+
+[node name="Добавить объект" type="Control" parent="Компьютер/Инспектор" unique_id=373246881]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.6474719
+anchor_right = 0.9496855
+anchor_bottom = 0.7401685
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "Добавить объект"
+home = Rect2(16.133, 231.948, 288.374, 33.207)
+
+[node name="К объекту" type="Control" parent="Компьютер/Инспектор" unique_id=1124809510]
+anchors_preset = 0
+anchor_left = 0.8553459
+anchor_top = 0.1797472
+anchor_right = 0.9496855
+anchor_bottom = 0.2640169
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "target"
+home = Rect2(274.258, 64.392, 30.249, 30.188)
+
+[node name="Раньше" type="Control" parent="Компьютер/Инспектор" unique_id=136987357]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.3903933
+anchor_right = 0.1603774
+anchor_bottom = 0.4889163
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "minus1"
+home = Rect2(16.133, 139.853, 35.291, 35.294)
+
+[node name="Позже" type="Control" parent="Компьютер/Инспектор" unique_id=865889249]
+anchors_preset = 0
+anchor_left = 0.8396226
+anchor_top = 0.3903933
+anchor_right = 0.9496855
+anchor_bottom = 0.4889163
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "plus1"
+home = Rect2(269.217, 139.853, 35.291, 35.294)
+
+[node name="Выбрать Вверх влево" type="Control" parent="Компьютер/Инспектор" unique_id=962029464]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.5900399
+anchor_right = 0.2176101
+anchor_bottom = 0.6995904
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir0"
+home = Rect2(16.133, 211.374, 53.642, 39.245)
+
+[node name="Выбрать Вверх" type="Control" parent="Компьютер/Инспектор" unique_id=1494020974]
+anchors_preset = 0
+anchor_left = 0.2333333
+anchor_top = 0.5900399
+anchor_right = 0.4006289
+anchor_bottom = 0.6995904
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir1"
+home = Rect2(74.816, 211.374, 53.642, 39.245)
+
+[node name="Выбрать Вверх вправо" type="Control" parent="Компьютер/Инспектор" unique_id=1390487396]
+anchors_preset = 0
+anchor_left = 0.4163522
+anchor_top = 0.5900399
+anchor_right = 0.5836478
+anchor_bottom = 0.6995904
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir2"
+home = Rect2(133.499, 211.374, 53.642, 39.245)
+
+[node name="Выбрать Влево" type="Control" parent="Компьютер/Инспектор" unique_id=1715473707]
+anchors_preset = 0
+anchor_left = 0.5993711
+anchor_top = 0.5900399
+anchor_right = 0.7666667
+anchor_bottom = 0.6995904
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir3"
+home = Rect2(192.182, 211.374, 53.642, 39.245)
+
+[node name="Выбрать Вправо" type="Control" parent="Компьютер/Инспектор" unique_id=260558904]
+anchors_preset = 0
+anchor_left = 0.7823899
+anchor_top = 0.5900399
+anchor_right = 0.9496855
+anchor_bottom = 0.6995904
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir4"
+home = Rect2(250.866, 211.374, 53.642, 39.245)
+
+[node name="Выбрать Вниз влево" type="Control" parent="Компьютер/Инспектор" unique_id=880305112]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.7136354
+anchor_right = 0.2176101
+anchor_bottom = 0.823186
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir5"
+home = Rect2(16.133, 255.65, 53.642, 39.245)
+
+[node name="Выбрать Вниз" type="Control" parent="Компьютер/Инспектор" unique_id=809520111]
+anchors_preset = 0
+anchor_left = 0.2333333
+anchor_top = 0.7136354
+anchor_right = 0.4006289
+anchor_bottom = 0.823186
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir6"
+home = Rect2(74.816, 255.65, 53.642, 39.245)
+
+[node name="Выбрать Вниз вправо" type="Control" parent="Компьютер/Инспектор" unique_id=1940218434]
+anchors_preset = 0
+anchor_left = 0.4163522
+anchor_top = 0.7136354
+anchor_right = 0.5836478
+anchor_bottom = 0.823186
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir7"
+home = Rect2(133.499, 255.65, 53.642, 39.245)
+
+[node name="Выбрать Реверс" type="Control" parent="Компьютер/Инспектор" unique_id=1958795761]
+anchors_preset = 0
+anchor_left = 0.5993711
+anchor_top = 0.7136354
+anchor_right = 0.7666667
+anchor_bottom = 0.823186
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir8"
+home = Rect2(192.182, 255.65, 53.642, 39.245)
+
+[node name="Выбрать Возврат" type="Control" parent="Компьютер/Инспектор" unique_id=1420393974]
+anchors_preset = 0
+anchor_left = 0.7823899
+anchor_top = 0.7136354
+anchor_right = 0.9496855
+anchor_bottom = 0.823186
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir9"
+home = Rect2(250.866, 255.65, 53.642, 39.245)
+
+[node name="Копия" type="Control" parent="Компьютер/Инспектор" unique_id=1918822442]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.8595506
+anchor_right = 0.4889937
+anchor_bottom = 0.9550562
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "action0"
+home = Rect2(16.133, 307.922, 140.658, 34.214)
+
+[node name="Удалить" type="Control" parent="Компьютер/Инспектор" unique_id=233134465]
+anchors_preset = 0
+anchor_left = 0.5110063
+anchor_top = 0.8595506
+anchor_right = 0.9496855
+anchor_bottom = 0.9550562
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "action1"
+home = Rect2(163.849, 307.922, 140.658, 34.214)
+
+[node name="Ноты" type="Control" parent="Компьютер/Инспектор" unique_id=747816954]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.1573034
+anchor_right = 0.3396226
+anchor_bottom = 0.2359551
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "Ноты"
+home = Rect2(16.133, 56.352, 92.764, 28.176)
+
+[node name="События" type="Control" parent="Компьютер/Инспектор" unique_id=1306587935]
+anchors_preset = 0
+anchor_left = 0.3553459
+anchor_top = 0.1573034
+anchor_right = 0.6446541
+anchor_bottom = 0.2359551
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "События"
+home = Rect2(113.938, 56.352, 92.764, 28.176)
+
+[node name="FX" type="Control" parent="Компьютер/Инспектор" unique_id=1212879194]
+anchors_preset = 0
+anchor_left = 0.6603774
+anchor_top = 0.1573034
+anchor_right = 0.9496855
+anchor_bottom = 0.2359551
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "FX"
+home = Rect2(211.743, 56.352, 92.764, 28.176)
+
+[node name="Вставить Вверх влево" type="Control" parent="Компьютер/Инспектор" unique_id=141933437]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.3455056
+anchor_right = 0.3375262
+anchor_bottom = 0.4936798
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add0"
+home = Rect2(16.133, 123.773, 92.092, 53.081)
+
+[node name="Вставить Вверх" type="Control" parent="Компьютер/Инспектор" unique_id=2139976064]
+anchors_preset = 0
+anchor_left = 0.3563941
+anchor_top = 0.3455056
+anchor_right = 0.6436059
+anchor_bottom = 0.4936798
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add1"
+home = Rect2(114.274, 123.773, 92.092, 53.081)
+
+[node name="Вставить Вверх вправо" type="Control" parent="Компьютер/Инспектор" unique_id=347996783]
+anchors_preset = 0
+anchor_left = 0.6624738
+anchor_top = 0.3455056
+anchor_right = 0.9496855
+anchor_bottom = 0.4936798
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add2"
+home = Rect2(212.416, 123.773, 92.092, 53.081)
+
+[node name="Вставить Влево" type="Control" parent="Компьютер/Инспектор" unique_id=1082986759]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.5077247
+anchor_right = 0.3375262
+anchor_bottom = 0.6558989
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add3"
+home = Rect2(16.133, 181.885, 92.092, 53.081)
+
+[node name="Вставить Вправо" type="Control" parent="Компьютер/Инспектор" unique_id=144237587]
+anchors_preset = 0
+anchor_left = 0.6624738
+anchor_top = 0.5077247
+anchor_right = 0.9496855
+anchor_bottom = 0.6558989
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add4"
+home = Rect2(212.416, 181.885, 92.092, 53.081)
+
+[node name="Вставить Вниз влево" type="Control" parent="Компьютер/Инспектор" unique_id=782011155]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.6699438
+anchor_right = 0.3375262
+anchor_bottom = 0.818118
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add5"
+home = Rect2(16.133, 239.998, 92.092, 53.081)
+
+[node name="Вставить Вниз" type="Control" parent="Компьютер/Инспектор" unique_id=1094331340]
+anchors_preset = 0
+anchor_left = 0.3563941
+anchor_top = 0.6699438
+anchor_right = 0.6436059
+anchor_bottom = 0.818118
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add6"
+home = Rect2(114.274, 239.998, 92.092, 53.081)
+
+[node name="Вставить Вниз вправо" type="Control" parent="Компьютер/Инспектор" unique_id=804369106]
+anchors_preset = 0
+anchor_left = 0.6624738
+anchor_top = 0.6699438
+anchor_right = 0.9496855
+anchor_bottom = 0.818118
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add7"
+home = Rect2(212.416, 239.998, 92.092, 53.081)
+
+[node name="Вставить Реверс" type="Control" parent="Компьютер/Инспектор" unique_id=892160485]
+anchors_preset = 0
+anchor_left = 0.0503145
+anchor_top = 0.8321629
+anchor_right = 0.3375262
+anchor_bottom = 0.9803371
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add8"
+home = Rect2(16.133, 298.111, 92.092, 53.081)
+
+[node name="Вставить Возврат" type="Control" parent="Компьютер/Инспектор" unique_id=464536779]
+anchors_preset = 0
+anchor_left = 0.6624738
+anchor_top = 0.8321629
+anchor_right = 0.9496855
+anchor_bottom = 0.9803371
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add9"
+home = Rect2(212.416, 298.111, 92.092, 53.081)
+
+[node name="Узкое окно" type="Control" parent="." unique_id=1860787200]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 60.0
+offset_right = 758.0
+offset_bottom = 850.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "profile"
+slot = "Compact"
+home = Rect2(10, 60, 748, 790)
+metadata/_edit_lock_ = true
+
+[node name="Транспорт" type="Control" parent="Узкое окно" unique_id=733372279]
+anchors_preset = 0
+offset_right = 748.0
+offset_bottom = 67.194
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "deck"
+home = Rect2(0, 0, 748, 67.194)
+
+[node name="Логотип" type="Control" parent="Узкое окно/Транспорт" unique_id=1331045217]
+anchors_preset = 0
+anchor_left = 0.0107239
+anchor_right = 0.1648794
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "brand"
+home = Rect2(8.021, 0, 115.308, 67.194)
+
+[node name="Название трека" type="Control" parent="Узкое окно/Транспорт" unique_id=659108872]
+anchors_preset = 0
+anchor_left = 0.2670241
+anchor_top = 0.1923077
+anchor_right = 0.3949062
+anchor_bottom = 0.8076923
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "track"
+home = Rect2(199.734, 12.922, 95.656, 41.35)
+
+[node name="В начало" type="Control" parent="Узкое окно/Транспорт" unique_id=1860947880]
+anchors_preset = 0
+anchor_left = 0.4140214
+anchor_top = 0.1923077
+anchor_right = 0.4569169
+anchor_bottom = 0.8076923
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "start"
+home = Rect2(309.688, 12.922, 32.086, 41.35)
+
+[node name="Следующий такт" type="Control" parent="Узкое окно/Транспорт" unique_id=1879527032]
+anchors_preset = 0
+anchor_left = 0.5243164
+anchor_top = 0.1923077
+anchor_right = 0.5672118
+anchor_bottom = 0.8076923
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "end"
+home = Rect2(392.189, 12.922, 32.086, 41.35)
+
+[node name="Пуск" type="Control" parent="Узкое окно/Транспорт" unique_id=1031440581]
+anchors_preset = 0
+anchor_left = 0.4627346
+anchor_top = 0.18
+anchor_right = 0.5184987
+anchor_bottom = 0.82
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "play"
+home = Rect2(346.125, 12.095, 41.712, 43.004)
+
+[node name="Время" type="Control" parent="Узкое окно/Транспорт" unique_id=1548173404]
+anchors_preset = 0
+anchor_left = 0.5817694
+anchor_top = 0.2692308
+anchor_right = 0.7104558
+anchor_bottom = 0.7307692
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "clock"
+home = Rect2(435.164, 18.091, 96.257, 31.013)
+
+[node name="Скорость" type="Control" parent="Узкое окно/Транспорт" unique_id=496290824]
+anchors_preset = 0
+anchor_left = 0.7211796
+anchor_top = 0.2692308
+anchor_right = 0.7868633
+anchor_bottom = 0.7307692
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "rate"
+home = Rect2(539.442, 18.091, 49.131, 31.013)
+
+[node name="Отменить" type="Control" parent="Узкое окно/Транспорт" unique_id=710153581]
+anchors_preset = 0
+anchor_left = 0.8820375
+anchor_top = 0.2538462
+anchor_right = 0.924933
+anchor_bottom = 0.7461538
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "undo"
+home = Rect2(659.764, 17.057, 32.086, 33.08)
+
+[node name="Повторить" type="Control" parent="Узкое окно/Транспорт" unique_id=1792949026]
+anchors_preset = 0
+anchor_left = 0.9343164
+anchor_top = 0.2538462
+anchor_right = 0.9772118
+anchor_bottom = 0.7461538
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "redo"
+home = Rect2(698.869, 17.057, 32.086, 33.08)
+
+[node name="Файлы" type="Control" parent="Узкое окно" unique_id=840676714]
+anchors_preset = 0
+offset_top = 730.272
+offset_right = 244.667
+offset_bottom = 790.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "Button"
+caption = "Файлы"
+slot = "btn-files"
+home = Rect2(0, 730.272, 244.667, 59.728)
+
+[node name="Превью" type="Control" parent="Узкое окно" unique_id=303731809]
+anchors_preset = 0
+offset_left = 251.667
+offset_top = 730.272
+offset_right = 496.333
+offset_bottom = 790.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "Button"
+caption = "Превью"
+slot = "btn-preview"
+home = Rect2(251.667, 730.272, 244.667, 59.728)
+
+[node name="Экспорт" type="Control" parent="Узкое окно" unique_id=898718830]
+anchors_preset = 0
+offset_left = 503.333
+offset_top = 730.272
+offset_right = 748.0
+offset_bottom = 790.0
+mouse_filter = 2
+script = ExtResource("2")
+kind = "Button"
+caption = "Экспорт"
+primary = true
+slot = "btn-export"
+home = Rect2(503.333, 730.272, 244.667, 59.728)
+
+[node name="Секвенсор" type="Control" parent="Узкое окно" unique_id=1136730665]
+anchors_preset = 0
+offset_top = 74.194
+offset_right = 748.0
+offset_bottom = 477.359
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "score"
+home = Rect2(0, 74.194, 748, 403.165)
+
+[node name="Заголовок" type="Control" parent="Узкое окно/Секвенсор" unique_id=1255723113]
+anchors_preset = 0
+anchor_left = 0.0214477
+anchor_top = 0.0149626
+anchor_right = 0.1903485
+anchor_bottom = 0.0947631
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "heading"
+home = Rect2(16.043, 6.032, 126.338, 32.173)
+
+[node name="Кисть" type="Control" parent="Узкое окно/Секвенсор" unique_id=718861316]
+anchors_preset = 0
+anchor_left = 0.2158177
+anchor_top = 0.0149626
+anchor_right = 0.2587131
+anchor_bottom = 0.0947631
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "pen"
+home = Rect2(161.432, 6.032, 32.086, 32.173)
+
+[node name="Выделение" type="Control" parent="Узкое окно/Секвенсор" unique_id=908577602]
+anchors_preset = 0
+anchor_left = 0.2640751
+anchor_top = 0.0149626
+anchor_right = 0.3069705
+anchor_bottom = 0.0947631
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "select"
+home = Rect2(197.528, 6.032, 32.086, 32.173)
+
+[node name="Панорама" type="Control" parent="Узкое окно/Секвенсор" unique_id=941961439]
+anchors_preset = 0
+anchor_left = 0.3123324
+anchor_top = 0.0149626
+anchor_right = 0.3552279
+anchor_bottom = 0.0947631
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "grab"
+home = Rect2(233.625, 6.032, 32.086, 32.173)
+
+[node name="Привязка" type="Control" parent="Узкое окно/Секвенсор" unique_id=1960086615]
+anchors_preset = 0
+anchor_left = 0.3766756
+anchor_top = 0.0174564
+anchor_right = 0.4209115
+anchor_bottom = 0.0922693
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "magnet"
+home = Rect2(281.753, 7.038, 33.088, 30.162)
+
+[node name="Деление сетки" type="Control" parent="Узкое окно/Секвенсор" unique_id=118291635]
+anchors_preset = 0
+anchor_left = 0.4276139
+anchor_top = 0.0174564
+anchor_right = 0.4892761
+anchor_bottom = 0.0922693
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "division"
+home = Rect2(319.855, 7.038, 46.123, 30.162)
+
+[node name="Весь трек" type="Control" parent="Узкое окно/Секвенсор" unique_id=186264122]
+anchors_preset = 0
+anchor_left = 0.9396783
+anchor_top = 0.0174564
+anchor_right = 0.9798928
+anchor_bottom = 0.0922693
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "fit"
+home = Rect2(702.879, 7.038, 30.08, 30.162)
+
+[node name="Приблизить" type="Control" parent="Узкое окно/Секвенсор" unique_id=1700212118]
+anchors_preset = 0
+anchor_left = 0.8914209
+anchor_top = 0.0174564
+anchor_right = 0.9316354
+anchor_bottom = 0.0922693
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "plus"
+home = Rect2(666.783, 7.038, 30.08, 30.162)
+
+[node name="Отдалить" type="Control" parent="Узкое окно/Секвенсор" unique_id=315362938]
+anchors_preset = 0
+anchor_left = 0.7747989
+anchor_top = 0.0174564
+anchor_right = 0.8150134
+anchor_bottom = 0.0922693
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "minus"
+home = Rect2(579.55, 7.038, 30.08, 30.162)
+
+[node name="Поток" type="Control" parent="Узкое окно/Секвенсор" unique_id=442433626]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.0174564
+anchor_right = 0.6273458
+anchor_bottom = 0.0922693
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "view"
+home = Rect2(374, 7.038, 95.255, 30.162)
+
+[node name="Аудио" type="Control" parent="Узкое окно/Секвенсор" unique_id=75369889]
+anchors_preset = 0
+anchor_top = 0.1720698
+anchor_right = 0.1434316
+anchor_bottom = 0.2840698
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "audio"
+home = Rect2(0, 69.373, 107.287, 45.154)
+
+[node name="Время и такты" type="Control" parent="Узкое окно/Секвенсор" unique_id=1802625520]
+anchors_preset = 0
+anchor_top = 0.1097257
+anchor_right = 0.1434316
+anchor_bottom = 0.1720698
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "clockMode"
+home = Rect2(0, 44.238, 107.287, 25.135)
+
+[node name="Дорожка Вверх влево" type="Control" parent="Узкое окно/Секвенсор" unique_id=1842420602]
+anchors_preset = 0
+anchor_top = 0.2840698
+anchor_right = 0.1434316
+anchor_bottom = 0.3412197
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane0"
+home = Rect2(0, 114.527, 107.287, 23.041)
+
+[node name="Дорожка Вверх" type="Control" parent="Узкое окно/Секвенсор" unique_id=1362593467]
+anchors_preset = 0
+anchor_top = 0.3412197
+anchor_right = 0.1434316
+anchor_bottom = 0.3983695
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane1"
+home = Rect2(0, 137.568, 107.287, 23.041)
+
+[node name="Дорожка Вверх вправо" type="Control" parent="Узкое окно/Секвенсор" unique_id=315404009]
+anchors_preset = 0
+anchor_top = 0.3983695
+anchor_right = 0.1434316
+anchor_bottom = 0.4555194
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane2"
+home = Rect2(0, 160.609, 107.287, 23.041)
+
+[node name="Дорожка Влево" type="Control" parent="Узкое окно/Секвенсор" unique_id=453120613]
+anchors_preset = 0
+anchor_top = 0.4555194
+anchor_right = 0.1434316
+anchor_bottom = 0.5126692
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane3"
+home = Rect2(0, 183.649, 107.287, 23.041)
+
+[node name="Дорожка Вправо" type="Control" parent="Узкое окно/Секвенсор" unique_id=313983405]
+anchors_preset = 0
+anchor_top = 0.5126692
+anchor_right = 0.1434316
+anchor_bottom = 0.5698191
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane4"
+home = Rect2(0, 206.69, 107.287, 23.041)
+
+[node name="Дорожка Вниз влево" type="Control" parent="Узкое окно/Секвенсор" unique_id=1549716268]
+anchors_preset = 0
+anchor_top = 0.5698191
+anchor_right = 0.1434316
+anchor_bottom = 0.6269689
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane5"
+home = Rect2(0, 229.731, 107.287, 23.041)
+
+[node name="Дорожка Вниз" type="Control" parent="Узкое окно/Секвенсор" unique_id=633139815]
+anchors_preset = 0
+anchor_top = 0.6269689
+anchor_right = 0.1434316
+anchor_bottom = 0.6841188
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane6"
+home = Rect2(0, 252.772, 107.287, 23.041)
+
+[node name="Дорожка Вниз вправо" type="Control" parent="Узкое окно/Секвенсор" unique_id=506288681]
+anchors_preset = 0
+anchor_top = 0.6841188
+anchor_right = 0.1434316
+anchor_bottom = 0.7412686
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane7"
+home = Rect2(0, 275.813, 107.287, 23.041)
+
+[node name="Дорожка Реверс" type="Control" parent="Узкое окно/Секвенсор" unique_id=519638953]
+anchors_preset = 0
+anchor_top = 0.7412686
+anchor_right = 0.1434316
+anchor_bottom = 0.7984185
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane8"
+home = Rect2(0, 298.854, 107.287, 23.041)
+
+[node name="Дорожка События" type="Control" parent="Узкое окно/Секвенсор" unique_id=1370392728]
+anchors_preset = 0
+anchor_top = 0.7984185
+anchor_right = 0.1434316
+anchor_bottom = 0.8555684
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane9"
+home = Rect2(0, 321.894, 107.287, 23.041)
+
+[node name="Дорожка Эффекты" type="Control" parent="Узкое окно/Секвенсор" unique_id=680753908]
+anchors_preset = 0
+anchor_top = 0.8555684
+anchor_right = 0.1434316
+anchor_bottom = 0.9127182
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "lane10"
+home = Rect2(0, 344.935, 107.287, 23.041)
+
+[node name="Радар" type="Control" parent="Узкое окно" unique_id=1164572059]
+anchors_preset = 0
+offset_top = 484.359
+offset_right = 340.86
+offset_bottom = 723.272
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "scope"
+home = Rect2(0, 484.359, 340.86, 238.913)
+
+[node name="Инспектор" type="Control" parent="Узкое окно" unique_id=1400677076]
+anchors_preset = 0
+offset_left = 347.86
+offset_top = 484.359
+offset_right = 748.0
+offset_bottom = 723.272
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "edit"
+home = Rect2(347.86, 484.359, 400.14, 238.913)
+
+[node name="Инспектор" type="Control" parent="Узкое окно/Инспектор" unique_id=1035391373]
+anchors_preset = 0
+anchor_right = 0.51
+anchor_bottom = 0.1398305
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "tab-edit"
+home = Rect2(0, 0, 204.071, 33.407)
+
+[node name="Палитра" type="Control" parent="Узкое окно/Инспектор" unique_id=1713760166]
+anchors_preset = 0
+anchor_left = 0.51
+anchor_right = 1.0
+anchor_bottom = 0.1398305
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "tab-add"
+home = Rect2(204.071, 0, 196.069, 33.407)
+
+[node name="Добавить объект" type="Control" parent="Узкое окно/Инспектор" unique_id=1145280955]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.6970339
+anchor_right = 0.959799
+anchor_bottom = 0.8368644
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "Добавить объект"
+home = Rect2(16.086, 166.53, 367.968, 33.407)
+
+[node name="К объекту" type="Control" parent="Узкое окно/Инспектор" unique_id=1112651931]
+anchors_preset = 0
+anchor_left = 0.8844221
+anchor_top = 0.1791102
+anchor_right = 0.959799
+anchor_bottom = 0.3062288
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "target"
+home = Rect2(353.893, 42.792, 30.161, 30.37)
+
+[node name="Раньше" type="Control" parent="Узкое окно/Инспектор" unique_id=453894988]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.455678
+anchor_right = 0.1281407
+anchor_bottom = 0.5573729
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "minus1"
+home = Rect2(16.086, 108.867, 35.188, 24.296)
+
+[node name="Позже" type="Control" parent="Узкое окно/Инспектор" unique_id=962851202]
+anchors_preset = 0
+anchor_left = 0.8718593
+anchor_top = 0.455678
+anchor_right = 0.959799
+anchor_bottom = 0.5573729
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "plus1"
+home = Rect2(348.866, 108.867, 35.188, 24.296)
+
+[node name="Выбрать Вверх влево" type="Control" parent="Узкое окно/Инспектор" unique_id=787373746]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.6082203
+anchor_right = 0.2140704
+anchor_bottom = 0.6791102
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir0"
+home = Rect2(16.086, 145.312, 69.572, 16.936)
+
+[node name="Выбрать Вверх" type="Control" parent="Узкое окно/Инспектор" unique_id=557970318]
+anchors_preset = 0
+anchor_left = 0.2266332
+anchor_top = 0.6082203
+anchor_right = 0.4005025
+anchor_bottom = 0.6791102
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir1"
+home = Rect2(90.685, 145.312, 69.572, 16.936)
+
+[node name="Выбрать Вверх вправо" type="Control" parent="Узкое окно/Инспектор" unique_id=499761596]
+anchors_preset = 0
+anchor_left = 0.4130653
+anchor_top = 0.6082203
+anchor_right = 0.5869347
+anchor_bottom = 0.6791102
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir2"
+home = Rect2(165.284, 145.312, 69.572, 16.936)
+
+[node name="Выбрать Влево" type="Control" parent="Узкое окно/Инспектор" unique_id=975939751]
+anchors_preset = 0
+anchor_left = 0.5994975
+anchor_top = 0.6082203
+anchor_right = 0.7733668
+anchor_bottom = 0.6791102
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir3"
+home = Rect2(239.883, 145.312, 69.572, 16.936)
+
+[node name="Выбрать Вправо" type="Control" parent="Узкое окно/Инспектор" unique_id=743411385]
+anchors_preset = 0
+anchor_left = 0.7859296
+anchor_top = 0.6082203
+anchor_right = 0.959799
+anchor_bottom = 0.6791102
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir4"
+home = Rect2(314.482, 145.312, 69.572, 16.936)
+
+[node name="Выбрать Вниз влево" type="Control" parent="Узкое окно/Инспектор" unique_id=1246556889]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.7002966
+anchor_right = 0.2140704
+anchor_bottom = 0.7711864
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir5"
+home = Rect2(16.086, 167.31, 69.572, 16.936)
+
+[node name="Выбрать Вниз" type="Control" parent="Узкое окно/Инспектор" unique_id=927026640]
+anchors_preset = 0
+anchor_left = 0.2266332
+anchor_top = 0.7002966
+anchor_right = 0.4005025
+anchor_bottom = 0.7711864
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir6"
+home = Rect2(90.685, 167.31, 69.572, 16.936)
+
+[node name="Выбрать Вниз вправо" type="Control" parent="Узкое окно/Инспектор" unique_id=2041759101]
+anchors_preset = 0
+anchor_left = 0.4130653
+anchor_top = 0.7002966
+anchor_right = 0.5869347
+anchor_bottom = 0.7711864
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir7"
+home = Rect2(165.284, 167.31, 69.572, 16.936)
+
+[node name="Выбрать Реверс" type="Control" parent="Узкое окно/Инспектор" unique_id=1902645342]
+anchors_preset = 0
+anchor_left = 0.5994975
+anchor_top = 0.7002966
+anchor_right = 0.7733668
+anchor_bottom = 0.7711864
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir8"
+home = Rect2(239.883, 167.31, 69.572, 16.936)
+
+[node name="Выбрать Возврат" type="Control" parent="Узкое окно/Инспектор" unique_id=513261875]
+anchors_preset = 0
+anchor_left = 0.7859296
+anchor_top = 0.7002966
+anchor_right = 0.959799
+anchor_bottom = 0.7711864
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "dir9"
+home = Rect2(314.482, 167.31, 69.572, 16.936)
+
+[node name="Копия" type="Control" parent="Узкое окно/Инспектор" unique_id=245053273]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.8135593
+anchor_right = 0.491206
+anchor_bottom = 0.9322034
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "action0"
+home = Rect2(16.086, 194.37, 180.465, 28.346)
+
+[node name="Удалить" type="Control" parent="Узкое окно/Инспектор" unique_id=1369410042]
+anchors_preset = 0
+anchor_left = 0.508794
+anchor_top = 0.8135593
+anchor_right = 0.959799
+anchor_bottom = 0.9322034
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "action1"
+home = Rect2(203.589, 194.37, 180.465, 28.346)
+
+[node name="Ноты" type="Control" parent="Узкое окно/Инспектор" unique_id=867123612]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.1864407
+anchor_right = 0.3383585
+anchor_bottom = 0.3050847
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "Ноты"
+home = Rect2(16.086, 44.543, 119.305, 28.346)
+
+[node name="События" type="Control" parent="Узкое окно/Инспектор" unique_id=1659413927]
+anchors_preset = 0
+anchor_left = 0.3509213
+anchor_top = 0.1864407
+anchor_right = 0.6490787
+anchor_bottom = 0.3050847
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "События"
+home = Rect2(140.418, 44.543, 119.305, 28.346)
+
+[node name="FX" type="Control" parent="Узкое окно/Инспектор" unique_id=1800937748]
+anchors_preset = 0
+anchor_left = 0.6616415
+anchor_top = 0.1864407
+anchor_right = 0.959799
+anchor_bottom = 0.3050847
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "FX"
+home = Rect2(264.749, 44.543, 119.305, 28.346)
+
+[node name="Вставить Вверх влево" type="Control" parent="Узкое окно/Инспектор" unique_id=1007058399]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.470339
+anchor_right = 0.3366834
+anchor_bottom = 0.5794492
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add0"
+home = Rect2(16.086, 112.37, 118.634, 26.068)
+
+[node name="Вставить Вверх" type="Control" parent="Узкое окно/Инспектор" unique_id=1751402124]
+anchors_preset = 0
+anchor_left = 0.3517588
+anchor_top = 0.470339
+anchor_right = 0.6482412
+anchor_bottom = 0.5794492
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add1"
+home = Rect2(140.753, 112.37, 118.634, 26.068)
+
+[node name="Вставить Вверх вправо" type="Control" parent="Узкое окно/Инспектор" unique_id=1304808541]
+anchors_preset = 0
+anchor_left = 0.6633166
+anchor_top = 0.470339
+anchor_right = 0.959799
+anchor_bottom = 0.5794492
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add2"
+home = Rect2(265.42, 112.37, 118.634, 26.068)
+
+[node name="Вставить Влево" type="Control" parent="Узкое окно/Инспектор" unique_id=76267884]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.6006356
+anchor_right = 0.3366834
+anchor_bottom = 0.7097458
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add3"
+home = Rect2(16.086, 143.499, 118.634, 26.068)
+
+[node name="Вставить Вправо" type="Control" parent="Узкое окно/Инспектор" unique_id=915164347]
+anchors_preset = 0
+anchor_left = 0.6633166
+anchor_top = 0.6006356
+anchor_right = 0.959799
+anchor_bottom = 0.7097458
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add4"
+home = Rect2(265.42, 143.499, 118.634, 26.068)
+
+[node name="Вставить Вниз влево" type="Control" parent="Узкое окно/Инспектор" unique_id=822039217]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.7309322
+anchor_right = 0.3366834
+anchor_bottom = 0.8400424
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add5"
+home = Rect2(16.086, 174.629, 118.634, 26.068)
+
+[node name="Вставить Вниз" type="Control" parent="Узкое окно/Инспектор" unique_id=293649088]
+anchors_preset = 0
+anchor_left = 0.3517588
+anchor_top = 0.7309322
+anchor_right = 0.6482412
+anchor_bottom = 0.8400424
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add6"
+home = Rect2(140.753, 174.629, 118.634, 26.068)
+
+[node name="Вставить Вниз вправо" type="Control" parent="Узкое окно/Инспектор" unique_id=858808190]
+anchors_preset = 0
+anchor_left = 0.6633166
+anchor_top = 0.7309322
+anchor_right = 0.959799
+anchor_bottom = 0.8400424
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add7"
+home = Rect2(265.42, 174.629, 118.634, 26.068)
+
+[node name="Вставить Реверс" type="Control" parent="Узкое окно/Инспектор" unique_id=1605376742]
+anchors_preset = 0
+anchor_left = 0.040201
+anchor_top = 0.8612288
+anchor_right = 0.3366834
+anchor_bottom = 0.970339
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add8"
+home = Rect2(16.086, 205.758, 118.634, 26.068)
+
+[node name="Вставить Возврат" type="Control" parent="Узкое окно/Инспектор" unique_id=1851952280]
+anchors_preset = 0
+anchor_left = 0.6633166
+anchor_top = 0.8612288
+anchor_right = 0.959799
+anchor_bottom = 0.970339
+mouse_filter = 2
+script = ExtResource("2")
+kind = "phase"
+slot = "add9"
+home = Rect2(265.42, 205.758, 118.634, 26.068)

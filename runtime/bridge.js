@@ -81,6 +81,11 @@ const ctx={
  clearRect(){ops=[]},
  fillRect(x,y,w,h){rectangle(x,y,w,h,this.fillStyle,0)},
  strokeRect(x,y,w,h){rectangle(x,y,w,h,this.strokeStyle,this.lineWidth*scale())},
+ // The host draws the requested time range. No audio samples cross the pipe.
+ spectrogram(x,y,w,h,from,to){
+  const [a,b]=point(m,x,y),[u,v]=point(m,x+w,y+h)
+  add('s','#ffffff',this.globalAlpha,clip,[a,b,u-a,v-b,from,to],0)
+ },
  fillText(t,x,y,max=10000){
   const size=Number((this.font.match(/([\d.]+)px/)||[])[1])||12
   add('t',this.fillStyle,this.globalAlpha,clip,point(m,x,y),String(t).slice(0,512),size*scale(),/bold|[6-9]\d\d /.test(this.font),/mono|Consolas/.test(this.font),this.textAlign,this.textBaseline,max*scale())

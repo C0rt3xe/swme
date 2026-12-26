@@ -83,7 +83,7 @@ func start(paths):
 	if not data:
 		h.warn("Проверьте имена, количество программ и размер файлов.")
 		return
-	var base=ProjectSettings.globalize_path("res://runtime/dos/")
+	var base=Files.external_path("runtime/dos/")
 	var list=["host.cjs","dos.gz","node.exe"]
 	for i in list.size():
 		if FileAccess.get_sha256(base.path_join(list[i]))!=DIGESTS[i]:

@@ -2,6 +2,7 @@ extends Control
 ## A panel owns one QuickJS process. Only bounded JSON display lists cross the pipe.
 const Draw=preload("res://studio/display_list.gd")
 const Core=preload("res://studio/core.gd")
+const Files=preload("res://studio/files.gd")
 var runner={}
 var thread=Thread.new()
 var busy=false
@@ -19,6 +20,8 @@ var host
 var canvas
 var revision=-1
 var prev_size=Vector2.ZERO
+var design_controls={}
+var sent_controls={}
 var signature=""
 var last_play=-1
 var last_sent=0
@@ -46,6 +49,7 @@ func launch(bridge,node,source,tag):
 	clip_contents=true
 	canvas=Draw.new()
 	canvas.host=host.h
+	if "audio.waveform" in host.registry[owner_id].capabilities: canvas.spectrogram=host.spectrogram
 	add_child(canvas)
 	canvas.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -55,7 +59,7 @@ func launch(bridge,node,source,tag):
 		var native=bridge_api.wrap("studio.swme.RuntimeBridge") if bridge_api else null
 		if not native or thread.start(mobile_pump.bind(native,bootstrap,source))!=OK: fail("Нет Android-библиотеки модулей")
 		return
-	var path=ProjectSettings.globalize_path("res://runtime/swme-js.exe")
+	var path=Files.external_path("runtime/swme-js.exe")
 	if OS.get_name()!="Windows" or FileAccess.get_sha256(path)!=host.BINARY_HASH:
 		failure="Нет проверенного движка QuickJS для этой платформы"
 		return
@@ -156,9 +160,12 @@ func tick(now):
 	if not host or not is_visible_in_tree() or host.h.open_sheet or host.h.dialog.visible: return
 	var h=host.h
 	var batch=[]
-	if size!=prev_size:
+	if size!=prev_size or design_controls!=sent_controls:
 		prev_size=size
-		batch.append(["resize",{"width":size.x,"height":size.y,"scale":1}])
+		sent_controls=design_controls
+		var metrics={"width":size.x,"height":size.y,"scale":1}
+		if design_controls: metrics.controls=design_controls
+		batch.append(["resize",metrics])
 	var sig=host.state_tag
 	var full=init_pending or revision!=h.doc.revision
 	if full or signature!=sig or (last_play!=h.time and (not h.playing or now-last_sent>=30)):

@@ -153,7 +153,11 @@ func test():
 	app.pause()
 	check(c.players.all(func(p):return not p.playing),"Остановка звука")
 	name="Проверка"
-	d.load_map({"notes":[{"type":"REVERSE","time":1.3},{"type":"LEFT","time":2.0},{"type":"LEFT","time":2.0}],"events":[{"type":"UNKNOWN","time":3.0}]})
+	d.load_map({"notes":[{"type":"REVERSE","time":1.3},{"type":"LEFT","time":2.0},{"type":"LEFT","time":2.0}],"events":[{"type":"SHAKE","time":2.5},{"type":"SHAKE","time":2.5},{"type":"UNKNOWN","time":3.0}]})
+	# Identical playable swipes are legal. The repeated event is a structural issue.
+	check(d.arrow_count_at(2.0,"LEFT")==2 and d.issue_items[1].type=="SHAKE","Двойной свайп и повтор события")
+	app.work.review.compute()
+	check(app.work.review.issues.any(func(issue):return issue.what.contains("двойной свайп")),"Подсказка в анализе ритма")
 	check(d.issue_items.size()==3 and d.issues.size()==3,"Объекты отчёта")
 	app.show_report()
 	await frames()

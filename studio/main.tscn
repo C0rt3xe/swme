@@ -718,25 +718,38 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0506329
 anchor_top = 0.7802198
-anchor_right = 0.3389592
+anchor_right = 0.2668776
 anchor_bottom = 0.9340659
 mouse_filter = 2
 script = ExtResource("3")
 slot = "pick8"
-home = Rect2(12, 142, 68.3333359, 28)
+home = Rect2(12, 142, 51.25, 28)
 
 [node name="Возврат" type="Control" parent="Layout/Desktop/Стрелки"]
 custom_minimum_size = Vector2(20, 18)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.3558369
+anchor_left = 0.2837553
 anchor_top = 0.7802198
-anchor_right = 0.6441632
+anchor_right = 0.5
 anchor_bottom = 0.9340659
 mouse_filter = 2
 script = ExtResource("3")
 slot = "pick9"
-home = Rect2(84.3333359, 142, 68.3333359, 28)
+home = Rect2(67.25, 142, 51.25, 28)
+
+[node name="Большая нота" type="Control" parent="Layout/Desktop/Стрелки"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5168776
+anchor_top = 0.7802198
+anchor_right = 0.9493671
+anchor_bottom = 0.9340659
+mouse_filter = 2
+script = ExtResource("3")
+slot = "bigNote"
+home = Rect2(122.5, 142, 102.5, 28)
 
 [node name="Инспектор" type="Control" parent="Layout/Desktop"]
 custom_minimum_size = Vector2(90, 32)

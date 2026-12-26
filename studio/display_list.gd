@@ -1,7 +1,9 @@
+@tool
 extends Control
 ## Only whitelisted drawing primitives. The parent clips every draw to its panel.
 const Core=preload("res://studio/core.gd")
 var host
+var spectrogram
 var ops=[]
 var cache={}
 func vector(a,lo,hi):
@@ -13,8 +15,9 @@ func accept_frame(list):
 	if not list is Array or list.size()>12000: return false
 	var count=0
 	var gradients=0
+	var spectra=0
 	for a in list:
-		if not a is Array or a.size()<6 or a[0] not in ["r","c","p","t","i"] or not Core.number(a[2]): return false
+		if not a is Array or a.size()<6 or a[0] not in ["r","c","p","t","i","s"] or not Core.number(a[2]): return false
 		if a[3]!=null and not vector(a[3],4,5): return false
 		if a[1] is Dictionary:
 			gradients+=1
@@ -26,6 +29,9 @@ func accept_frame(list):
 		var n=a[4].size()
 		count+=n
 		match a[0]:
+			"s":
+				spectra+=1
+				if not spectrogram or spectra>2 or n!=6 or a[4][2]<=0 or a[4][3]<=0 or a[4][5]<=a[4][4]: return false
 			"r":
 				if n!=5: return false
 			"c":
@@ -80,6 +86,8 @@ func _draw():
 		var pos=Vector2(b[0],b[1])
 		var width=clampf(op[5],0,32) if op[0] not in ["t","i"] else 0.0
 		match op[0]:
+			"s":
+				spectrogram.paint(self,host.audio.stream,b,area,c)
 			"r":
 				var r=Rect2(pos,Vector2(b[2],b[3])).intersection(area)
 				if not r.has_area(): continue

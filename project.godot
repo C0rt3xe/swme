@@ -33,9 +33,8 @@ export/convert_text_resources_to_binary=false
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="mobile"
 textures/vram_compression/import_etc2_astc=true
-environment/defaults/default_clear_color=Color(0.0157, 0.0431, 0.1137, 1)
+limits/opengl/max_decals=2
 limits/opengl/max_renderable_lights=4
 limits/opengl/max_lights_per_object=2
-limits/opengl/max_decals=2
+environment/defaults/default_clear_color=Color(0.0157, 0.0431, 0.1137, 1)

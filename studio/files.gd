@@ -7,6 +7,12 @@ var entries:Dictionary={}
 var stream:AudioStream
 var picture:Texture2D
 
+# In an embedded Windows export res:// points inside the pack. Native tools
+# ship next to the executable, regardless of the shortcut's working directory.
+static func external_path(relative:String) -> String:
+	if OS.has_feature("template"): return OS.get_executable_path().get_base_dir().path_join(relative)
+	return ProjectSettings.globalize_path("res://"+relative)
+
 static func read_bytes(path:String,limit=MAX_BYTES) -> PackedByteArray:
 	var f=FileAccess.open(path,FileAccess.READ)
 	if not f or f.get_length()>limit: return PackedByteArray()
@@ -171,7 +177,7 @@ static func save_text(path:String,text:String) -> bool:
 func save(path:String,doc) -> bool:
 	error="Ошибка записи. Проверьте место и права на папку"
 	var chart=doc.game_chart()
-	var metadata=doc.meta.duplicate(true)
+	var metadata=doc.editor_metadata()
 	if doc.rows!=[1,1]:
 		metadata.swmeEditorRows={"version":1,"counts":doc.rows,"offsets":doc.data.events.map(func(o):return doc.row_of(o))}
 	metadata.title=chart.title
